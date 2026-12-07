@@ -4,7 +4,7 @@ import { Pressable, View, type ViewStyle } from 'react-native';
 import { useTheme } from '../theme/ThemeProvider';
 import { ThemedText } from './ThemedText';
 
-/** Any icon component with lucide-like props (lucide-react-native fits). */
+/** Any icon component with the app icon props (see `icons`). */
 export type IconComponent = ComponentType<{ color?: string; size?: number; strokeWidth?: number }>;
 
 export interface ButtonProps {

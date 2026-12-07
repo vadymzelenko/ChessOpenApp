@@ -36,7 +36,7 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = {
   theme: 'dark',
   animationSpeed: 'normal',
-  boardTheme: 'green',
+  boardTheme: 'night',
   pieceSet: DEFAULT_PIECE_SET,
   showCoordinates: true,
   showLegalMoves: true,
@@ -67,10 +67,15 @@ export const useSettings = create<SettingsState>()(
     }),
     {
       name: 'settings',
-      version: 2,
+      version: 3,
       storage: createJSONStorage(() => kvStorage),
       partialize: ({ set: _set, reset: _reset, ...rest }) => rest,
-      migrate: (persisted) => persisted as Settings,
+      migrate: (persisted, version) => {
+        const p = persisted as Settings;
+        // v3: the redesign replaced the old default green board.
+        if (version < 3 && p.boardTheme === 'green') return { ...p, boardTheme: 'night' };
+        return p;
+      },
       // Unknown / missing keys fall back to defaults; values that no longer exist are dropped.
       merge: (persisted, current) => {
         const p = { ...(persisted as Partial<Settings>) };

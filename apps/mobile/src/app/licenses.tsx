@@ -22,7 +22,7 @@ const SOFTWARE: { name: string; license: string; url: string }[] = [
   { name: 'React Native / Expo', license: 'MIT', url: 'https://expo.dev' },
   { name: 'chess.js', license: 'BSD-2-Clause', url: 'https://github.com/jhlywa/chess.js' },
   { name: 'Manrope (font)', license: 'SIL OFL 1.1', url: 'https://github.com/sharanda/manrope' },
-  { name: 'Lucide icons', license: 'ISC', url: 'https://lucide.dev' },
+  { name: 'Phosphor Icons', license: 'MIT', url: 'https://phosphoricons.com' },
   { name: 'Zustand', license: 'MIT', url: 'https://github.com/pmndrs/zustand' },
   { name: 'i18next', license: 'MIT', url: 'https://www.i18next.com' },
   { name: 'zod', license: 'MIT', url: 'https://zod.dev' },

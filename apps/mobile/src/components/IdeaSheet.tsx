@@ -1,6 +1,5 @@
 import { ChessGame, type Idea } from '@chess-open/core';
-import { Board, Button, ThemedText, boardThemes, useTheme } from '@chess-open/ui';
-import { Lightbulb, X } from 'lucide-react-native';
+import { Board, boardThemes, Button, Lightbulb, ThemedText, useTheme, X } from '@chess-open/ui';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, ScrollView, View } from 'react-native';

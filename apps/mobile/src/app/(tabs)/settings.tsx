@@ -1,27 +1,30 @@
 import {
+  type AnimationSpeed,
   Appear,
-  IconBadge,
   BOARD_THEME_IDS,
-  PIECE_SET_IDS,
-  PieceIcon,
-  pieceSets,
+  type BoardThemeId,
+  boardThemes,
   Button,
   Card,
+  IconBadge,
+  type IconComponent,
+  Info,
+  LayoutGrid,
+  type MoveInputMode,
+  Palette,
+  PIECE_SET_IDS,
+  PieceIcon,
+  type PieceSetId,
+  pieceSets,
   Screen,
   SegmentedControl,
   ThemedText,
-  ToggleRow,
-  boardThemes,
-  useTheme,
-  type AnimationSpeed,
-  type IconComponent,
-  type BoardThemeId,
-  type MoveInputMode,
-  type PieceSetId,
   type ThemePreference,
+  ToggleRow,
+  useTheme,
+  Volume2,
 } from '@chess-open/ui';
 import { router } from 'expo-router';
-import { Info, LayoutGrid, Palette, Volume2 } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, View } from 'react-native';
@@ -70,7 +73,7 @@ export default function SettingsScreen() {
 
   return (
     <Screen title={t('tabs.settings')}>
-      <Group index={1} icon={Palette} color="#6FA83A" title={t('settings.appearance')}>
+      <Group index={1} icon={Palette} color={theme.colors.accent} title={t('settings.appearance')}>
         {label(t('settings.theme'))}
         <SegmentedControl
           accessibilityLabel={t('settings.theme')}
@@ -97,7 +100,7 @@ export default function SettingsScreen() {
         />
       </Group>
 
-      <Group index={2} icon={LayoutGrid} color="#2FB574" title={t('settings.board')}>
+      <Group index={2} icon={LayoutGrid} color={theme.colors.success} title={t('settings.board')}>
         {label(t('settings.boardTheme'))}
         <View style={{ flexDirection: 'row', gap: theme.spacing.sm, flexWrap: 'wrap' }}>
           {BOARD_THEME_IDS.map((id) => (
@@ -146,7 +149,11 @@ export default function SettingsScreen() {
         />
       </Group>
 
-      <Group index={3} icon={Volume2} color="#F08A3C" title={t('settings.soundAndHaptics')}>
+      <Group
+        index={3}
+        icon={Volume2}
+        color={theme.colors.bonus}
+        title={t('settings.soundAndHaptics')}>
         {label(t('settings.sound'))}
         <SegmentedControl
           accessibilityLabel={t('settings.sound')}

@@ -12,16 +12,21 @@ import {
 } from '@chess-open/core';
 import {
   Board,
-  Button,
-  PressableScale,
-  ThemedText,
-  boardThemes,
-  useTheme,
   type BoardArrow,
   type BoardHighlight,
+  boardThemes,
+  Button,
+  ChevronLeft,
+  GitBranch,
+  Lightbulb,
+  Play,
+  PressableScale,
+  RotateCcw,
+  Swords,
+  ThemedText,
+  useTheme,
 } from '@chess-open/ui';
 import { router } from 'expo-router';
-import { ChevronLeft, GitBranch, Lightbulb, Play, RotateCcw, Swords } from 'lucide-react-native';
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';

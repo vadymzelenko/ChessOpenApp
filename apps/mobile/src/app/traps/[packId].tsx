@@ -1,14 +1,16 @@
 import { ChessGame, type Square } from '@chess-open/core';
 import {
-  Button,
-  ThemedText,
-  useTheme,
   type BoardArrow,
   type BoardHighlight,
   type BoardMove,
+  Button,
+  ChevronRight,
+  RotateCcw,
+  Skull,
+  ThemedText,
+  useTheme,
 } from '@chess-open/ui';
 import { useLocalSearchParams } from 'expo-router';
-import { ChevronRight, RotateCcw, Skull } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';

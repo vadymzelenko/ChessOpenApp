@@ -6,7 +6,7 @@ import {
   Manrope_800ExtraBold,
   useFonts,
 } from '@expo-google-fonts/manrope';
-import { ThemeProvider, enableEntranceAnimations, useTheme } from '@chess-open/ui';
+import { ThemeProvider, enableEntranceAnimations, palettes, useTheme } from '@chess-open/ui';
 import {
   DarkTheme,
   DefaultTheme,
@@ -65,7 +65,7 @@ export default function RootLayout() {
   if (!ready) return null;
 
   return (
-    <GestureHandlerRootView style={{ flex: 1, backgroundColor: '#1E1D1B' }}>
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: palettes.dark.background }}>
       <Animated.View style={{ flex: 1, opacity: revealed }}>
         <ThemeProvider preference={theme} animationSpeed={animationSpeed}>
           <ThemedNavigation />

@@ -1,5 +1,4 @@
-import { ThemedText, useTheme } from '@chess-open/ui';
-import { Sparkles } from 'lucide-react-native';
+import { Sparkles, ThemedText, useTheme } from '@chess-open/ui';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 

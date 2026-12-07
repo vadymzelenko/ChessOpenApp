@@ -16,18 +16,23 @@ import {
 } from '@chess-open/core';
 import {
   Board,
-  Button,
-  EvalBar,
-  ThemedText,
-  boardThemes,
-  useTheme,
   type BoardArrow,
   type BoardBadge,
   type BoardHighlight,
   type BoardMove,
+  boardThemes,
+  Button,
+  EvalBar,
+  Flame,
+  Lightbulb,
+  Play,
+  SkipForward,
+  Target,
+  ThemedText,
+  Trophy,
+  useTheme,
 } from '@chess-open/ui';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Flame, Lightbulb, Play, SkipForward, Target, Trophy } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';

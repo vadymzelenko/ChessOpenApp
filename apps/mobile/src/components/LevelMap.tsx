@@ -7,28 +7,25 @@ import {
   type Stars,
 } from '@chess-open/core';
 import {
+  boardThemes,
   Button,
-  PressableScale,
-  ThemedText,
-  shade,
-  useTheme,
-  type IconComponent,
-} from '@chess-open/ui';
-import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
-import {
   Check,
-  ChessKnight,
-  ChessPawn,
-  ChessRook,
   Crown,
   Lock,
+  PieceIcon,
   Play,
+  PressableScale,
   Repeat,
   Skull,
   Star,
   Target,
-} from 'lucide-react-native';
+  ThemedText,
+  useTheme,
+  type PieceColor,
+  type PieceKind,
+} from '@chess-open/ui';
+import { LinearGradient } from 'expo-linear-gradient';
+import { router } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View, type ScrollViewInstance } from 'react-native';
@@ -41,6 +38,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Circle } from 'react-native-svg';
 
 import { usePack } from '@/hooks/usePack';
 import { getPack } from '@/packs/registry';
@@ -51,10 +49,10 @@ const GAP = 10;
 const MAX_WIDTH = 820;
 
 /** Opening blocks shown on the home screen. */
-const BLOCKS: { id: string; icon: IconComponent }[] = [
-  { id: 'london', icon: ChessRook },
-  { id: 'caro-kann', icon: ChessPawn },
-  { id: 'slav', icon: ChessKnight },
+const BLOCKS: { id: string; piece: { color: PieceColor; kind: PieceKind } }[] = [
+  { id: 'london', piece: { color: 'w', kind: 'b' } },
+  { id: 'caro-kann', piece: { color: 'b', kind: 'p' } },
+  { id: 'slav', piece: { color: 'b', kind: 'n' } },
 ];
 
 type CardState = 'done' | 'current' | 'open' | 'locked';
@@ -95,6 +93,8 @@ export function LevelMap({ packId }: { packId: string }) {
   const medals = useProgress((s) => s.medals);
   const cards = useProgress((s) => s.cards);
   const setSetting = useSettings((s) => s.set);
+  const pieceSet = useSettings((s) => s.pieceSet);
+  const board = boardThemes[useSettings((s) => s.boardTheme)];
   const [now] = useState(() => Date.now());
   const [width, setWidth] = useState(0);
   const [message, setMessage] = useState<string | null>(null);
@@ -184,64 +184,73 @@ export function LevelMap({ packId }: { packId: string }) {
   if (!index) return null;
   const meta = index.pack.meta;
   const accent = meta.accentColor;
-  const BlockIcon = BLOCKS.find((b) => b.id === packId)?.icon ?? ChessRook;
+  const c = theme.colors;
+  const piece = BLOCKS.find((b) => b.id === packId)?.piece ?? BLOCKS[0]!.piece;
 
-  const onCard = (c: Card) => {
-    if (c.state === 'locked') {
+  const onCard = (card: Card) => {
+    if (card.state === 'locked') {
       setMessage(
-        c.kind === 'boss' ? t('levels.bossLocked') : t('levels.locked', { n: Math.max(1, open) }),
+        card.kind === 'boss'
+          ? t('levels.bossLocked')
+          : t('levels.locked', { n: Math.max(1, open) }),
       );
       return;
     }
-    if (c.kind === 'level') router.push(`/line/${packId}/${c.level.lineId}`);
-    else if (c.kind === 'boss') router.push(`/exam/${packId}/${c.chapterId}`);
+    if (card.kind === 'level') router.push(`/line/${packId}/${card.level.lineId}`);
+    else if (card.kind === 'boss') router.push(`/exam/${packId}/${card.chapterId}`);
     else router.push(`/traps/${packId}`);
   };
 
   const starRow = (stars: number, size = 14) => (
     <View style={{ flexDirection: 'row', gap: 2 }}>
-      {[1, 2, 3].map((s) => (
-        <Star
-          key={s}
-          size={size}
-          color={s <= stars ? theme.colors.verified : theme.colors.border}
-          fill={s <= stars ? theme.colors.verified : 'transparent'}
-        />
+      {[1, 2, 3].map((n) => (
+        <Star key={n} size={size} color={n <= stars ? c.verified : c.surfaceRaised} />
       ))}
     </View>
   );
 
+  const bar = (value: number, color: string, height = 6) => (
+    <View
+      style={{
+        height,
+        borderRadius: height / 2,
+        backgroundColor: c.surfaceRaised,
+        overflow: 'hidden',
+      }}>
+      <View
+        style={{
+          width: `${Math.round(Math.min(1, Math.max(0, value)) * 100)}%`,
+          height,
+          borderRadius: height / 2,
+          backgroundColor: color,
+        }}
+      />
+    </View>
+  );
+
   // --- a level card ---------------------------------------------------------------------
-  const card = (c: Card) => {
-    const locked = c.state === 'locked';
-    const done = c.state === 'done';
-    const isCurrent = c.state === 'current';
-    const color = c.kind === 'boss' ? '#9B6BF2' : c.kind === 'bonus' ? '#F08A3C' : accent;
+  const card = (cd: Card) => {
+    const locked = cd.state === 'locked';
+    const done = cd.state === 'done';
+    const isCurrent = cd.state === 'current';
+    const color = cd.kind === 'boss' ? c.boss : cd.kind === 'bonus' ? c.bonus : accent;
     const title =
-      c.kind === 'level'
-        ? c.level.title.ru
-        : c.kind === 'boss'
+      cd.kind === 'level'
+        ? cd.level.title.ru
+        : cd.kind === 'boss'
           ? t('levels.boss')
           : t('levels.bonus');
+    const special = cd.kind !== 'level';
     let badge: ReactNode;
-    const badgeBg = locked
-      ? theme.colors.surfaceRaised
-      : done || c.kind !== 'level'
-        ? color
-        : `${color}26`;
-    const badgeFg = locked
-      ? theme.colors.textMuted
-      : done || c.kind !== 'level'
-        ? '#FFFFFF'
-        : color;
-    if (c.kind === 'boss') badge = <Crown color={badgeFg} size={18} />;
-    else if (c.kind === 'bonus') badge = <Skull color={badgeFg} size={18} />;
+    const badgeFg = locked ? c.textMuted : done || special ? c.background : color;
+    if (cd.kind === 'boss') badge = <Crown color={badgeFg} size={18} />;
+    else if (cd.kind === 'bonus') badge = <Skull color={badgeFg} size={18} />;
     else
       badge = (
         <ThemedText
           variant="label"
           style={{ color: badgeFg, fontFamily: theme.typography.family.extrabold, fontSize: 15 }}>
-          {c.level.n}
+          {cd.level.n}
         </ThemedText>
       );
     const body = (
@@ -249,49 +258,48 @@ export function LevelMap({ packId }: { packId: string }) {
         accessibilityRole="button"
         accessibilityState={{ disabled: locked }}
         accessibilityLabel={
-          c.kind === 'level' ? `${t('levels.level', { n: c.level.n })}: ${title}` : title
+          cd.kind === 'level' ? `${t('levels.level', { n: cd.level.n })}: ${title}` : title
         }
-        onPress={() => onCard(c)}
+        onPress={() => onCard(cd)}
         style={{
           width: cardW,
-          minHeight: Math.max(118, Math.round(cardW * 0.95)),
-          padding: 12,
-          gap: 8,
+          minHeight: Math.max(120, Math.round(cardW * 0.98)),
+          padding: theme.spacing.md,
+          gap: theme.spacing.sm,
           borderRadius: theme.radii.lg,
-          backgroundColor: isCurrent ? `${color}1A` : theme.colors.surface,
+          backgroundColor: special && !locked ? `${color}14` : c.surface,
           borderWidth: isCurrent ? 2 : 1,
-          borderColor: isCurrent ? color : done ? `${color}80` : theme.colors.border,
-          opacity: locked ? 0.55 : 1,
+          borderColor: isCurrent ? c.accent : special && !locked ? `${color}55` : c.border,
+          opacity: locked ? 0.5 : 1,
         }}>
         <View
           style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <View
             style={{
-              minWidth: 32,
-              height: 32,
-              paddingHorizontal: 6,
-              borderRadius: 10,
+              width: 34,
+              height: 34,
+              borderRadius: 17,
               alignItems: 'center',
               justifyContent: 'center',
-              backgroundColor: badgeBg,
+              backgroundColor: locked ? c.surfaceRaised : done || special ? color : `${color}22`,
             }}>
             {badge}
           </View>
           {locked ? (
-            <Lock color={theme.colors.textMuted} size={15} />
+            <Lock color={c.textMuted} size={16} />
           ) : done ? (
-            <Check color={color} size={18} strokeWidth={3} />
+            <Check color={color} size={18} />
           ) : isCurrent ? (
             <View
               style={{
-                width: 26,
-                height: 26,
-                borderRadius: 13,
+                width: 28,
+                height: 28,
+                borderRadius: 14,
                 alignItems: 'center',
                 justifyContent: 'center',
-                backgroundColor: color,
+                backgroundColor: c.accent,
               }}>
-              <Play color="#FFFFFF" size={13} fill="#FFFFFF" />
+              <Play color={c.onAccent} size={13} />
             </View>
           ) : null}
         </View>
@@ -300,22 +308,22 @@ export function LevelMap({ packId }: { packId: string }) {
           numberOfLines={3}
           style={{
             flex: 1,
-            color: locked ? theme.colors.textMuted : theme.colors.text,
-            fontFamily: theme.typography.family.semibold,
+            color: locked ? c.textMuted : c.text,
+            fontFamily: theme.typography.family.bold,
             fontSize: 13,
             lineHeight: 17,
           }}>
           {title}
         </ThemedText>
-        {c.kind === 'level' && !locked ? starRow(c.stars) : null}
-        {c.kind === 'boss' && c.medal ? (
+        {cd.kind === 'level' && !locked ? starRow(cd.stars) : null}
+        {cd.kind === 'boss' && cd.medal ? (
           <ThemedText variant="caption" tone="verified">
             {t('levels.medal')}
           </ThemedText>
         ) : null}
       </PressableScale>
     );
-    return isCurrent ? <Breathe key={c.key}>{body}</Breathe> : <View key={c.key}>{body}</View>;
+    return isCurrent ? <Breathe key={cd.key}>{body}</Breathe> : <View key={cd.key}>{body}</View>;
   };
 
   const doneLevels = levels.filter((l) => starsOf(l.lineId) > 0).length;
@@ -330,9 +338,8 @@ export function LevelMap({ packId }: { packId: string }) {
           const p = getPack(b.id);
           if (!p) return null;
           const active = b.id === packId;
-          const c = p.pack.meta.accentColor;
+          const color = p.pack.meta.accentColor;
           const bt = active ? totals : blockTotals(b.id, lines);
-          const Icon = b.icon;
           return (
             <PressableScale
               key={b.id}
@@ -343,25 +350,27 @@ export function LevelMap({ packId }: { packId: string }) {
                 if (!active) setSetting('activePack', b.id);
               }}
               style={{
-                width: 196,
+                width: 172,
                 padding: theme.spacing.md,
-                gap: 8,
+                gap: theme.spacing.sm,
                 borderRadius: theme.radii.lg,
-                backgroundColor: active ? `${c}22` : theme.colors.surface,
+                backgroundColor: active ? `${color}1F` : c.surface,
                 borderWidth: active ? 2 : 1,
-                borderColor: active ? c : theme.colors.border,
+                borderColor: active ? color : c.border,
               }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                 <View
                   style={{
-                    width: 36,
-                    height: 36,
-                    borderRadius: 10,
+                    width: 40,
+                    height: 40,
+                    borderRadius: theme.radii.md,
                     alignItems: 'center',
                     justifyContent: 'center',
-                    backgroundColor: c,
+                    backgroundColor: board.light,
+                    borderBottomWidth: 3,
+                    borderBottomColor: color,
                   }}>
-                  <Icon color="#FFFFFF" size={20} />
+                  <PieceIcon color={b.piece.color} kind={b.piece.kind} size={30} set={pieceSet} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <ThemedText variant="caption" tone="textMuted">
@@ -373,23 +382,8 @@ export function LevelMap({ packId }: { packId: string }) {
                 </View>
               </View>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                <View
-                  style={{
-                    flex: 1,
-                    height: 5,
-                    borderRadius: 3,
-                    backgroundColor: theme.colors.surfaceRaised,
-                    overflow: 'hidden',
-                  }}>
-                  <View
-                    style={{
-                      width: `${bt.max ? Math.round((bt.stars / bt.max) * 100) : 0}%`,
-                      height: 5,
-                      backgroundColor: c,
-                    }}
-                  />
-                </View>
-                <Star size={12} color={theme.colors.verified} fill={theme.colors.verified} />
+                <View style={{ flex: 1 }}>{bar(bt.max ? bt.stars / bt.max : 0, color, 5)}</View>
+                <Star size={12} color={c.verified} />
                 <ThemedText variant="caption" tone="textMuted">
                   {bt.stars}/{bt.max}
                 </ThemedText>
@@ -401,109 +395,100 @@ export function LevelMap({ packId }: { packId: string }) {
     </ScrollView>
   );
 
-  return (
-    <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
-      <ScrollView
-        ref={scroll}
-        contentContainerStyle={{ paddingBottom: theme.spacing.xxl }}
-        showsVerticalScrollIndicator={false}>
-        <LinearGradient
-          colors={[shade(accent, 0.05), shade(accent, -0.55)]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={{
-            paddingTop: insets.top + theme.spacing.lg,
-            paddingHorizontal: theme.spacing.lg,
-            paddingBottom: theme.spacing.xl,
-            overflow: 'hidden',
-          }}>
-          <View
-            pointerEvents="none"
-            style={{ position: 'absolute', right: -30, bottom: -40, opacity: 0.12 }}>
-            <BlockIcon color="#FFFFFF" size={230} strokeWidth={1.2} />
-          </View>
+  // --- hero: the active block -----------------------------------------------------------
+  const hero = (
+    <View
+      style={{
+        borderRadius: theme.radii.xl,
+        backgroundColor: c.surface,
+        borderWidth: 1,
+        borderColor: c.border,
+        padding: theme.spacing.lg,
+        gap: theme.spacing.lg,
+        overflow: 'hidden',
+      }}>
+      <LinearGradient
+        pointerEvents="none"
+        colors={[`${accent}40`, `${accent}00`]}
+        start={{ x: 1, y: 0 }}
+        end={{ x: 0.1, y: 1 }}
+        style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }}
+      />
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.spacing.lg }}>
+        <View style={{ flex: 1, gap: theme.spacing.xs }}>
+          <ThemedText variant="caption" style={{ color: accent, letterSpacing: 0.6 }}>
+            {t(index.side === 'w' ? 'levels.blockWhite' : 'levels.blockBlack').toUpperCase()}
+          </ThemedText>
+          <ThemedText variant="title">{meta.title.ru}</ThemedText>
+          <ThemedText tone="textMuted">
+            {t('levels.progress', { done: doneLevels, count: levels.length })}
+          </ThemedText>
+        </View>
+        <Ring progress={pct} color={accent} track={c.surfaceRaised} size={96}>
           <View
             style={{
-              maxWidth: MAX_WIDTH,
-              width: '100%',
-              alignSelf: 'center',
-              gap: theme.spacing.md,
+              width: 64,
+              height: 64,
+              borderRadius: 32,
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: board.light,
             }}>
-            <ThemedText variant="caption" style={{ color: 'rgba(255,255,255,0.8)' }}>
-              {t(index.side === 'w' ? 'levels.blockWhite' : 'levels.blockBlack')}
-            </ThemedText>
-            <ThemedText variant="title" style={{ color: '#FFFFFF' }}>
-              {meta.title.ru}
-            </ThemedText>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.spacing.md }}>
-              <View
-                style={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  gap: 6,
-                  paddingHorizontal: 10,
-                  paddingVertical: 4,
-                  borderRadius: theme.radii.pill,
-                  backgroundColor: 'rgba(0,0,0,0.22)',
-                }}>
-                <Star size={18} color={theme.colors.verified} fill={theme.colors.verified} />
-                <ThemedText variant="label" style={{ color: '#FFFFFF', fontSize: 16 }}>
-                  {totals.stars}/{totals.max}
-                </ThemedText>
-              </View>
-              <ThemedText style={{ color: 'rgba(255,255,255,0.88)' }}>
-                {t('levels.progress', { done: doneLevels, count: levels.length })}
-              </ThemedText>
-            </View>
-            <View
-              style={{
-                height: 8,
-                borderRadius: 4,
-                backgroundColor: 'rgba(0,0,0,0.25)',
-                overflow: 'hidden',
-              }}>
-              <View
-                style={{
-                  width: `${Math.round(pct * 100)}%`,
-                  height: 8,
-                  borderRadius: 4,
-                  backgroundColor: theme.colors.verified,
-                }}
-              />
-            </View>
-            <View style={{ flexDirection: 'row', gap: theme.spacing.sm, flexWrap: 'wrap' }}>
-              {current ? (
-                <Button
-                  variant="inverse"
-                  icon={Play}
-                  label={
-                    currentLevel
-                      ? t('levels.play', { n: currentLevel.n })
-                      : current.kind === 'boss'
-                        ? t('levels.boss')
-                        : t('levels.bonus')
-                  }
-                  onPress={() => onCard(current)}
-                />
-              ) : null}
-              <Button
-                variant="inverse"
-                icon={Repeat}
-                label={due > 0 ? t('levels.review', { count: due }) : t('review.title')}
-                onPress={() => router.push(`/review/${packId}`)}
-                style={{ backgroundColor: 'rgba(255,255,255,0.16)', borderWidth: 0 }}
-              />
-              <Button
-                variant="inverse"
-                icon={Target}
-                label={t('drill.title')}
-                onPress={() => router.push(`/drill/${packId}`)}
-                style={{ backgroundColor: 'rgba(255,255,255,0.16)', borderWidth: 0 }}
-              />
-            </View>
+            <PieceIcon color={piece.color} kind={piece.kind} size={50} set={pieceSet} />
           </View>
-        </LinearGradient>
+        </Ring>
+      </View>
+      <View style={{ gap: theme.spacing.xs }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          <Star size={16} color={c.verified} />
+          <ThemedText variant="label">
+            {totals.stars}/{totals.max}
+          </ThemedText>
+        </View>
+        {bar(pct, c.verified, 8)}
+      </View>
+      {current ? (
+        <Button
+          variant="primary"
+          icon={Play}
+          label={
+            currentLevel
+              ? t('levels.play', { n: currentLevel.n })
+              : current.kind === 'boss'
+                ? t('levels.boss')
+                : t('levels.bonus')
+          }
+          onPress={() => onCard(current)}
+        />
+      ) : null}
+      <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
+        <Button
+          variant="secondary"
+          icon={Repeat}
+          label={due > 0 ? t('levels.review', { count: due }) : t('review.title')}
+          onPress={() => router.push(`/review/${packId}`)}
+          style={{ flex: 1 }}
+        />
+        <Button
+          variant="secondary"
+          icon={Target}
+          label={t('drill.title')}
+          onPress={() => router.push(`/drill/${packId}`)}
+          style={{ flex: 1 }}
+        />
+      </View>
+    </View>
+  );
 
+  return (
+    <View style={{ flex: 1, backgroundColor: c.background }}>
+      <ScrollView
+        ref={scroll}
+        contentContainerStyle={{
+          paddingTop: insets.top + theme.spacing.lg,
+          paddingBottom: theme.spacing.xxl,
+        }}
+        showsVerticalScrollIndicator={false}>
         <View
           onLayout={(e) => setWidth(Math.round(e.nativeEvent.layout.width) - 2 * theme.spacing.lg)}
           style={{
@@ -511,15 +496,10 @@ export function LevelMap({ packId }: { packId: string }) {
             maxWidth: MAX_WIDTH,
             alignSelf: 'center',
             paddingHorizontal: theme.spacing.lg,
-            paddingTop: theme.spacing.lg,
             gap: theme.spacing.xl,
           }}>
-          <View style={{ gap: theme.spacing.sm }}>
-            <ThemedText variant="label" tone="textMuted">
-              {t('levels.blocks')}
-            </ThemedText>
-            {blocks}
-          </View>
+          <View style={{ gap: theme.spacing.sm }}>{blocks}</View>
+          {hero}
           {sections.map((s) => (
             <View
               key={s.id}
@@ -533,7 +513,7 @@ export function LevelMap({ packId }: { packId: string }) {
                     borderRadius: 17,
                     alignItems: 'center',
                     justifyContent: 'center',
-                    backgroundColor: s.n ? `${accent}26` : '#F08A3C26',
+                    backgroundColor: s.n ? `${accent}26` : `${c.bonus}26`,
                   }}>
                   {s.n ? (
                     <ThemedText
@@ -542,34 +522,18 @@ export function LevelMap({ packId }: { packId: string }) {
                       {s.n}
                     </ThemedText>
                   ) : (
-                    <Skull color="#F08A3C" size={16} />
+                    <Skull color={c.bonus} size={16} />
                   )}
                 </View>
-                <View style={{ flex: 1, gap: 4 }}>
+                <View style={{ flex: 1, gap: 6 }}>
                   <ThemedText variant="heading" style={{ fontSize: 18 }}>
                     {s.title}
                   </ThemedText>
-                  {s.max ? (
-                    <View
-                      style={{
-                        height: 4,
-                        borderRadius: 2,
-                        backgroundColor: theme.colors.surfaceRaised,
-                        overflow: 'hidden',
-                      }}>
-                      <View
-                        style={{
-                          width: `${Math.round((s.stars / s.max) * 100)}%`,
-                          height: 4,
-                          backgroundColor: accent,
-                        }}
-                      />
-                    </View>
-                  ) : null}
+                  {s.max ? bar(s.stars / s.max, accent, 4) : null}
                 </View>
                 {s.max ? (
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                    <Star size={14} color={theme.colors.verified} fill={theme.colors.verified} />
+                    <Star size={14} color={c.verified} />
                     <ThemedText variant="label" tone="textMuted">
                       {s.stars}/{s.max}
                     </ThemedText>
@@ -600,14 +564,53 @@ export function LevelMap({ packId }: { packId: string }) {
               paddingHorizontal: theme.spacing.lg,
               paddingVertical: theme.spacing.md,
               borderRadius: theme.radii.lg,
-              backgroundColor: theme.colors.surfaceRaised,
+              backgroundColor: c.surfaceRaised,
               borderWidth: 1,
-              borderColor: theme.colors.border,
+              borderColor: c.border,
             }}>
             <ThemedText>{message}</ThemedText>
           </View>
         </View>
       ) : null}
+    </View>
+  );
+}
+
+/** Circular progress around the block emblem. */
+function Ring({
+  progress,
+  color,
+  track,
+  size,
+  children,
+}: {
+  progress: number;
+  color: string;
+  track: string;
+  size: number;
+  children: ReactNode;
+}) {
+  const stroke = 6;
+  const r = (size - stroke) / 2;
+  const len = 2 * Math.PI * r;
+  return (
+    <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
+      <Svg width={size} height={size} style={{ position: 'absolute' }}>
+        <Circle cx={size / 2} cy={size / 2} r={r} stroke={track} strokeWidth={stroke} fill="none" />
+        <Circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          stroke={color}
+          strokeWidth={stroke}
+          fill="none"
+          strokeLinecap="round"
+          strokeDasharray={`${len} ${len}`}
+          strokeDashoffset={len * (1 - Math.min(1, Math.max(0, progress)))}
+          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+        />
+      </Svg>
+      {children}
     </View>
   );
 }

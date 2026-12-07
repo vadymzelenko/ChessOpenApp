@@ -16,21 +16,14 @@ import {
   type UciInfo,
 } from '@chess-open/core';
 import {
-  Board,
-  Button,
-  EvalBar,
-  PressableScale,
-  ThemedText,
   badgeStyles,
-  boardThemes,
-  useTheme,
+  Board,
   type BoardArrow,
   type BoardBadge,
   type BoardMove,
-} from '@chess-open/ui';
-import * as Clipboard from 'expo-clipboard';
-import {
+  boardThemes,
   BookOpen,
+  Button,
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
@@ -38,10 +31,15 @@ import {
   ClipboardCopy,
   ClipboardPaste,
   Cpu,
+  EvalBar,
   FlipVertical2,
   Microscope,
+  PressableScale,
   RotateCcw,
-} from 'lucide-react-native';
+  ThemedText,
+  useTheme,
+} from '@chess-open/ui';
+import * as Clipboard from 'expo-clipboard';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, TextInput, View } from 'react-native';

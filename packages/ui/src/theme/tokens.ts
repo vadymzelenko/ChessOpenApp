@@ -33,42 +33,51 @@ export interface ColorTokens {
   verified: string;
   /** ⚙ Content generated from statistics. */
   generated: string;
+  /** Chapter exam («boss») cards. */
+  boss: string;
+  /** Bonus (traps) cards. */
+  bonus: string;
   /** Translucent layer behind modals. */
   overlay: string;
 }
 
 export const palettes: Record<ThemeName, ColorTokens> = {
+  // «Полночь»: ink-navy surfaces, warm gold accent.
   dark: {
-    background: '#1E1D1B',
-    surface: '#282724',
-    surfaceRaised: '#33312E',
-    border: '#3E3C38',
-    text: '#F3F2EF',
-    textMuted: '#ADA9A1',
-    accent: '#7DB443',
-    onAccent: '#132009',
-    success: '#3FB97A',
-    warning: '#F2B441',
-    danger: '#F0635B',
-    verified: '#F5C451',
-    generated: '#8A93A6',
-    overlay: 'rgba(0, 0, 0, 0.6)',
+    background: '#0E1220',
+    surface: '#161B2C',
+    surfaceRaised: '#1F2539',
+    border: '#2A3149',
+    text: '#EEF1F8',
+    textMuted: '#9AA3BC',
+    accent: '#F5B83D',
+    onAccent: '#241703',
+    success: '#3DD68C',
+    warning: '#FF9F43',
+    danger: '#FF6B6B',
+    verified: '#FFC94D',
+    generated: '#8E97B0',
+    boss: '#A78BFA',
+    bonus: '#FF8A5B',
+    overlay: 'rgba(4, 6, 14, 0.72)',
   },
   light: {
-    background: '#F5F4F0',
+    background: '#F3F4F9',
     surface: '#FFFFFF',
     surfaceRaised: '#FFFFFF',
-    border: '#E3E1DA',
-    text: '#1B1A17',
-    textMuted: '#5E5B54',
-    accent: '#3F7A16',
+    border: '#DFE3ED',
+    text: '#121626',
+    textMuted: '#545E78',
+    accent: '#9A6400',
     onAccent: '#FFFFFF',
-    success: '#1B7F4E',
-    warning: '#94600A',
-    danger: '#C3352D',
-    verified: '#94700A',
-    generated: '#5F6779',
-    overlay: 'rgba(15, 17, 21, 0.45)',
+    success: '#13804F',
+    warning: '#A85500',
+    danger: '#C7352D',
+    verified: '#A06B00',
+    generated: '#5A6480',
+    boss: '#6D4BD8',
+    bonus: '#C2471B',
+    overlay: 'rgba(14, 18, 32, 0.45)',
   },
 };
 

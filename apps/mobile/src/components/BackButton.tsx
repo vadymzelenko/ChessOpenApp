@@ -1,6 +1,5 @@
-import { PressableScale, useTheme } from '@chess-open/ui';
+import { ChevronLeft, PressableScale, useTheme } from '@chess-open/ui';
 import { router } from 'expo-router';
-import { ChevronLeft } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 
 /** Round «back» button; falls back to `href` when there is no history (deep link). */

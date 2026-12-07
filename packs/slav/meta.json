@@ -14,6 +14,6 @@
   "eco": ["D10", "D11", "D12", "D15", "D17"],
   "style": "solid",
   "difficulty": 3,
-  "accentColor": "#8A5CC7",
+  "accentColor": "#B45FE0",
   "sources": ["Черновик курса (ИИ + проверка Stockfish), статус draft — до ручной проверки"]
 }

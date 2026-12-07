@@ -1,6 +1,13 @@
 import type { Stars } from '@chess-open/core';
-import { Button, ThemedText, useTheme } from '@chess-open/ui';
-import { ChevronRight, Map as MapIcon, RotateCcw, Star } from 'lucide-react-native';
+import {
+  Button,
+  ChevronRight,
+  MapIcon,
+  RotateCcw,
+  Star,
+  ThemedText,
+  useTheme,
+} from '@chess-open/ui';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -106,11 +113,7 @@ function PopStar({ on, index, big }: { on: boolean; index: number; big: boolean 
   const size = big ? 64 : 48;
   return (
     <Animated.View style={style}>
-      <Star
-        size={size}
-        color={on ? theme.colors.verified : theme.colors.border}
-        fill={on ? theme.colors.verified : theme.colors.surfaceRaised}
-      />
+      <Star size={size} color={on ? theme.colors.verified : theme.colors.surfaceRaised} />
     </Animated.View>
   );
 }

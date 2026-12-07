@@ -1,14 +1,17 @@
 import { ratingFromAttempt, reviewQueue, type ReviewItem } from '@chess-open/core';
 import {
-  Button,
-  ThemedText,
-  useTheme,
   type BoardArrow,
   type BoardHighlight,
   type BoardMove,
+  Button,
+  CheckCircle2,
+  HelpCircle,
+  Lightbulb,
+  ThemedText,
+  Trophy,
+  useTheme,
 } from '@chess-open/ui';
 import { router, useLocalSearchParams } from 'expo-router';
-import { CheckCircle2, HelpCircle, Lightbulb, Trophy } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';

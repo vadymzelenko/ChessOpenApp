@@ -1,6 +1,13 @@
 import { formatScore, type Factor, type MoveVerdict, type Threat } from '@chess-open/core';
-import { Button, ThemedText, badgeStyles, useTheme, type BadgeKind } from '@chess-open/ui';
-import { Eye, Undo2 } from 'lucide-react-native';
+import {
+  type BadgeKind,
+  badgeStyles,
+  Button,
+  Eye,
+  ThemedText,
+  Undo2,
+  useTheme,
+} from '@chess-open/ui';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 

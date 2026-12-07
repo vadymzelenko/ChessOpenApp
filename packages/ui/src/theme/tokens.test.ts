@@ -32,13 +32,19 @@ describe('palettes', () => {
       expect(contrastRatio(c.onAccent, c.accent)).toBeGreaterThanOrEqual(AA_TEXT);
     });
 
-    it.each(['accent', 'success', 'warning', 'danger', 'verified', 'generated'] as const)(
-      '%s is visible on background and surface',
-      (key) => {
-        expect(contrastRatio(c[key], c.background)).toBeGreaterThanOrEqual(AA_UI);
-        expect(contrastRatio(c[key], c.surface)).toBeGreaterThanOrEqual(AA_UI);
-      },
-    );
+    it.each([
+      'accent',
+      'success',
+      'warning',
+      'danger',
+      'verified',
+      'generated',
+      'boss',
+      'bonus',
+    ] as const)('%s is visible on background and surface', (key) => {
+      expect(contrastRatio(c[key], c.background)).toBeGreaterThanOrEqual(AA_UI);
+      expect(contrastRatio(c[key], c.surface)).toBeGreaterThanOrEqual(AA_UI);
+    });
   });
 });
 

@@ -17,31 +17,29 @@ import {
 } from '@chess-open/core';
 import {
   Board,
-  Button,
-  EvalBar,
-  PressableScale,
-  SegmentedControl,
-  ThemedText,
-  boardThemes,
-  useTheme,
   type BoardArrow,
   type BoardBadge,
   type BoardHighlight,
   type BoardMove,
-} from '@chess-open/ui';
-import * as Clipboard from 'expo-clipboard';
-import { router, useLocalSearchParams } from 'expo-router';
-import {
+  boardThemes,
+  Button,
   ChevronLeft,
   ChevronRight,
   ClipboardCopy,
+  EvalBar,
   Eye,
   Lightbulb,
+  PressableScale,
   RotateCcw,
+  SegmentedControl,
   Star,
   Swords,
+  ThemedText,
   Undo2,
-} from 'lucide-react-native';
+  useTheme,
+} from '@chess-open/ui';
+import * as Clipboard from 'expo-clipboard';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
@@ -771,7 +769,6 @@ export default function LineScreen() {
                   key={n}
                   size={12}
                   color={n <= best ? theme.colors.verified : theme.colors.border}
-                  fill={n <= best ? theme.colors.verified : 'transparent'}
                 />
               ))}
             </View>

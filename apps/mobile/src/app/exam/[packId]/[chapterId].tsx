@@ -1,7 +1,15 @@
 import { EXAM_PASS_SCORE, examResult, pickExamLines, type ExamLineResult } from '@chess-open/core';
-import { Button, ThemedText, useTheme, type BoardArrow, type BoardMove } from '@chess-open/ui';
+import {
+  type BoardArrow,
+  type BoardMove,
+  Button,
+  Medal,
+  RotateCcw,
+  ThemedText,
+  useTheme,
+  XCircle,
+} from '@chess-open/ui';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Medal, RotateCcw, XCircle } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';

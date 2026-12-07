@@ -18,6 +18,17 @@ export interface BoardTheme {
 }
 
 export const boardThemes = {
+  night: {
+    id: 'night',
+    light: '#DDE3EE',
+    dark: '#7D8DAE',
+    lastMove: 'rgba(245, 184, 61, 0.5)',
+    selected: 'rgba(245, 184, 61, 0.65)',
+    hint: 'rgba(14, 18, 32, 0.32)',
+    hover: 'rgba(255, 255, 255, 0.35)',
+    check: '#FF453A',
+    wrong: 'rgba(255, 69, 58, 0.6)',
+  },
   green: {
     id: 'green',
     light: '#EBECD0',

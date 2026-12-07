@@ -1,6 +1,5 @@
-import { useTheme, type IconComponent } from '@chess-open/ui';
+import { BookOpen, GitBranch, type AppIcon, Microscope, Settings, useTheme } from '@chess-open/ui';
 import { Tabs } from 'expo-router';
-import { BookOpen, GitBranch, Microscope, Settings } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Animated, Dimensions, Easing, type ColorValue } from 'react-native';
 
@@ -26,9 +25,9 @@ function slideInterpolator({ current }: { current: { progress: Animated.Value } 
   };
 }
 
-const tabIcon = (Icon: IconComponent) => {
+const tabIcon = (Icon: AppIcon) => {
   function TabIcon({ color, focused }: { color: ColorValue; focused: boolean }) {
-    return <Icon color={String(color)} size={24} strokeWidth={focused ? 2.4 : 2} />;
+    return <Icon color={String(color)} size={24} weight={focused ? 'fill' : 'regular'} />;
   }
   return TabIcon;
 };
