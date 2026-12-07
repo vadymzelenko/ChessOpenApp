@@ -1,0 +1,19 @@
+{
+  "id": "slav",
+  "format": 1,
+  "packVersion": 1,
+  "title": {
+    "ru": "Славянская защита",
+    "en": "Slav Defence"
+  },
+  "description": {
+    "ru": "Солидный ответ чёрных на 1.d4 d5 2.c4: пешка c6 держит центр, слон выходит на f5 до e6, а в главной линии чёрные берут c4 и развивают фигуры с темпом.",
+    "en": "A solid reply to the Queen's Gambit."
+  },
+  "side": "b",
+  "eco": ["D10", "D11", "D12", "D15", "D17"],
+  "style": "solid",
+  "difficulty": 3,
+  "accentColor": "#8A5CC7",
+  "sources": ["Черновик курса (ИИ + проверка Stockfish), статус draft — до ручной проверки"]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "caro-kann",
+  "format": 1,
+  "packVersion": 1,
+  "title": {
+    "ru": "Защита Каро-Канн",
+    "en": "Caro-Kann Defence"
+  },
+  "description": {
+    "ru": "Надёжный ответ чёрных на 1.e4: пешки c6–d5, слон выходит на f5 до e6, крепкая структура и понятные планы с подрывом c5.",
+    "en": "A solid reply to 1.e4."
+  },
+  "side": "b",
+  "eco": ["B12", "B18", "B10", "B13", "B14"],
+  "style": "solid",
+  "difficulty": 2,
+  "accentColor": "#3F7FB8",
+  "sources": ["Черновик курса (ИИ + проверка Stockfish), статус draft — до ручной проверки"]
+}
