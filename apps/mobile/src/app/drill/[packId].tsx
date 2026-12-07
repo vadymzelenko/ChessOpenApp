@@ -34,7 +34,9 @@ import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BackButton } from '@/components/BackButton';
+import { AltNotice } from '@/components/AltNotice';
 import { VerdictCard } from '@/components/VerdictCard';
+import { equivalentAlternative, type AltMove } from '@/services/alternative';
 import { usePack } from '@/hooks/usePack';
 import { useScreenSize } from '@/hooks/useScreenWidth';
 import { PACK_IDS } from '@/packs/registry';
@@ -77,6 +79,7 @@ export default function DrillScreen() {
   const [stepMistakes, setStepMistakes] = useState(0);
   const [hint, setHint] = useState(0);
   const [wrong, setWrong] = useState<Wrong | null>(null);
+  const [altNote, setAltNote] = useState<AltMove | null>(null);
   const [score, setScore] = useState({ solved: 0, total: 0, streak: 0, best: 0 });
   const stepStart = useRef(0);
 
@@ -89,6 +92,7 @@ export default function DrillScreen() {
     setStepMistakes(0);
     setHint(0);
     setWrong(null);
+    setAltNote(null);
     stepStart.current = Date.now();
   }, [index, task]);
 
@@ -169,7 +173,10 @@ export default function DrillScreen() {
     const exp = current.move;
     const ok =
       m.from === exp.from && m.to === exp.to && (m.promotion ?? 'q') === (exp.promotion ?? 'q');
-    if (!ok) {
+    // A move as strong as the course move is not a mistake: the course move is played.
+    const alt = ok ? null : equivalentAlternative(index, current, m);
+    setAltNote(alt);
+    if (!ok && !alt) {
       wrongFeedback();
       setMistakes((n) => n + 1);
       setStepMistakes((n) => n + 1);
@@ -274,6 +281,7 @@ export default function DrillScreen() {
           </>
         )}
       </View>
+      {altNote && !solved ? <AltNotice alt={altNote} /> : null}
       {solved ? (
         card(
           <>

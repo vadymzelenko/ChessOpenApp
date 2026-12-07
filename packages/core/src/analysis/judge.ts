@@ -131,3 +131,27 @@ export function bestOf(
   if (!vals.length) return undefined;
   return decodeMoveScore(side === 'w' ? Math.max(...vals) : Math.min(...vals));
 }
+
+/** Centipawns a move may lose against the course move and still count as equally good. */
+export const EQUIVALENT_CP = 25;
+
+/**
+ * The tried move is as strong as the course move (engine scores within
+ * EQUIVALENT_CP, or both mate equally fast): it should not count as a mistake —
+ * the app shows the course move instead of punishing the user.
+ */
+export function isEquivalentMove(verdict: MoveVerdict, side: Color): boolean {
+  const mine = verdict.score;
+  const course = verdict.courseScore;
+  if (!mine || !course) return false;
+  const sign = side === 'w' ? 1 : -1;
+  if (mine.mate !== undefined || course.mate !== undefined) {
+    return (
+      mine.mate !== undefined &&
+      course.mate !== undefined &&
+      sign * mine.mate > 0 &&
+      Math.abs(mine.mate) <= Math.abs(course.mate)
+    );
+  }
+  return sign * ((course.cp ?? 0) - (mine.cp ?? 0)) <= EQUIVALENT_CP;
+}

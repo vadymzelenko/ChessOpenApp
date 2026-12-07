@@ -1,4 +1,4 @@
-import { bestOf, judgeMove, threatsAgainst } from './judge';
+import { bestOf, isEquivalentMove, judgeMove, threatsAgainst } from './judge';
 
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
@@ -44,5 +44,39 @@ describe('judgeMove', () => {
     expect(bestOf(scores, 'w')).toEqual({ cp: 35 });
     expect(bestOf(scores, 'b')).toEqual({ cp: -90 });
     expect(bestOf(undefined, 'w')).toBeUndefined();
+  });
+});
+
+describe('isEquivalentMove', () => {
+  const START_POS = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+  const scores = { d2d4: 30, e2e4: 35, c2c4: 15, g2g4: -90 };
+  const judge = (uci: string) =>
+    judgeMove({ fenBefore: START_POS, uci, courseUci: 'd2d4', scores });
+
+  it('accepts moves as strong as the course move and rejects weaker ones', () => {
+    expect(isEquivalentMove(judge('e2e4'), 'w')).toBe(true);
+    expect(isEquivalentMove(judge('c2c4'), 'w')).toBe(true);
+    expect(isEquivalentMove(judge('g2g4'), 'w')).toBe(false);
+  });
+
+  it('works from Black’s side and needs scores', () => {
+    const black = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
+    const v = judgeMove({
+      fenBefore: black,
+      uci: 'e7e5',
+      courseUci: 'c7c6',
+      scores: { c7c6: 30, e7e5: 35, g7g5: 120 },
+    });
+    expect(isEquivalentMove(v, 'b')).toBe(true);
+    const bad = judgeMove({
+      fenBefore: black,
+      uci: 'g7g5',
+      courseUci: 'c7c6',
+      scores: { c7c6: 30, g7g5: 120 },
+    });
+    expect(isEquivalentMove(bad, 'b')).toBe(false);
+    expect(
+      isEquivalentMove(judgeMove({ fenBefore: black, uci: 'e7e5', courseUci: 'c7c6' }), 'b'),
+    ).toBe(false);
   });
 });

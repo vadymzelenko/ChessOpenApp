@@ -238,7 +238,8 @@
     "copied": "Copied",
     "eval": "Evaluation",
     "alsoFineHidden": "That is playable, but the course has another move — try to find it.",
-    "depth": "depth {{depth}}"
+    "depth": "depth {{depth}}",
+    "alt": "Also a strong move: {{mine}} — not a mistake. But the course plays {{course}} here, remember it."
   },
   "drill": {
     "title": "Positions",

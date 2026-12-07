@@ -50,7 +50,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { IdeaSheet } from '@/components/IdeaSheet';
 import { RichComment } from '@/components/RichComment';
 import { StarResult } from '@/components/StarResult';
+import { AltNotice } from '@/components/AltNotice';
 import { VerdictCard } from '@/components/VerdictCard';
+import { equivalentAlternative, type AltMove } from '@/services/alternative';
 import { useHotkeys } from '@/hooks/useHotkeys';
 import { usePack } from '@/hooks/usePack';
 import { useScreenSize } from '@/hooks/useScreenWidth';
@@ -139,6 +141,7 @@ export default function LineScreen() {
   const [stepMistakes, setStepMistakes] = useState(0);
   const [hint, setHint] = useState<HintLevel>(0);
   const [wrong, setWrong] = useState<Trial | null>(null);
+  const [altNote, setAltNote] = useState<AltMove | null>(null);
   const stepStart = useRef(0);
 
   const setPly = useCallback((p: number) => {
@@ -168,6 +171,7 @@ export default function LineScreen() {
       setHints(0);
       setRunStars(null);
       setWrong(null);
+      setAltNote(null);
       setFound(new Set());
       stepStart.current = Date.now();
     },
@@ -267,7 +271,10 @@ export default function LineScreen() {
       return true;
     }
     if (!userTurn) return false;
-    if (!ok) {
+    // A move as strong as the course move is not a mistake: the course move is played.
+    const alt = ok ? null : equivalentAlternative(index, current, m);
+    setAltNote(alt);
+    if (!ok && !alt) {
       wrongFeedback();
       setMistakes((n) => n + 1);
       setStepMistakes((n) => n + 1);
@@ -803,6 +810,7 @@ export default function LineScreen() {
   const panel = (
     <View style={{ gap: theme.spacing.md }}>
       {controls}
+      {mode === 'train' && altNote && !finished ? <AltNotice alt={altNote} /> : null}
       {mode === 'study' ? studyCard : trainCard}
       {strip}
       {tools}

@@ -7,7 +7,9 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { PanelCard, SessionLayout } from '@/components/SessionLayout';
+import { AltNotice } from '@/components/AltNotice';
 import { TrainingBoard } from '@/components/TrainingBoard';
+import { equivalentAlternative, type AltMove } from '@/services/alternative';
 import { usePosition } from '@/hooks/usePosition';
 import { usePack } from '@/hooks/usePack';
 import { PACK_IDS, getPack } from '@/packs/registry';
@@ -51,6 +53,7 @@ export default function ExamScreen() {
   const [phase, setPhase] = useState<Phase>('play');
   const [lineMistakes, setLineMistakes] = useState(0);
   const [showMove, setShowMove] = useState(false);
+  const [altNote, setAltNote] = useState<AltMove | null>(null);
   const [results, setResults] = useState<ExamLineResult[]>([]);
 
   const indexed = index ? index.lines.get(lineIds[lineIdx] ?? '') : undefined;
@@ -107,7 +110,12 @@ export default function ExamScreen() {
   const onMove = (m: BoardMove) => {
     if (!userTurn || !current || !index) return false;
     const exp = current.move;
-    if (m.from === exp.from && m.to === exp.to && (m.promotion ?? 'q') === (exp.promotion ?? 'q')) {
+    const exact =
+      m.from === exp.from && m.to === exp.to && (m.promotion ?? 'q') === (exp.promotion ?? 'q');
+    // A move as strong as the course move is not a mistake: the course move is played.
+    const alt = exact ? null : equivalentAlternative(index, current, m);
+    setAltNote(alt);
+    if (exact || alt) {
       gradeCard(index.pack.meta.id, current.keyBefore, showMove ? 1 : 3);
       moveFeedback(exp);
       advance(ply + 1);
@@ -197,19 +205,26 @@ export default function ExamScreen() {
     );
   } else {
     panel = (
-      <PanelCard tone={showMove ? 'danger' : undefined}>
-        <ThemedText variant="caption" tone="textMuted">
-          {t('exam.lineOf', { n: lineIdx + 1, total })}
-        </ThemedText>
-        <ThemedText variant="heading">
-          {showMove ? t('exam.failedLine') : userTurn ? t('line.yourMove') : t('line.opponentMove')}
-        </ThemedText>
-        {showMove && current ? (
-          <ThemedText variant="label" tone="accent">
-            {t('line.correctWas', { san: current.move.san })}
+      <>
+        {altNote ? <AltNotice alt={altNote} /> : null}
+        <PanelCard tone={showMove ? 'danger' : undefined}>
+          <ThemedText variant="caption" tone="textMuted">
+            {t('exam.lineOf', { n: lineIdx + 1, total })}
           </ThemedText>
-        ) : null}
-      </PanelCard>
+          <ThemedText variant="heading">
+            {showMove
+              ? t('exam.failedLine')
+              : userTurn
+                ? t('line.yourMove')
+                : t('line.opponentMove')}
+          </ThemedText>
+          {showMove && current ? (
+            <ThemedText variant="label" tone="accent">
+              {t('line.correctWas', { san: current.move.san })}
+            </ThemedText>
+          ) : null}
+        </PanelCard>
+      </>
     );
   }
 

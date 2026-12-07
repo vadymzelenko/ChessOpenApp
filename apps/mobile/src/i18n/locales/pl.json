@@ -252,7 +252,8 @@
     "copied": "Skopiowano",
     "eval": "Ocena pozycji",
     "alsoFineHidden": "Tak też można grać, ale w kursie jest inny ruch — spróbuj go znaleźć.",
-    "depth": "głębokość {{depth}}"
+    "depth": "głębokość {{depth}}",
+    "alt": "Też mocny ruch: {{mine}} — to nie błąd. Ale w kursie gramy tu {{course}}, zapamiętaj go."
   },
   "drill": {
     "title": "Pozycje",

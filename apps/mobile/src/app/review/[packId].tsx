@@ -14,7 +14,9 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { PanelCard, SessionLayout } from '@/components/SessionLayout';
+import { AltNotice } from '@/components/AltNotice';
 import { TrainingBoard } from '@/components/TrainingBoard';
+import { equivalentAlternative, type AltMove } from '@/services/alternative';
 import { usePosition } from '@/hooks/usePosition';
 import { usePack } from '@/hooks/usePack';
 import { PACK_IDS } from '@/packs/registry';
@@ -54,6 +56,7 @@ export default function ReviewScreen() {
   const [phase, setPhase] = useState<Phase>('replay');
   const [mistakes, setMistakes] = useState(0);
   const [hint, setHint] = useState<HintLevel>(0);
+  const [altNote, setAltNote] = useState<AltMove | null>(null);
   const [correct, setCorrect] = useState(0);
   const [lastOk, setLastOk] = useState(false);
 
@@ -122,7 +125,12 @@ export default function ReviewScreen() {
   const onMove = (m: BoardMove) => {
     if (!answering || !step) return false;
     const exp = step.move;
-    if (m.from === exp.from && m.to === exp.to && (m.promotion ?? 'q') === (exp.promotion ?? 'q')) {
+    const exact =
+      m.from === exp.from && m.to === exp.to && (m.promotion ?? 'q') === (exp.promotion ?? 'q');
+    // A move as strong as the course move is not a mistake: the course move is shown.
+    const alt = exact || !index ? null : equivalentAlternative(index, step, m);
+    setAltNote(alt);
+    if (exact || alt) {
       moveFeedback(exp);
       finishCard(true);
       return true;
@@ -179,21 +187,24 @@ export default function ReviewScreen() {
     );
   } else if (phase === 'reveal' && step) {
     panel = (
-      <PanelCard tone={lastOk ? 'success' : 'danger'}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm }}>
-          {lastOk ? (
-            <CheckCircle2 color={theme.colors.success} size={24} />
-          ) : (
-            <HelpCircle color={theme.colors.danger} size={24} />
-          )}
-          <ThemedText variant="heading">
-            {lastOk ? t('review.correct') : t('review.wasMove', { san: step.move.san })}
-          </ThemedText>
-        </View>
-        {step.annotation?.comment ? (
-          <ThemedText style={{ lineHeight: 24 }}>{step.annotation.comment.ru}</ThemedText>
-        ) : null}
-      </PanelCard>
+      <>
+        {altNote ? <AltNotice alt={altNote} /> : null}
+        <PanelCard tone={lastOk ? 'success' : 'danger'}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm }}>
+            {lastOk ? (
+              <CheckCircle2 color={theme.colors.success} size={24} />
+            ) : (
+              <HelpCircle color={theme.colors.danger} size={24} />
+            )}
+            <ThemedText variant="heading">
+              {lastOk ? t('review.correct') : t('review.wasMove', { san: step.move.san })}
+            </ThemedText>
+          </View>
+          {step.annotation?.comment ? (
+            <ThemedText style={{ lineHeight: 24 }}>{step.annotation.comment.ru}</ThemedText>
+          ) : null}
+        </PanelCard>
+      </>
     );
   } else {
     panel = (
