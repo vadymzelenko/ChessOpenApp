@@ -11,8 +11,8 @@ import {
 import { View } from 'react-native';
 import { WebView as RNWebView } from 'react-native-webview';
 
-import engineJs from '@/assets/engine/stockfish.sfjs';
-import engineWasm from '@/assets/engine/stockfish.wasm';
+import engineJs from '@/assets/engine/engine_script.sfjs';
+import engineWasm from '@/assets/engine/engine_binary.wasm';
 import { engineBridge } from '@/services/engine';
 
 /** The few WebView props used here (the library's own typings resolve to never with React 19). */
