@@ -30,12 +30,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { IdeaSheet } from '@/components/IdeaSheet';
 import { useHotkeys } from '@/hooks/useHotkeys';
 import { usePack } from '@/hooks/usePack';
+import { PACK_IDS, getPack } from '@/packs/registry';
 import { useScreenSize } from '@/hooks/useScreenWidth';
 import { moveFeedback, playSound } from '@/services/feedback';
 import { cardId, useProgress } from '@/store/progress';
 import { useSettings } from '@/store/settings';
-
-const PACK = 'london';
 
 type Tone = 'new' | 'learning' | 'learned' | 'forgotten';
 const toneOf = (c: SrsCard | undefined): Tone =>
@@ -59,15 +58,23 @@ const label = (ply: number, san: string, withNumber = true) => {
  * how often it is played and our answer; tap it to see the answer on the board
  * with its explanation. Below, the whole branch graph from the current position.
  */
-export default function TreeScreen() {
+/** Tree of the active opening block; switching blocks starts from the root. */
+export default function TreeTab() {
+  const active = useSettings((s) => s.activePack);
+  const packId = PACK_IDS.includes(active) ? active : 'london';
+  return <TreeScreen key={packId} packId={packId} />;
+}
+
+function TreeScreen({ packId }: { packId: string }) {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { width, height } = useScreenSize();
   const wide = width >= 860;
   const settings = useSettings();
+  const setSetting = settings.set;
   const cards = useProgress((s) => s.cards);
-  const index = usePack(PACK);
+  const index = usePack(packId);
   const roots = useMemo(() => (index ? repertoireTree(index) : []), [index]);
   const levels = useMemo(() => (index ? courseLevels(index) : []), [index]);
   const [path, setPath] = useState<string[]>([]);
@@ -521,9 +528,35 @@ export default function TreeScreen() {
     />
   );
   const header = (
-    <View style={{ gap: 2 }}>
+    <View style={{ gap: theme.spacing.sm }}>
       <ThemedText variant="title">{t('tree.title')}</ThemedText>
-      <ThemedText tone="textMuted">{meta.title.ru}</ThemedText>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+        {PACK_IDS.map((id) => {
+          const p = getPack(id);
+          if (!p) return null;
+          const on = id === packId;
+          return (
+            <PressableScale
+              key={id}
+              accessibilityRole="button"
+              accessibilityState={{ selected: on }}
+              accessibilityLabel={p.pack.meta.title.ru}
+              onPress={() => setSetting('activePack', id)}
+              style={{
+                paddingHorizontal: 12,
+                paddingVertical: 6,
+                borderRadius: theme.radii.pill,
+                backgroundColor: on ? p.pack.meta.accentColor : theme.colors.surface,
+                borderWidth: 1,
+                borderColor: on ? p.pack.meta.accentColor : theme.colors.border,
+              }}>
+              <ThemedText variant="label" style={{ color: on ? '#FFFFFF' : theme.colors.text }}>
+                {p.pack.meta.title.ru}
+              </ThemedText>
+            </PressableScale>
+          );
+        })}
+      </View>
     </View>
   );
   const panel = (

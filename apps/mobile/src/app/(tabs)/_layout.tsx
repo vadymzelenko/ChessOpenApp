@@ -1,6 +1,6 @@
 import { useTheme, type IconComponent } from '@chess-open/ui';
 import { Tabs } from 'expo-router';
-import { BookOpen, GitBranch, Settings } from 'lucide-react-native';
+import { BookOpen, GitBranch, Microscope, Settings } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Animated, Dimensions, Easing, type ColorValue } from 'react-native';
 
@@ -65,6 +65,10 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="tree"
         options={{ title: tr('tabs.tree'), tabBarIcon: tabIcon(GitBranch) }}
+      />
+      <Tabs.Screen
+        name="analysis"
+        options={{ title: tr('tabs.analysis'), tabBarIcon: tabIcon(Microscope) }}
       />
       <Tabs.Screen
         name="settings"

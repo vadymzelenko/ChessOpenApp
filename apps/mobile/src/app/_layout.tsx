@@ -19,6 +19,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Animated, Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { EngineHost } from '@/components/EngineHost';
 import { applyLanguage } from '@/i18n';
 import { preloadSounds } from '@/services/feedback';
 import { useProgress } from '@/store/progress';
@@ -70,6 +71,7 @@ export default function RootLayout() {
           <ThemedNavigation />
         </ThemeProvider>
       </Animated.View>
+      <EngineHost />
     </GestureHandlerRootView>
   );
 }

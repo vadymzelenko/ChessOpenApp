@@ -2,7 +2,8 @@
   "tabs": {
     "settings": "Settings",
     "course": "Course",
-    "tree": "Tree"
+    "tree": "Tree",
+    "analysis": "Analysis"
   },
   "home": {
     "heroBadge": "White · D02"
@@ -81,7 +82,11 @@
     "nextLine": "Next line",
     "idea": "Idea",
     "noComment": "A move from the course plan.",
-    "trap": "Trap"
+    "trap": "Trap",
+    "progress": "{{done}} of {{total}}",
+    "trainHint": "Play the course move on the board. A hint costs a star.",
+    "hintsUsed_one": "{{count}} hint",
+    "hintsUsed_other": "{{count}} hints"
   },
   "review": {
     "title": "Review",
@@ -192,7 +197,9 @@
     "forWhite": "As White",
     "forBlack": "As Black",
     "soon": "Soon",
-    "soonText": "This block arrives in a later version"
+    "soonText": "This block arrives in a later version",
+    "blockWhite": "Block · as White",
+    "blockBlack": "Block · as Black"
   },
   "judge": {
     "grade_best": "{{san}} — excellent move",
@@ -230,6 +237,47 @@
     "copyPgn": "Copy PGN",
     "copied": "Copied",
     "eval": "Evaluation",
-    "alsoFineHidden": "That is playable, but the course has another move — try to find it."
+    "alsoFineHidden": "That is playable, but the course has another move — try to find it.",
+    "depth": "depth {{depth}}"
+  },
+  "drill": {
+    "title": "Positions",
+    "find_one": "Find the continuation: {{count}} move",
+    "find_other": "Find the continuation: {{count}} moves",
+    "side": "You play {{side}}. Make the course move on the board.",
+    "white": "White",
+    "black": "Black",
+    "next": "Next position",
+    "skip": "Skip",
+    "solved": "Solved without mistakes!",
+    "solvedWithHelp": "Solved with a hint",
+    "from": "That position was from {{level}} “{{title}}”",
+    "openLevel": "Open the level"
+  },
+  "analysis2": {
+    "title": "Game analysis",
+    "subtitle": "Stockfish right on your device — no internet needed",
+    "engine": "Engine",
+    "on": "On",
+    "off": "Off",
+    "noEngine": "The engine is not available on this device",
+    "thinking": "Stockfish is thinking…",
+    "book": "Position from the “{{pack}}” course — the course plays {{san}} here",
+    "summary": "Accuracy",
+    "white": "White",
+    "black": "Black",
+    "accuracyHint": "Accuracy is based on how much each move lowers the winning chances, as on Lichess.",
+    "empty": "Play moves on the board or paste a game (PGN) or a position (FEN).",
+    "start": "To start",
+    "end": "To end",
+    "flip": "Flip board",
+    "analysing": "Analysing… {{pct}}% — stop",
+    "analyseGame": "Analyse the whole game",
+    "paste": "Paste",
+    "new": "New",
+    "pasteHint": "Paste a game PGN, a move list or a FEN",
+    "load": "Load",
+    "fromClipboard": "From clipboard",
+    "badText": "Could not read a game or a position"
   }
 }

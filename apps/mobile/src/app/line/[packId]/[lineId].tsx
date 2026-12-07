@@ -335,6 +335,7 @@ export default function LineScreen() {
   const nextLevel = levelNo >= 0 ? levels[levelNo + 1] : undefined;
   const annotation = mode === 'study' && !trial ? last?.annotation : undefined;
   const ourTotal = steps.filter((s) => s.ours).length;
+  const doneOurs = steps.slice(0, ply).filter((s) => s.ours).length;
 
   // --- evaluation of the shown position (pre-computed engine scores) -----------------
   const scoreAt = (): Score | undefined => {
@@ -580,9 +581,40 @@ export default function LineScreen() {
   ) : (
     card(
       <>
-        <ThemedText variant="heading">
-          {userTurn ? t('line.yourMove') : t('line.opponentMove')}
-        </ThemedText>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm }}>
+          <View
+            style={{
+              width: 12,
+              height: 12,
+              borderRadius: 6,
+              backgroundColor: userTurn ? theme.colors.accent : theme.colors.textMuted,
+            }}
+          />
+          <ThemedText variant="heading" style={{ flex: 1 }}>
+            {userTurn ? t('line.yourMove') : t('line.opponentMove')}
+          </ThemedText>
+          <ThemedText variant="label" tone="textMuted">
+            {t('line.progress', { done: doneOurs, total: ourTotal })}
+          </ThemedText>
+        </View>
+        <View
+          style={{
+            height: 6,
+            borderRadius: 3,
+            backgroundColor: theme.colors.surfaceRaised,
+            overflow: 'hidden',
+          }}>
+          <View
+            style={{
+              width: `${ourTotal ? Math.round((doneOurs / ourTotal) * 100) : 0}%`,
+              height: 6,
+              backgroundColor: theme.colors.accent,
+            }}
+          />
+        </View>
+        {userTurn && hint < 2 ? (
+          <ThemedText tone="textMuted">{t('line.trainHint')}</ThemedText>
+        ) : null}
         {userTurn && current && hint >= 2 && current.annotation?.comment ? (
           <RichComment text={current.annotation.comment.ru} />
         ) : null}
@@ -596,9 +628,14 @@ export default function LineScreen() {
             {ideaChips(current.annotation?.ideas)}
           </View>
         ) : null}
-        <ThemedText variant="caption" tone="textMuted">
-          {t('line.mistakes', { count: mistakes })}
-        </ThemedText>
+        <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
+          <Stat tone={mistakes ? theme.colors.danger : theme.colors.textMuted}>
+            {t('line.mistakes', { count: mistakes })}
+          </Stat>
+          <Stat tone={hints ? theme.colors.warning : theme.colors.textMuted}>
+            {t('line.hintsUsed', { count: hints })}
+          </Stat>
+        </View>
       </>,
     )
   );
@@ -606,7 +643,7 @@ export default function LineScreen() {
   // --- move strip and tools -------------------------------------------------------------
   const strip = (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }}>
-      {steps.map((s) => {
+      {(mode === 'train' ? steps.slice(0, ply) : steps).map((s) => {
         const on = s.ply === ply;
         const done = s.ply < ply || mode === 'study';
         return (
@@ -846,6 +883,23 @@ export default function LineScreen() {
         </View>
       ) : null}
       <IdeaSheet idea={idea} onClose={() => setIdea(null)} />
+    </View>
+  );
+}
+
+function Stat({ tone, children }: { tone: string; children: ReactNode }) {
+  const theme = useTheme();
+  return (
+    <View
+      style={{
+        paddingHorizontal: 10,
+        paddingVertical: 4,
+        borderRadius: theme.radii.pill,
+        backgroundColor: theme.colors.surfaceRaised,
+      }}>
+      <ThemedText variant="caption" style={{ color: tone }}>
+        {children}
+      </ThemedText>
     </View>
   );
 }

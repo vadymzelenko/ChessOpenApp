@@ -58,3 +58,20 @@ export function decodeMoveScore(v: number): Score {
   if (Math.abs(v) > MATE_SCORE - 1000) return { mate: Math.sign(v) * (MATE_SCORE - Math.abs(v)) };
   return { cp: v };
 }
+
+/** White's win probability in percent (0–100), Lichess scale. */
+export function winPercent(score: Score): number {
+  return 50 + 50 * winningChances(score);
+}
+
+/**
+ * Accuracy of one move (0–100) from the win percentage of the mover before and
+ * after it — the formula Lichess uses for game accuracy.
+ */
+export function moveAccuracy(before: Score, after: Score, mover: 'w' | 'b'): number {
+  const wb = mover === 'w' ? winPercent(before) : 100 - winPercent(before);
+  const wa = mover === 'w' ? winPercent(after) : 100 - winPercent(after);
+  const drop = Math.max(0, wb - wa);
+  const acc = 103.1668 * Math.exp(-0.04354 * drop) - 3.1669;
+  return Math.max(0, Math.min(100, acc));
+}

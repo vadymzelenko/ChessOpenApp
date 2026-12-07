@@ -2,7 +2,8 @@
   "tabs": {
     "settings": "Ustawienia",
     "course": "Kurs",
-    "tree": "Drzewo"
+    "tree": "Drzewo",
+    "analysis": "Analiza"
   },
   "home": {
     "heroBadge": "Białe · D02"
@@ -85,7 +86,13 @@
     "nextLine": "Następna linia",
     "idea": "Idea",
     "noComment": "Ruch zgodny z planem kursu.",
-    "trap": "Pułapka"
+    "trap": "Pułapka",
+    "progress": "{{done}} z {{total}}",
+    "trainHint": "Zagraj ruch z kursu na szachownicy. Podpowiedź kosztuje gwiazdkę.",
+    "hintsUsed_one": "{{count}} podpowiedź",
+    "hintsUsed_few": "{{count}} podpowiedzi",
+    "hintsUsed_many": "{{count}} podpowiedzi",
+    "hintsUsed_other": "{{count}} podpowiedzi"
   },
   "review": {
     "title": "Powtórki",
@@ -204,7 +211,9 @@
     "forWhite": "Białymi",
     "forBlack": "Czarnymi",
     "soon": "Wkrótce",
-    "soonText": "Ten blok pojawi się w kolejnych wersjach"
+    "soonText": "Ten blok pojawi się w kolejnych wersjach",
+    "blockWhite": "Blok · białymi",
+    "blockBlack": "Blok · czarnymi"
   },
   "judge": {
     "grade_best": "{{san}} — świetny ruch",
@@ -242,6 +251,49 @@
     "copyPgn": "Kopiuj PGN",
     "copied": "Skopiowano",
     "eval": "Ocena pozycji",
-    "alsoFineHidden": "Tak też można grać, ale w kursie jest inny ruch — spróbuj go znaleźć."
+    "alsoFineHidden": "Tak też można grać, ale w kursie jest inny ruch — spróbuj go znaleźć.",
+    "depth": "głębokość {{depth}}"
+  },
+  "drill": {
+    "title": "Pozycje",
+    "find_one": "Znajdź kontynuację: {{count}} ruch",
+    "find_few": "Znajdź kontynuację: {{count}} ruchy",
+    "find_many": "Znajdź kontynuację: {{count}} ruchów",
+    "find_other": "Znajdź kontynuację: {{count}} ruchu",
+    "side": "Grasz {{side}}. Wykonaj ruch z kursu na szachownicy.",
+    "white": "białymi",
+    "black": "czarnymi",
+    "next": "Następna pozycja",
+    "skip": "Pomiń",
+    "solved": "Rozwiązane bez błędów!",
+    "solvedWithHelp": "Rozwiązane z podpowiedzią",
+    "from": "To była pozycja z poziomu: {{level}} „{{title}}”",
+    "openLevel": "Otwórz poziom"
+  },
+  "analysis2": {
+    "title": "Analiza partii",
+    "subtitle": "Stockfish na urządzeniu — bez internetu",
+    "engine": "Silnik",
+    "on": "Wł.",
+    "off": "Wył.",
+    "noEngine": "Silnik niedostępny na tym urządzeniu",
+    "thinking": "Stockfish myśli…",
+    "book": "Pozycja z kursu „{{pack}}” — w kursie gra się tu {{san}}",
+    "summary": "Dokładność gry",
+    "white": "Białe",
+    "black": "Czarne",
+    "accuracyHint": "Dokładność liczona ze spadku szans na wygraną po każdym ruchu, jak na Lichess.",
+    "empty": "Wykonaj ruchy na szachownicy albo wklej partię (PGN) lub pozycję (FEN).",
+    "start": "Na początek",
+    "end": "Na koniec",
+    "flip": "Obróć szachownicę",
+    "analysing": "Analiza… {{pct}}% — zatrzymaj",
+    "analyseGame": "Analiza całej partii",
+    "paste": "Wklej",
+    "new": "Nowa",
+    "pasteHint": "Wklej PGN partii, listę ruchów albo FEN pozycji",
+    "load": "Wczytaj",
+    "fromClipboard": "Ze schowka",
+    "badText": "Nie udało się odczytać partii ani pozycji"
   }
 }

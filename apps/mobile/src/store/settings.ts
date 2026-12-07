@@ -29,6 +29,8 @@ export interface Settings {
   soundSet: SoundSet;
   haptics: boolean;
   language: LanguageSetting;
+  /** Opening block shown on the home screen and in the tree. */
+  activePack: string;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -43,6 +45,7 @@ export const DEFAULT_SETTINGS: Settings = {
   soundSet: 'wood',
   haptics: true,
   language: 'auto',
+  activePack: 'london',
 };
 
 interface SettingsState extends Settings {

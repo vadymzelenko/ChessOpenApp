@@ -1,4 +1,11 @@
-import { classifyMove, formatScore, winProbability, winningChances } from './score';
+import {
+  classifyMove,
+  formatScore,
+  moveAccuracy,
+  winPercent,
+  winProbability,
+  winningChances,
+} from './score';
 import { normalizeCastling, parseUciInfo, pvToSan, toWhitePov } from './uci';
 
 describe('parseUciInfo', () => {
@@ -72,5 +79,19 @@ describe('normalizeCastling', () => {
     expect(normalizeCastling(fen, 'e2e4')).toBe('e2e4');
     // A rook (not a king) moving e1→h1 stays as is.
     expect(normalizeCastling('4k3/8/8/8/8/8/8/K3R3 w - - 0 1', 'e1h1')).toBe('e1h1');
+  });
+});
+
+describe('moveAccuracy', () => {
+  it('is ~100 for a move that keeps the evaluation and drops with the evaluation', () => {
+    expect(moveAccuracy({ cp: 30 }, { cp: 30 }, 'w')).toBeGreaterThan(99);
+    expect(moveAccuracy({ cp: 30 }, { cp: 60 }, 'w')).toBeGreaterThan(99);
+    const small = moveAccuracy({ cp: 30 }, { cp: -50 }, 'w');
+    const big = moveAccuracy({ cp: 30 }, { cp: -400 }, 'w');
+    expect(small).toBeLessThan(90);
+    expect(big).toBeLessThan(small);
+    // Black's view: the score going up is bad for Black.
+    expect(moveAccuracy({ cp: 0 }, { cp: 300 }, 'b')).toBeLessThan(60);
+    expect(winPercent({ cp: 0 })).toBeCloseTo(50);
   });
 });
