@@ -40,6 +40,7 @@ import {
   useTheme,
 } from '@chess-open/ui';
 import * as Clipboard from 'expo-clipboard';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, TextInput, View } from 'react-native';
@@ -114,6 +115,9 @@ export default function AnalysisScreen() {
   const [text, setText] = useState('');
   const [toast, setToast] = useState<string | null>(null);
   const runId = useRef(0);
+  // Opened from a level («Анализ»): /analyze?fen=…&moves=e2e4 e7e5&side=b
+  const params = useLocalSearchParams<{ fen?: string; moves?: string; side?: string }>();
+  const standalone = !!params.side;
 
   const fen = cursor === 0 ? startFen : moves[cursor - 1]!.fenAfter;
   const game = useMemo(() => new ChessGame(fen), [fen]);
@@ -261,6 +265,32 @@ export default function AnalysisScreen() {
     setPasting(false);
     setText('');
   };
+  useEffect(() => {
+    if (!params.side) return;
+    const from = params.fen || START_FEN;
+    const g = new ChessGame(from);
+    const recs: MoveRecord[] = [];
+    for (const uci of (params.moves ?? '').split(' ').filter(Boolean)) {
+      const rec = g.play({
+        from: uci.slice(0, 2) as Square,
+        to: uci.slice(2, 4) as Square,
+        promotion: (uci[4] as 'q' | 'r' | 'b' | 'n' | undefined) ?? undefined,
+      });
+      if (!rec) break;
+      recs.push(rec);
+    }
+    runId.current++;
+    // Loading the linked position after hydration (the pre-rendered page has no params),
+    // so it has to happen in an effect.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setProgress(null);
+    setStartFen(from);
+    setMoves(recs);
+    setEvals({});
+    setCursor(recs.length);
+    setOrientation(params.side === 'b' ? 'b' : 'w');
+  }, [params.fen, params.moves, params.side]);
+
   const reset = () => {
     stopAnalysis();
     setStartFen(START_FEN);
@@ -609,9 +639,31 @@ export default function AnalysisScreen() {
   );
 
   const header = (
-    <View style={{ gap: 2 }}>
-      <ThemedText variant="title">{t('analysis2.title')}</ThemedText>
-      <ThemedText tone="textMuted">{t('analysis2.subtitle')}</ThemedText>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm }}>
+      {standalone ? (
+        <PressableScale
+          accessibilityRole="button"
+          accessibilityLabel={t('course.back')}
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+          style={{
+            width: 40,
+            height: 40,
+            borderRadius: 20,
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: theme.colors.surface,
+          }}>
+          <ChevronLeft color={theme.colors.text} size={22} />
+        </PressableScale>
+      ) : null}
+      <View style={{ flex: 1 }}>
+        <ThemedText variant="heading" style={{ fontSize: 20 }}>
+          {t('analysis2.title')}
+        </ThemedText>
+        <ThemedText variant="caption" tone="textMuted" numberOfLines={1}>
+          {t('analysis2.subtitle')}
+        </ThemedText>
+      </View>
     </View>
   );
   const panel = (

@@ -84,9 +84,18 @@
     "noComment": "A move from the course plan.",
     "trap": "Trap",
     "progress": "{{done}} of {{total}}",
-    "trainHint": "Play the course move on the board. A hint costs a star.",
+    "trainHint": "Play the course move from memory. A hint costs a star.",
     "hintsUsed_one": "{{count}} hint",
-    "hintsUsed_other": "{{count}} hints"
+    "hintsUsed_other": "{{count}} hints",
+    "playThis": "Play {{move}}",
+    "onlyThis": "This position teaches {{san}} — play it.",
+    "altTry": "{{san}} is also strong, but the course teaches a different move here. Find it (no penalty).",
+    "wrongTry": "Not that move. Try again.",
+    "opponentPlayed": "Opponent: {{move}}",
+    "analyse": "Analyse",
+    "playForMe": "Play it for me",
+    "studyDone": "Line learned!",
+    "studyDoneHint": "Now play it from memory for stars."
   },
   "review": {
     "title": "Review",
@@ -239,7 +248,7 @@
     "eval": "Evaluation",
     "alsoFineHidden": "That is playable, but the course has another move — try to find it.",
     "depth": "depth {{depth}}",
-    "alt": "Also a strong move: {{mine}} — not a mistake. But the course plays {{course}} here, remember it."
+    "alt": "{{mine}} is also strong, but a different move is taught here. Find it — no penalty."
   },
   "drill": {
     "title": "Positions",

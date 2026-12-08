@@ -32,7 +32,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#1E1D1B",
+          "backgroundColor": "#0E1220",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
@@ -42,6 +42,6 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "backgroundColor": "#1E1D1B"
+    "backgroundColor": "#0E1220"
   }
 }

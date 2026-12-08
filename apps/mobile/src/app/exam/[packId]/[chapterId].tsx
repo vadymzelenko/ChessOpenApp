@@ -62,6 +62,7 @@ export default function ExamScreen() {
   const [lineMistakes, setLineMistakes] = useState(0);
   const [showMove, setShowMove] = useState(false);
   const [altNote, setAltNote] = useState<AltMove | null>(null);
+  const [stepMisses, setStepMisses] = useState(0);
   const [results, setResults] = useState<ExamLineResult[]>([]);
 
   const indexed = index ? index.lines.get(lineIds[lineIdx] ?? '') : undefined;
@@ -75,6 +76,7 @@ export default function ExamScreen() {
   const advance = (nextPly: number) => {
     setPly(nextPly);
     setShowMove(false);
+    setStepMisses(0);
     if (indexed && nextPly >= steps.length) {
       setResults((r) => [...r, { lineId: indexed.line.id, mistakes: lineMistakes }]);
       setPhase('between');
@@ -100,6 +102,7 @@ export default function ExamScreen() {
     const id = setTimeout(() => {
       const next = lineIdx + 1;
       setPly(0);
+      setStepMisses(0);
       setLineMistakes(0);
       if (next >= lineIds.length) {
         const r = examResult(results);
@@ -120,10 +123,11 @@ export default function ExamScreen() {
     const exp = current.move;
     const exact =
       m.from === exp.from && m.to === exp.to && (m.promotion ?? 'q') === (exp.promotion ?? 'q');
-    // A move as strong as the course move is not a mistake: the course move is played.
+    // A move as strong as the course move is no mistake, but the course move is the answer.
     const alt = exact ? null : equivalentAlternative(index, current, m);
     setAltNote(alt);
-    if (exact || alt) {
+    if (alt) return false;
+    if (exact) {
       gradeCard(index.pack.meta.id, current.keyBefore, showMove ? 1 : 3);
       moveFeedback(exp);
       advance(ply + 1);
@@ -131,7 +135,10 @@ export default function ExamScreen() {
     }
     wrongFeedback();
     if (!showMove) setLineMistakes((n) => n + 1);
-    setShowMove(true);
+    // The answer is not revealed at once: only after the third miss in a row.
+    const misses = stepMisses + 1;
+    setStepMisses(misses);
+    if (misses >= 3) setShowMove(true);
     return false;
   };
 
@@ -147,6 +154,7 @@ export default function ExamScreen() {
     setPly(0);
     setLineMistakes(0);
     setShowMove(false);
+    setStepMisses(0);
     setResults([]);
     setPhase('play');
   };

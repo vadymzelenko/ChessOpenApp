@@ -130,17 +130,18 @@ export default function ReviewScreen() {
     const exp = step.move;
     const exact =
       m.from === exp.from && m.to === exp.to && (m.promotion ?? 'q') === (exp.promotion ?? 'q');
-    // A move as strong as the course move is not a mistake: the course move is shown.
+    // A move as strong as the course move is no mistake, but the course move is the answer.
     const alt = exact || !index ? null : equivalentAlternative(index, step, m);
     setAltNote(alt);
-    if (exact || alt) {
+    if (alt) return false;
+    if (exact) {
       moveFeedback(exp);
       finishCard(true);
       return true;
     }
     wrongFeedback();
     setMistakes((n) => n + 1);
-    if (mistakes >= 1) setHint(3);
+    if (mistakes >= 2) setHint(3);
     return false;
   };
 

@@ -88,11 +88,20 @@
     "noComment": "Ruch zgodny z planem kursu.",
     "trap": "Pułapka",
     "progress": "{{done}} z {{total}}",
-    "trainHint": "Zagraj ruch z kursu na szachownicy. Podpowiedź kosztuje gwiazdkę.",
+    "trainHint": "Zagraj ruch z kursu z pamięci. Podpowiedź kosztuje gwiazdkę.",
     "hintsUsed_one": "{{count}} podpowiedź",
     "hintsUsed_few": "{{count}} podpowiedzi",
     "hintsUsed_many": "{{count}} podpowiedzi",
-    "hintsUsed_other": "{{count}} podpowiedzi"
+    "hintsUsed_other": "{{count}} podpowiedzi",
+    "playThis": "Zagraj {{move}}",
+    "onlyThis": "Tu uczymy właśnie {{san}} — zagraj go.",
+    "altTry": "{{san}} to też mocny ruch, ale kurs w tej pozycji uczy innego. Znajdź go (bez kary).",
+    "wrongTry": "To nie ten ruch. Spróbuj jeszcze raz.",
+    "opponentPlayed": "Przeciwnik: {{move}}",
+    "analyse": "Analiza",
+    "playForMe": "Zagraj za mnie",
+    "studyDone": "Linia przerobiona!",
+    "studyDoneHint": "Teraz zagraj ją z pamięci po gwiazdki."
   },
   "review": {
     "title": "Powtórki",
@@ -253,7 +262,7 @@
     "eval": "Ocena pozycji",
     "alsoFineHidden": "Tak też można grać, ale w kursie jest inny ruch — spróbuj go znaleźć.",
     "depth": "głębokość {{depth}}",
-    "alt": "Też mocny ruch: {{mine}} — to nie błąd. Ale w kursie gramy tu {{course}}, zapamiętaj go."
+    "alt": "{{mine}} to też mocny ruch, ale tu uczymy innego. Znajdź go — bez kary."
   },
   "drill": {
     "title": "Pozycje",

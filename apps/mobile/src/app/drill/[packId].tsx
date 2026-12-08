@@ -178,10 +178,11 @@ export default function DrillScreen() {
     const exp = current.move;
     const ok =
       m.from === exp.from && m.to === exp.to && (m.promotion ?? 'q') === (exp.promotion ?? 'q');
-    // A move as strong as the course move is not a mistake: the course move is played.
+    // A move as strong as the course move is no mistake, but the course move is the answer.
     const alt = ok ? null : equivalentAlternative(index, current, m);
     setAltNote(alt);
-    if (!ok && !alt) {
+    if (alt) return false;
+    if (!ok) {
       wrongFeedback();
       setMistakes((n) => n + 1);
       setStepMistakes((n) => n + 1);
@@ -197,7 +198,7 @@ export default function DrillScreen() {
             scores: moveEvals[current.keyBefore],
           }),
         });
-      if (stepMistakes >= 1) setHint(3);
+      if (stepMistakes >= 2) setHint(3);
       return false;
     }
     gradeCard(

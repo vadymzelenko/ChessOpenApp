@@ -27,8 +27,8 @@ const manifest = {
   start_url: `${base}/`,
   scope: `${base}/`,
   display: 'standalone',
-  background_color: '#1E1D1B',
-  theme_color: '#1E1D1B',
+  background_color: '#0E1220',
+  theme_color: '#0E1220',
   icons: [
     { src: `${base}/icons/icon-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' },
     { src: `${base}/icons/icon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -66,9 +66,23 @@ self.addEventListener('fetch', (e) => {
 `;
 writeFileSync(join(dist, 'sw.js'), sw);
 
+// iPhone home-screen app: full screen under the status bar (content uses the
+// safe-area insets), no pinch / double-tap zoom, and the page itself never
+// scrolls or rubber-bands — only the app's own scroll views do.
+const VIEWPORT =
+  '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>';
+const SHELL_CSS =
+  '<style id="pwa-shell">html,body{overscroll-behavior:none;background:#0E1220}' +
+  'body{position:fixed;inset:0;width:100%;touch-action:manipulation;' +
+  '-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}</style>';
 const head =
   `<link rel="manifest" href="${base}/manifest.webmanifest">` +
-  `<meta name="theme-color" content="#1E1D1B">` +
+  `<meta name="theme-color" content="#0E1220">` +
+  `<meta name="apple-mobile-web-app-capable" content="yes">` +
+  `<meta name="mobile-web-app-capable" content="yes">` +
+  `<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">` +
+  `<meta name="apple-mobile-web-app-title" content="Chess Open">` +
+  SHELL_CSS +
   `<link rel="apple-touch-icon" href="${base}/icons/icon-192.png">` +
   `<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('${base}/sw.js',{scope:'${base}/'})})}</script>`;
 
@@ -80,7 +94,10 @@ const walk = (dir: string) => {
     else if (name.endsWith('.html')) {
       const html = readFileSync(p, 'utf8');
       if (!html.includes('manifest.webmanifest')) {
-        writeFileSync(p, html.replace('</head>', `${head}</head>`));
+        const page = html
+          .replace(/<meta name="viewport"[^>]*>/, VIEWPORT)
+          .replace('</head>', `${head}</head>`);
+        writeFileSync(p, page);
         pages++;
       }
     }

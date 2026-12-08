@@ -10,7 +10,16 @@ const TOKEN =
  * Course comment with moves and squares picked out, so the eye finds them
  * quickly (larger type and line height for reading).
  */
-export function RichComment({ text, style }: { text: string; style?: TextStyle }) {
+export function RichComment({
+  text,
+  style,
+  muted,
+}: {
+  text: string;
+  style?: TextStyle;
+  /** Secondary context (e.g. the opponent's move): smaller and dimmer. */
+  muted?: boolean;
+}) {
   const theme = useTheme();
   const parts: ReactNode[] = [];
   let last = 0;
@@ -36,7 +45,13 @@ export function RichComment({ text, style }: { text: string; style?: TextStyle }
   }
   if (last < text.length) parts.push(text.slice(last));
   return (
-    <ThemedText style={[{ fontSize: 17, lineHeight: 27, letterSpacing: 0.1 }, style]}>
+    <ThemedText
+      style={[
+        muted
+          ? { fontSize: 14, lineHeight: 20, color: theme.colors.textMuted }
+          : { fontSize: 17, lineHeight: 27, letterSpacing: 0.1 },
+        style,
+      ]}>
       {parts}
     </ThemedText>
   );
