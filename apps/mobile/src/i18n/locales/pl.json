@@ -3,7 +3,8 @@
     "settings": "Ustawienia",
     "course": "Kurs",
     "tree": "Drzewo",
-    "analysis": "Analiza"
+    "analysis": "Analiza",
+    "endgame": "Końcówki"
   },
   "home": {
     "heroBadge": "Białe · D02"
@@ -305,5 +306,54 @@
     "load": "Wczytaj",
     "fromClipboard": "Ze schowka",
     "badText": "Nie udało się odczytać partii ani pozycji"
+  },
+  "endgame": {
+    "title": "Końcówki",
+    "subtitle": "Za każdym razem nowa pozycja. Daj mata przeciw Stockfishowi.",
+    "level1": "Początkujący",
+    "level2": "Średni",
+    "level3": "Trudny",
+    "wins_one": "{{count}} wygrana",
+    "wins_few": "{{count}} wygrane",
+    "wins_many": "{{count}} wygranych",
+    "wins_other": "{{count}} wygranej",
+    "youWhite": "Grasz białymi",
+    "youBlack": "Grasz czarnymi",
+    "preparing": "Przygotowuję pozycję…",
+    "yourMove": "Twój ruch — daj mata",
+    "thinking": "Przeciwnik myśli…",
+    "won": "Mat! Wygrana w {{count}} ruchach",
+    "draw": "Remis — wygrana stracona",
+    "lost": "Porażka",
+    "again": "Spróbuj nowej pozycji — jest ich nieskończenie wiele.",
+    "undo": "Cofnij ruch",
+    "hint": "Podpowiedź",
+    "newPosition": "Nowa pozycja",
+    "kinds": {
+      "kq": {
+        "title": "Hetman przeciw królowi",
+        "tip": "Hetman zamyka króla w „pudełku”, twój król idzie z pomocą. Uważaj na pata!"
+      },
+      "kr": {
+        "title": "Wieża przeciw królowi",
+        "tip": "Wieża odcina króla linią, twój król staje naprzeciw — krok po kroku do krawędzi."
+      },
+      "kp": {
+        "title": "Pionek do hetmana",
+        "tip": "Król idzie przed pionkiem i zajmuje pola kluczowe. Promuj pionka i daj mata."
+      },
+      "kbb": {
+        "title": "Dwa gońce",
+        "tip": "Gońce obok siebie budują ścianę, król pomaga. Zapędź króla do rogu."
+      },
+      "kqkr": {
+        "title": "Hetman przeciw wieży",
+        "tip": "Trudne: widełkami i szachami wygraj wieżę, potem mat."
+      },
+      "kbn": {
+        "title": "Goniec i skoczek",
+        "tip": "Mistrzowski mat: zapędź króla do rogu koloru twojego gońca."
+      }
+    }
   }
 }

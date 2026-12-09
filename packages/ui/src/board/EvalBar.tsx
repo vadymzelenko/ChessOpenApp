@@ -1,6 +1,6 @@
 import type { Color } from '@chess-open/core';
 import { useEffect, useState } from 'react';
-import { View, type LayoutChangeEvent } from 'react-native';
+import { Text, View, type LayoutChangeEvent } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -15,13 +15,15 @@ export interface EvalBarProps {
   chances: number | null;
   orientation?: Color;
   width?: number;
+  /** Score text (e.g. «+0.4», «M3») printed at the end of the better side, like chess.com. */
+  label?: string;
 }
 
 /**
  * Vertical evaluation bar (ТЗ §7): the white part grows from White's side.
  * Animated with a transform only (ТЗ §10: 300 ms, from theme durations).
  */
-export function EvalBar({ chances, orientation = 'w', width = 12 }: EvalBarProps) {
+export function EvalBar({ chances, orientation = 'w', width = 12, label }: EvalBarProps) {
   const t = useTheme();
   const [height, setHeight] = useState(0);
   const share = chances === null ? 0.5 : (chances + 1) / 2; // white share 0..1
@@ -40,6 +42,9 @@ export function EvalBar({ chances, orientation = 'w', width = 12 }: EvalBarProps
     transform: [{ translateY: orientation === 'w' ? offset.get() : -offset.get() }],
   }));
 
+  // White ahead → the number sits on the white part (White's end of the bar).
+  const whiteAhead = (chances ?? 0) >= 0;
+  const atBottom = whiteAhead === (orientation === 'w');
   const onLayout = (e: LayoutChangeEvent) => setHeight(e.nativeEvent.layout.height);
   return (
     <View
@@ -78,6 +83,23 @@ export function EvalBar({ chances, orientation = 'w', width = 12 }: EvalBarProps
           opacity: 0.6,
         }}
       />
+      {label && chances !== null ? (
+        <Text
+          numberOfLines={1}
+          allowFontScaling={false}
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            [atBottom ? 'bottom' : 'top']: 3,
+            textAlign: 'center',
+            fontSize: width >= 24 ? 10 : 8,
+            fontFamily: t.typography.family.extrabold,
+            color: whiteAhead ? '#2A2B31' : '#F2F2EE',
+          }}>
+          {label.replace('+', '').replace('#', 'M').replace('−', '-')}
+        </Text>
+      ) : null}
     </View>
   );
 }

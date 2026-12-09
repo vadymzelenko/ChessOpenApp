@@ -28,7 +28,18 @@ const LEVEL_RANK: Record<LineLevel, number> = { base: 0, advanced: 1, deep: 2 };
  * keeping the author's order otherwise. Lines without enough moves of their
  * own (move orders that transpose into another level) are not levels.
  */
-export function courseLevels(index: PackIndex): CourseLevel[] {
+export function courseLevels(index: PackIndex): readonly CourseLevel[] {
+  // Depends only on the immutable index: computed once per index.
+  const hit = levelCache.get(index);
+  if (hit) return hit;
+  const levels = buildLevels(index);
+  levelCache.set(index, levels);
+  return levels;
+}
+
+const levelCache = new WeakMap<PackIndex, readonly CourseLevel[]>();
+
+function buildLevels(index: PackIndex): CourseLevel[] {
   const ordered: IndexedLine[] = [];
   for (const chapter of index.pack.course.chapters) {
     const lines = chapter.lines

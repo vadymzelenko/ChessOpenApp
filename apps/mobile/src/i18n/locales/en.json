@@ -3,7 +3,8 @@
     "settings": "Settings",
     "course": "Course",
     "tree": "Tree",
-    "analysis": "Analysis"
+    "analysis": "Analysis",
+    "endgame": "Endgames"
   },
   "home": {
     "heroBadge": "White · D02"
@@ -289,5 +290,52 @@
     "load": "Load",
     "fromClipboard": "From clipboard",
     "badText": "Could not read a game or a position"
+  },
+  "endgame": {
+    "title": "Endgames",
+    "subtitle": "A new position every time. Checkmate Stockfish.",
+    "level1": "Beginner",
+    "level2": "Intermediate",
+    "level3": "Hard",
+    "wins_one": "{{count}} win",
+    "wins_other": "{{count}} wins",
+    "youWhite": "You play White",
+    "youBlack": "You play Black",
+    "preparing": "Setting up…",
+    "yourMove": "Your move — checkmate",
+    "thinking": "Opponent is thinking…",
+    "won": "Checkmate! Won in {{count}} moves",
+    "draw": "Draw — the win slipped away",
+    "lost": "Lost",
+    "again": "Try a new position — there are endless ones.",
+    "undo": "Take back",
+    "hint": "Hint",
+    "newPosition": "New position",
+    "kinds": {
+      "kq": {
+        "title": "Queen vs king",
+        "tip": "The queen boxes the king in, your king comes to help. Watch out for stalemate!"
+      },
+      "kr": {
+        "title": "Rook vs king",
+        "tip": "The rook cuts the king off, your king stands opposite — step by step to the edge."
+      },
+      "kp": {
+        "title": "Pawn to queen",
+        "tip": "The king walks in front of the pawn and takes the key squares. Promote and mate."
+      },
+      "kbb": {
+        "title": "Two bishops",
+        "tip": "Bishops side by side form a wall, the king helps. Drive the king into a corner."
+      },
+      "kqkr": {
+        "title": "Queen vs rook",
+        "tip": "Hard: win the rook with forks and checks, then mate."
+      },
+      "kbn": {
+        "title": "Bishop and knight",
+        "tip": "The master mate: drive the king to a corner of your bishop’s colour."
+      }
+    }
   }
 }

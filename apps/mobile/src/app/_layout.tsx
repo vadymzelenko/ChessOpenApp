@@ -97,16 +97,28 @@ function useWebReveal(fontsReady: boolean, onSettled: () => void): Animated.Valu
     // Hydration (incl. lazy Suspense boundaries) is over by now: switch to the
     // user's language while still hidden, then fade in.
     let fade: ReturnType<typeof setTimeout> | undefined;
-    const id = setTimeout(() => {
+    let idle: number | undefined;
+    const settle = () => {
       onSettled();
       fade = setTimeout(() => {
         Animated.timing(opacity, { toValue: 1, duration: 220, useNativeDriver: false }).start(() =>
           enableEntranceAnimations(),
         );
       }, 80);
+    };
+    // Hydration runs in scheduler slices (cached reloads start it sooner and lazy
+    // routes finish later): wait until the main thread is idle before switching.
+    const id = setTimeout(() => {
+      const ric = (
+        globalThis as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
+      ).requestIdleCallback;
+      if (ric) idle = ric(settle, { timeout: 2000 });
+      else settle();
     }, 300);
     return () => {
       clearTimeout(id);
+      const cic = (globalThis as { cancelIdleCallback?: (h: number) => void }).cancelIdleCallback;
+      if (idle !== undefined && cic) cic(idle);
       if (fade) clearTimeout(fade);
     };
   }, [go, opacity, onSettled]);

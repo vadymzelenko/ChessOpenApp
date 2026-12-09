@@ -29,14 +29,6 @@ import { router } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View, type ScrollViewInstance } from 'react-native';
-import Animated, {
-  Easing,
-  useAnimatedStyle,
-  useSharedValue,
-  withRepeat,
-  withSequence,
-  withTiming,
-} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 
@@ -323,7 +315,7 @@ export function LevelMap({ packId }: { packId: string }) {
         ) : null}
       </PressableScale>
     );
-    return isCurrent ? <Breathe key={cd.key}>{body}</Breathe> : <View key={cd.key}>{body}</View>;
+    return <View key={cd.key}>{body}</View>;
   };
 
   const doneLevels = levels.filter((l) => starsOf(l.lineId) > 0).length;
@@ -438,15 +430,6 @@ export function LevelMap({ packId }: { packId: string }) {
           </View>
         </Ring>
       </View>
-      <View style={{ gap: theme.spacing.xs }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-          <Star size={16} color={c.verified} />
-          <ThemedText variant="label">
-            {totals.stars}/{totals.max}
-          </ThemedText>
-        </View>
-        {bar(pct, c.verified, 8)}
-      </View>
       {current ? (
         <Button
           variant="primary"
@@ -529,7 +512,6 @@ export function LevelMap({ packId }: { packId: string }) {
                   <ThemedText variant="heading" style={{ fontSize: 18 }}>
                     {s.title}
                   </ThemedText>
-                  {s.max ? bar(s.stars / s.max, accent, 4) : null}
                 </View>
                 {s.max ? (
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
@@ -613,24 +595,4 @@ function Ring({
       {children}
     </View>
   );
-}
-
-/** The current level card gently «breathes» (transform only). */
-function Breathe({ children }: { children: ReactNode }) {
-  const theme = useTheme();
-  const p = useSharedValue(1);
-  useEffect(() => {
-    if (theme.animationsDisabled) return;
-    p.set(
-      withRepeat(
-        withSequence(
-          withTiming(1.04, { duration: 900, easing: Easing.inOut(Easing.quad) }),
-          withTiming(1, { duration: 900, easing: Easing.inOut(Easing.quad) }),
-        ),
-        -1,
-      ),
-    );
-  }, [p, theme.animationsDisabled]);
-  const style = useAnimatedStyle(() => ({ transform: [{ scale: p.get() }] }));
-  return <Animated.View style={style}>{children}</Animated.View>;
 }

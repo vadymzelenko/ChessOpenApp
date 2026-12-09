@@ -1,6 +1,12 @@
 import {
   ChessGame,
+  bestOf,
   courseLevels,
+  decodeMoveScore,
+  formatScore,
+  positionKey,
+  winningChances,
+  type Score,
   ratingFromAttempt,
   type Idea,
   type LineStep,
@@ -15,6 +21,7 @@ import {
   type BoardMove,
   boardThemes,
   Button,
+  EvalBar,
   ChevronLeft,
   ChevronRight,
   Lightbulb,
@@ -22,7 +29,6 @@ import {
   PressableScale,
   RotateCcw,
   SegmentedControl,
-  Star,
   Swords,
   ThemedText,
   useTheme,
@@ -270,6 +276,22 @@ export default function LineScreen() {
       }),
     );
 
+  // --- evaluation of the shown position (pre-computed engine scores) -----------------
+  const scoreAt = (): Score | undefined => {
+    const moveEvals = index.pack.moveEvals;
+    const key = positionKey(fen);
+    const turn = fen.split(' ')[1] === 'b' ? 'b' : 'w';
+    if (turn === index.side) {
+      const s = bestOf(moveEvals[key], turn);
+      if (s) return s;
+    } else if (last?.ours) {
+      const v = moveEvals[last.keyBefore]?.[last.move.uci];
+      if (v !== undefined) return decodeMoveScore(v);
+    }
+    return index.pack.evals[key];
+  };
+  const score = scoreAt();
+
   // --- board drawings ----------------------------------------------------------------
   const arrows: BoardArrow[] = [];
   const highlights: BoardHighlight[] = [];
@@ -406,9 +428,11 @@ export default function LineScreen() {
           <ThemedText variant="heading" style={{ flex: 1 }}>
             {userTurn ? t('line.yourMove') : t('line.opponentMove')}
           </ThemedText>
-          <ThemedText variant="label" tone={mistakes ? 'danger' : 'textMuted'}>
-            {t('line.mistakes', { count: mistakes })}
-          </ThemedText>
+          {mistakes ? (
+            <ThemedText variant="label" tone="danger">
+              {t('line.mistakes', { count: mistakes })}
+            </ThemedText>
+          ) : null}
         </View>
         {noteLine}
         {userTurn && current && hint >= 2 ? (
@@ -532,11 +556,6 @@ export default function LineScreen() {
               {levelNo >= 0 ? t('levels.level', { n: levelNo + 1 }) : indexed.chapter.title.ru}
               {` · ${t('line.progress', { done: doneOurs, total: ourTotal })}`}
             </ThemedText>
-            <View style={{ flexDirection: 'row', gap: 1 }}>
-              {[1, 2, 3].map((n) => (
-                <Star key={n} size={11} color={n <= best ? c.verified : c.surfaceRaised} />
-              ))}
-            </View>
           </View>
           <ThemedText variant="heading" numberOfLines={1} style={{ fontSize: 17 }}>
             {indexed.line.title.ru}
@@ -576,7 +595,8 @@ export default function LineScreen() {
     </View>
   );
 
-  const board = (
+  const barW = wide ? 26 : 22;
+  const boardOnly = (
     <Board
       pieces={pieces}
       orientation={index.side}
@@ -596,6 +616,17 @@ export default function LineScreen() {
       pieceSet={settings.pieceSet}
       disabled={!userTurn}
     />
+  );
+  const board = (
+    <View style={{ flexDirection: 'row', gap: 4 }}>
+      <EvalBar
+        chances={score ? winningChances(score) : null}
+        label={score ? formatScore(score) : undefined}
+        orientation={index.side}
+        width={barW}
+      />
+      <View style={{ flex: 1 }}>{boardOnly}</View>
+    </View>
   );
 
   const panelBox = (
@@ -637,7 +668,7 @@ export default function LineScreen() {
           width: '100%',
           alignSelf: 'center',
         }}>
-        <View style={{ width: boardSize }}>{board}</View>
+        <View style={{ width: boardSize + barW + 4 }}>{board}</View>
         <View style={{ flex: 1, gap: theme.spacing.md, maxHeight: boardSize + 8 }}>
           {header}
           <View
@@ -673,7 +704,7 @@ export default function LineScreen() {
   const boardSize = Math.floor(
     Math.max(
       220,
-      Math.min(width, 640, height - insets.top - insets.bottom - PHONE_CHROME - MIN_PANEL),
+      Math.min(width - 8, 640, height - insets.top - insets.bottom - PHONE_CHROME - MIN_PANEL),
     ),
   );
   return (

@@ -3,6 +3,7 @@ import {
   bestOf,
   courseLevels,
   decodeMoveScore,
+  formatScore,
   judgeMove,
   pickDrill,
   seededRandom,
@@ -375,7 +376,8 @@ export default function DrillScreen() {
       <EvalBar
         chances={evalScore ? winningChances(evalScore) : null}
         orientation={index.side}
-        width={wide ? 20 : 16}
+        width={wide ? 26 : 22}
+        label={evalScore ? formatScore(evalScore) : undefined}
       />
       <View style={{ flex: 1 }}>
         <Board

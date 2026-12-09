@@ -44,6 +44,13 @@ export interface CustomLine {
   createdAt: number;
 }
 
+export interface EndgameStats {
+  played: number;
+  wins: number;
+  /** Fewest moves to mate. */
+  best?: number;
+}
+
 interface ProgressState {
   cards: Record<string, SrsCard>;
   /** Personal lines by pack id. */
@@ -53,6 +60,8 @@ interface ProgressState {
   /** Exam medals by `${packId}|${chapterId}` (best passing score). */
   medals: Record<string, Medal>;
   lines: Record<string, LineProgress>;
+  /** Endgame drill results by kind. */
+  endgames: Record<string, EndgameStats>;
   xp: number;
   activeDays: string[];
   gradeCard: (packId: string, positionKey: string, rating: Rating, now?: number) => void;
@@ -76,6 +85,8 @@ interface ProgressState {
   addCustomLine: (packId: string, moves: string[], now?: number) => void;
   savePuzzle: (packId: string, puzzleId: string, ok: boolean, now?: number) => void;
   removeCustomLine: (packId: string, id: string) => void;
+  /** Records a finished endgame drill (`moves`: the user's moves to mate). */
+  recordEndgame: (kind: string, won: boolean, moves: number, now?: number) => void;
   reset: () => void;
 }
 
@@ -92,6 +103,7 @@ export const useProgress = create<ProgressState>()(
       puzzles: {},
       medals: {},
       lines: {},
+      endgames: {},
       xp: 0,
       activeDays: [],
       gradeCard: (packId, key, rating, now = Date.now()) =>
@@ -168,15 +180,37 @@ export const useProgress = create<ProgressState>()(
         set((s) => ({
           custom: { ...s.custom, [packId]: (s.custom[packId] ?? []).filter((l) => l.id !== id) },
         })),
+      recordEndgame: (kind, won, moves, now = Date.now()) =>
+        set((s) => {
+          const prev = s.endgames[kind] ?? { played: 0, wins: 0 };
+          const best = won && (prev.best === undefined || moves < prev.best) ? moves : prev.best;
+          return {
+            endgames: {
+              ...s.endgames,
+              [kind]: { played: prev.played + 1, wins: prev.wins + (won ? 1 : 0), best },
+            },
+            activeDays: touchDay(s.activeDays, now),
+          };
+        }),
       reset: () =>
-        set({ cards: {}, custom: {}, puzzles: {}, medals: {}, lines: {}, xp: 0, activeDays: [] }),
+        set({
+          cards: {},
+          custom: {},
+          puzzles: {},
+          medals: {},
+          lines: {},
+          endgames: {},
+          xp: 0,
+          activeDays: [],
+        }),
     }),
     {
       name: 'progress',
       version: 1,
       storage: createJSONStorage(() => kvStorage),
-      partialize: ({ cards, custom, puzzles, medals, lines, xp, activeDays }) => ({
+      partialize: ({ cards, custom, puzzles, medals, lines, endgames, xp, activeDays }) => ({
         cards,
+        endgames,
         custom,
         puzzles,
         medals,
@@ -192,6 +226,7 @@ export const useProgress = create<ProgressState>()(
           medals: p.medals ?? {},
           custom: p.custom ?? {},
           puzzles: p.puzzles ?? {},
+          endgames: p.endgames ?? {},
         };
       },
       skipHydration: Platform.OS === 'web',

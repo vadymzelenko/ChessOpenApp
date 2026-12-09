@@ -614,7 +614,8 @@ export default function AnalysisScreen() {
       <EvalBar
         chances={engineOn && score ? winningChances(score) : null}
         orientation={orientation}
-        width={wide ? 20 : 16}
+        width={wide ? 26 : 22}
+        label={engineOn && score ? formatScore(score) : undefined}
       />
       <View style={{ flex: 1 }}>
         <Board
