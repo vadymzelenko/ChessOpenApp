@@ -23,7 +23,13 @@ import { equivalentAlternative, type AltMove } from '@/services/alternative';
 import { usePosition } from '@/hooks/usePosition';
 import { usePack } from '@/hooks/usePack';
 import { PACK_IDS } from '@/packs/registry';
-import { moveFeedback, playSound, successFeedback, wrongFeedback } from '@/services/feedback';
+import {
+  moveFeedback,
+  playSound,
+  successFeedback,
+  wrongFeedback,
+  correctFeedback,
+} from '@/services/feedback';
 import { packCards, useProgress, useProgressHydrated } from '@/store/progress';
 
 export function generateStaticParams(): { packId: string }[] {
@@ -136,6 +142,7 @@ export default function ReviewScreen() {
     if (alt) return false;
     if (exact) {
       moveFeedback(exp);
+      correctFeedback();
       finishCard(true);
       return true;
     }

@@ -35,7 +35,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useScreenSize } from '@/hooks/useScreenWidth';
 import { engine, engineAvailable as engineSupported } from '@/services/engine';
 import { evaluate } from '@/services/engineCore';
-import { moveFeedback, successFeedback, wrongFeedback } from '@/services/feedback';
+import { loseFeedback, moveFeedback, playSound, successFeedback } from '@/services/feedback';
 import { useProgress } from '@/store/progress';
 import { useSettings } from '@/store/settings';
 
@@ -137,7 +137,8 @@ export default function EndgameScreen() {
       setPhase('over');
       recordEndgame(spec.kind, o === 'win', count);
       if (o === 'win') successFeedback();
-      else wrongFeedback();
+      else if (o === 'draw') playSound('notify');
+      else loseFeedback();
       return true;
     },
     [spec, strong, recordEndgame],

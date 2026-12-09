@@ -2,7 +2,6 @@
   "tabs": {
     "settings": "Ustawienia",
     "course": "Kurs",
-    "tree": "Drzewo",
     "analysis": "Analiza",
     "endgame": "Końcówki"
   },
@@ -160,27 +159,6 @@
     "privacyText": "Aplikacja nie zbiera ani nie przekazuje danych osobowych. Nie ma rejestracji, reklam ani analityki. Cały postęp i ustawienia są przechowywane wyłącznie na twoim urządzeniu (w wersji webowej — w przeglądarce) i go nie opuszczają. Możesz je usunąć, czyszcząc dane aplikacji lub przeglądarki. Jeśli w przyszłości pojawi się synchronizacja w chmurze lub reklamy, ta polityka zostanie zaktualizowana przed ich włączeniem.",
     "contact": "Pytania — przez Issues na GitHubie."
   },
-  "tree": {
-    "title": "Drzewo wariantów",
-    "start": "Pozycja początkowa",
-    "intro": "Cały kurs jako jedno drzewo. Dotknij ruchu przeciwnika — na szachownicy pojawi się nasza odpowiedź i wyjaśnienie.",
-    "noComment": "Ruch z kursu.",
-    "lineEnds": "koniec wariantu",
-    "endTitle": "Tu kończy się wariant",
-    "endText": "Dalej graj według planu z wyjaśnienia. Wróć, aby zobaczyć inne odpowiedzi przeciwnika.",
-    "ourMove": "Nasz ruch",
-    "playMove": "Wykonaj ruch",
-    "opponentReplies": "Ruchy przeciwnika ({{count}}) — dotknij, aby zobaczyć odpowiedź",
-    "toStart": "Na początek",
-    "tapReply": "Wybierz ruch przeciwnika poniżej",
-    "graph": "Graf wszystkich wariantów",
-    "graphFromHere": "Warianty z tej pozycji",
-    "tone_new": "nowy",
-    "tone_learning": "w nauce",
-    "tone_learned": "opanowany",
-    "tone_forgotten": "zapomniany",
-    "trainLine": "Trenuj ten wariant"
-  },
   "levels": {
     "block": "Blok · białe",
     "progress_one": "Ukończono {{done}} z {{count}} poziomu",
@@ -309,7 +287,7 @@
   },
   "endgame": {
     "title": "Końcówki",
-    "subtitle": "Za każdym razem nowa pozycja. Daj mata przeciw Stockfishowi.",
+    "subtitle": "Lekcje z objaśnieniami: maty, końcówki pionkowe i wieżowe. Graj ze Stockfishem do wygranej lub remisu.",
     "level1": "Początkujący",
     "level2": "Średni",
     "level3": "Trudny",
@@ -354,6 +332,125 @@
         "title": "Goniec i skoczek",
         "tip": "Mistrzowski mat: zapędź króla do rogu koloru twojego gońca."
       }
-    }
+    },
+    "course": "Kurs końcówek",
+    "endless": "Nieskończony trening",
+    "endlessHint": "Za każdym razem losowa pozycja — doprowadź do mata.",
+    "goal_mate": "Cel: dać mata",
+    "goal_promote": "Cel: promować pionka",
+    "goal_draw": "Cel: utrzymać remis",
+    "start": "Zacznij",
+    "idea": "Idea",
+    "tip": "Rada",
+    "lessonWon": "Lekcja zaliczona!",
+    "lessonDraw": "Remis utrzymany — lekcja zaliczona!",
+    "lessonFailWin": "Wygrana wymknęła się. Cofnij ruch i spróbuj inaczej.",
+    "lessonFailDraw": "Pozycja przegrana. Cofnij ruch i znajdź obronę.",
+    "lessonFailMated": "Dostałeś mata. Cofnij ruch.",
+    "next": "Następna lekcja",
+    "retry": "Od nowa",
+    "lessonsDone": "{{done}} z {{total}} lekcji",
+    "chapters": {
+      "mates": "Maty figurami",
+      "pawns": "Końcówki pionkowe",
+      "heavy": "Wieżowe i hetmańskie"
+    },
+    "lessons": {
+      "mate-two-rooks": {
+        "title": "Mat liniowy dwiema wieżami",
+        "intro": "Dwie wieże matują bez pomocy króla. Jedna odcina linię, druga szachuje na następnej — „drabinką” aż do krawędzi.",
+        "tip1": "Wieże ruszają się na zmianę: jedna trzyma linię, druga szachuje.",
+        "tip2": "Gdy król podchodzi do wieży — przenieś ją na drugi koniec szachownicy."
+      },
+      "mate-queen": {
+        "title": "Mat hetmanem",
+        "intro": "Stawiaj hetmana w odległości skoku skoczka od króla rywala — jego „pudełko” kurczy się z każdym ruchem. Gdy król jest na krawędzi, podprowadź swojego króla i daj mata.",
+        "tip1": "Nie szachuj bez celu — zmniejszaj pudełko.",
+        "tip2": "Gdy królowi zostaną jedno-dwa pola, sprawdź, czy ma ruch: inaczej pat!"
+      },
+      "mate-stalemate-trap": {
+        "title": "Pat czy mat?",
+        "intro": "Król jest już w rogu. Największe niebezpieczeństwo to pat: brak ruchów i brak szacha to remis. Znajdź ruch, który daje mata.",
+        "tip1": "Przed ruchem zapytaj: czy będzie szach? Jeśli nie — czy król ma ruch?"
+      },
+      "mate-rook": {
+        "title": "Mat wieżą",
+        "intro": "Wieża odcina króla wzdłuż linii, a twój król staje naprzeciw (opozycja). Gdy króle stoją naprzeciw siebie, szach wieżą spycha rywala o linię dalej.",
+        "tip1": "Najpierw odetnij króla wieżą, potem podprowadź swojego.",
+        "tip2": "Brak dobrego ruchu? Zrób „cichy” ruch wieżą wzdłuż linii."
+      },
+      "mate-two-bishops": {
+        "title": "Mat dwoma gońcami",
+        "intro": "Gońce obok siebie tworzą „ścianę” po przekątnych. Król im pomaga i razem zapędzają rywala do dowolnego rogu.",
+        "tip1": "Trzymaj gońce razem — wtedy ściana nie ma dziur.",
+        "tip2": "Mat pada w rogu: król rywala musi trafić na krawędź."
+      },
+      "mate-bishop-knight": {
+        "title": "Mat gońcem i skoczkiem",
+        "intro": "Najtrudniejszy z prostych matów. Jest możliwy tylko w rogu koloru twojego gońca. Najpierw dociśnij króla do krawędzi, potem pędź go wzdłuż niej do „właściwego” rogu: skoczek i goniec na zmianę zamykają pola.",
+        "tip1": "Właściwy róg ma kolor pól twojego gońca.",
+        "tip2": "Skoczek idzie trasą „W”, nie pozwalając królowi uciec z rogu."
+      },
+      "pawn-square": {
+        "title": "Reguła kwadratu",
+        "intro": "Wyobraź sobie kwadrat od pionka do pola promocji. Jeśli król rywala nie może do niego wejść, pionek promuje bez pomocy własnego króla.",
+        "tip1": "Czarny król jest poza kwadratem — po prostu pchaj pionka."
+      },
+      "pawn-square-defend": {
+        "title": "Dogoń pionka",
+        "intro": "Teraz grasz czarnymi. Twój król jest w kwadracie pionka, więc zdąży go dogonić. Idź królem na przechwyt i zbij pionka: król na króla to remis.",
+        "tip1": "Idź po przekątnej na pole przed pionkiem — to najkrótsza droga."
+      },
+      "pawn-opposition": {
+        "title": "Opozycja",
+        "intro": "Króle na jednej linii z jednym polem między nimi są w opozycji. Wygrywa ją ten, kto NIE musi się ruszać. Zajmij opozycję, odepchnij króla rywala i przeprowadź pionka.",
+        "tip1": "Król idzie przed pionkiem, nie za nim.",
+        "tip2": "Ruszaj pionkiem tylko wtedy, gdy nie przeszkadza królowi."
+      },
+      "pawn-key-squares": {
+        "title": "Pola kluczowe",
+        "intro": "Każdy pionek ma pola kluczowe — dwie linie przed nim. Gdy twój król stanie na polu kluczowym, pionek promuje przy każdej obronie.",
+        "tip1": "Dla pionka d2 pola kluczowe to c4, d4 i e4."
+      },
+      "pawn-sixth-rank": {
+        "title": "Król na szóstej",
+        "intro": "Król na szóstej linii przed swoim pionkiem zawsze wygrywa, bez względu na to, kto ma ruch. Wykorzystaj opozycję i przeprowadź pionka.",
+        "tip1": "Nie spiesz się z pionkiem: najpierw król, potem pionek."
+      },
+      "pawn-opposition-defend": {
+        "title": "Obrona opozycją",
+        "intro": "Grasz czarnymi. Trzymaj króla przed pionkiem i utrzymuj opozycję: gdy biały król podchodzi, stań naprzeciw niego. Cofaj się prosto do tyłu, nie w bok.",
+        "tip1": "Cofaj się tylko wzdłuż linii pionka.",
+        "tip2": "Pionek doszedł do 7. linii z szachem? Stań tuż przed nim — będzie pat lub remis."
+      },
+      "pawn-rook-pawn": {
+        "title": "Skrajny pionek remisuje",
+        "intro": "Grasz czarnymi. Z pionkiem „a” lub „h” białe nie wygrają, jeśli twój król zdążył do rogu przed nim: król chodzi tam i z powrotem, a białym zostaje tylko pat.",
+        "tip1": "Trzymaj się rogu i pola obok — nie odchodź od pionka."
+      },
+      "rook-lucena": {
+        "title": "Pozycja Luceny: „most”",
+        "intro": "Najważniejsza wygrana końcówka wieżowa. Odepchnij szachem króla rywala, postaw wieżę na 4. linii, wyprowadź króla sprzed pionka — a gdy zaczną się szachy, zasłoń się wieżą („zbuduj most”).",
+        "tip1": "Pierwszym ruchem odetnij czarnego króla szachem wzdłuż kolumny.",
+        "tip2": "Wieża na 4. linii osłoni króla przed szachami."
+      },
+      "rook-philidor": {
+        "title": "Pozycja Philidora",
+        "intro": "Grasz czarnymi. Najważniejsza obrona remisowa: wieża stoi na 6. linii i nie wpuszcza białego króla. Gdy tylko pionek wejdzie na 6. linię, cofnij wieżę w dół i szachuj króla od tyłu — nie ma się gdzie schować.",
+        "tip1": "Póki pionek jest na 5. linii — wieża trzyma 6. linię.",
+        "tip2": "Pionek poszedł na 6. — wieża na 1. linię i szachy od tyłu."
+      },
+      "queen-vs-pawn": {
+        "title": "Hetman przeciw pionkowi",
+        "intro": "Pionek zaraz promuje. Szachami i związaniami zmuś króla, by stanął przed pionkiem — za każdym razem zyskujesz tempo na podprowadzenie swojego króla. Potem zbij pionka i daj mata.",
+        "tip1": "Celem szachów jest zapędzenie króla na pole przed pionkiem.",
+        "tip2": "Gdy król rywala blokuje pionka, rusz się królem."
+      }
+    },
+    "holdLeft_one": "Wytrzymaj jeszcze {{count}} ruch.",
+    "holdLeft_few": "Wytrzymaj jeszcze {{count}} ruchy.",
+    "holdLeft_many": "Wytrzymaj jeszcze {{count}} ruchów.",
+    "holdLeft_other": "Wytrzymaj jeszcze {{count}} ruchy.",
+    "lessonFailStalemate": "Pat to remis: król nie ma ruchów, ale nie jest szachowany. Cofnij ruch."
   }
 }

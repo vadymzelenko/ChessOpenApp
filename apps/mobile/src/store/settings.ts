@@ -29,7 +29,7 @@ export interface Settings {
   soundSet: SoundSet;
   haptics: boolean;
   language: LanguageSetting;
-  /** Opening block shown on the home screen and in the tree. */
+  /** Opening block shown on the home screen. */
   activePack: string;
 }
 

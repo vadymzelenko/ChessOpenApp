@@ -62,6 +62,8 @@ interface ProgressState {
   lines: Record<string, LineProgress>;
   /** Endgame drill results by kind. */
   endgames: Record<string, EndgameStats>;
+  /** Best stars per endgame lesson id. */
+  lessons: Record<string, Stars>;
   xp: number;
   activeDays: string[];
   gradeCard: (packId: string, positionKey: string, rating: Rating, now?: number) => void;
@@ -87,6 +89,8 @@ interface ProgressState {
   removeCustomLine: (packId: string, id: string) => void;
   /** Records a finished endgame drill (`moves`: the user's moves to mate). */
   recordEndgame: (kind: string, won: boolean, moves: number, now?: number) => void;
+  /** Records a passed endgame lesson (keeps the best stars). */
+  finishLesson: (id: string, stars: Stars, now?: number) => void;
   reset: () => void;
 }
 
@@ -104,6 +108,7 @@ export const useProgress = create<ProgressState>()(
       medals: {},
       lines: {},
       endgames: {},
+      lessons: {},
       xp: 0,
       activeDays: [],
       gradeCard: (packId, key, rating, now = Date.now()) =>
@@ -192,6 +197,11 @@ export const useProgress = create<ProgressState>()(
             activeDays: touchDay(s.activeDays, now),
           };
         }),
+      finishLesson: (id, stars, now = Date.now()) =>
+        set((s) => ({
+          lessons: { ...s.lessons, [id]: bestStars(s.lessons[id], stars) },
+          activeDays: touchDay(s.activeDays, now),
+        })),
       reset: () =>
         set({
           cards: {},
@@ -200,6 +210,7 @@ export const useProgress = create<ProgressState>()(
           medals: {},
           lines: {},
           endgames: {},
+          lessons: {},
           xp: 0,
           activeDays: [],
         }),
@@ -208,9 +219,20 @@ export const useProgress = create<ProgressState>()(
       name: 'progress',
       version: 1,
       storage: createJSONStorage(() => kvStorage),
-      partialize: ({ cards, custom, puzzles, medals, lines, endgames, xp, activeDays }) => ({
+      partialize: ({
+        cards,
+        custom,
+        puzzles,
+        medals,
+        lines,
+        endgames,
+        lessons,
+        xp,
+        activeDays,
+      }) => ({
         cards,
         endgames,
+        lessons,
         custom,
         puzzles,
         medals,
@@ -227,6 +249,7 @@ export const useProgress = create<ProgressState>()(
           custom: p.custom ?? {},
           puzzles: p.puzzles ?? {},
           endgames: p.endgames ?? {},
+          lessons: p.lessons ?? {},
         };
       },
       skipHydration: Platform.OS === 'web',

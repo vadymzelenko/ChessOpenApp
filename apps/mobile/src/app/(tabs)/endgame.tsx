@@ -1,7 +1,17 @@
-import { ENDGAMES, type EndgameSpec } from '@chess-open/core';
+import {
+  ENDGAME_CHAPTERS,
+  ENDGAME_LESSONS,
+  ENDGAMES,
+  type EndgameGoal,
+  type EndgameSpec,
+} from '@chess-open/core';
 import {
   boardThemes,
   ChevronRight,
+  Crown,
+  Lightning,
+  Shield,
+  Star,
   PieceIcon,
   PressableScale,
   Screen,
@@ -27,6 +37,13 @@ export default function EndgameTab() {
   const stats = useProgress((s) => s.endgames);
   const pieceSet = useSettings((s) => s.pieceSet);
   const board = useSettings((s) => s.boardTheme);
+  const lessonStars = useProgress((s) => s.lessons);
+  const lessonsDone = ENDGAME_LESSONS.filter((l) => (lessonStars[l.id] ?? 0) > 0).length;
+  const goalIcon: Record<EndgameGoal, typeof Crown> = {
+    mate: Crown,
+    promote: Lightning,
+    draw: Shield,
+  };
 
   const pieces = (spec: EndgameSpec) => (
     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -44,7 +61,74 @@ export default function EndgameTab() {
 
   return (
     <Screen title={t('endgame.title')} subtitle={t('endgame.subtitle')}>
-      <View style={{ gap: theme.spacing.sm }}>
+      <ThemedText variant="caption" tone="textMuted">
+        {t('endgame.lessonsDone', { done: lessonsDone, total: ENDGAME_LESSONS.length })}
+      </ThemedText>
+      {ENDGAME_CHAPTERS.map((ch) => (
+        <View key={ch.id} style={{ gap: theme.spacing.sm }}>
+          <ThemedText variant="label" tone="textMuted" style={{ marginTop: theme.spacing.sm }}>
+            {t(`endgame.chapters.${ch.id}`)}
+          </ThemedText>
+          {ch.lessons.map((l) => {
+            const got = lessonStars[l.id] ?? 0;
+            const Icon = goalIcon[l.goal];
+            return (
+              <PressableScale
+                key={l.id}
+                accessibilityRole="button"
+                accessibilityLabel={t(`endgame.lessons.${l.id}.title`)}
+                onPress={() => router.push(`/lessons/${l.id}`)}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: theme.spacing.md,
+                  padding: theme.spacing.md,
+                  borderRadius: theme.radii.lg,
+                  backgroundColor: c.surface,
+                  borderWidth: 1,
+                  borderColor: got > 0 ? c.verified : c.border,
+                }}>
+                <View
+                  style={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: 20,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    backgroundColor: c.surfaceRaised,
+                  }}>
+                  <Icon color={got > 0 ? c.verified : c.accent} size={20} weight="fill" />
+                </View>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <ThemedText variant="label" style={{ fontSize: 15 }} numberOfLines={1}>
+                    {t(`endgame.lessons.${l.id}.title`)}
+                  </ThemedText>
+                  <ThemedText variant="caption" tone="textMuted" numberOfLines={1}>
+                    {t(`endgame.goal_${l.goal}`)}
+                  </ThemedText>
+                </View>
+                <View style={{ flexDirection: 'row' }}>
+                  {[1, 2, 3].map((n) => (
+                    <Star
+                      key={n}
+                      size={14}
+                      color={n <= got ? c.verified : c.surfaceRaised}
+                      weight="fill"
+                    />
+                  ))}
+                </View>
+              </PressableScale>
+            );
+          })}
+        </View>
+      ))}
+      <View style={{ gap: theme.spacing.sm, marginTop: theme.spacing.md }}>
+        <ThemedText variant="label" tone="textMuted">
+          {t('endgame.endless')}
+        </ThemedText>
+        <ThemedText variant="caption" tone="textMuted">
+          {t('endgame.endlessHint')}
+        </ThemedText>
         {ENDGAMES.map((spec) => {
           const s = stats[spec.kind];
           return (

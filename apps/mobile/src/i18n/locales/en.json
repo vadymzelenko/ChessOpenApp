@@ -2,7 +2,6 @@
   "tabs": {
     "settings": "Settings",
     "course": "Course",
-    "tree": "Tree",
     "analysis": "Analysis",
     "endgame": "Endgames"
   },
@@ -152,27 +151,6 @@
     "privacyText": "The app does not collect or share personal data. There is no sign-up, no ads and no analytics. All progress and settings are stored only on your device (in the browser for the web version) and never leave it. You can delete them by clearing the app or browser data. If cloud sync or ads are added in the future, this policy will be updated before they are enabled.",
     "contact": "Questions — via GitHub Issues."
   },
-  "tree": {
-    "title": "Variation tree",
-    "start": "Starting position",
-    "intro": "The whole course as one tree. Tap an opponent move — our answer and its explanation appear on the board.",
-    "noComment": "Course move.",
-    "lineEnds": "line ends",
-    "endTitle": "The line ends here",
-    "endText": "From here, follow the plan from the explanation. Go back to see the opponent’s other replies.",
-    "ourMove": "Our move",
-    "playMove": "Play the move",
-    "opponentReplies": "Opponent moves ({{count}}) — tap to see the answer",
-    "toStart": "To start",
-    "tapReply": "Pick an opponent move below",
-    "graph": "Graph of all variations",
-    "graphFromHere": "Variations from here",
-    "tone_new": "new",
-    "tone_learning": "learning",
-    "tone_learned": "learned",
-    "tone_forgotten": "forgotten",
-    "trainLine": "Train this line"
-  },
   "levels": {
     "block": "Block · White",
     "progress_one": "{{done}} of {{count}} level completed",
@@ -293,7 +271,7 @@
   },
   "endgame": {
     "title": "Endgames",
-    "subtitle": "A new position every time. Checkmate Stockfish.",
+    "subtitle": "Lessons with explanations: mates, pawn and rook endings. Play against Stockfish to a win or a draw.",
     "level1": "Beginner",
     "level2": "Intermediate",
     "level3": "Hard",
@@ -336,6 +314,123 @@
         "title": "Bishop and knight",
         "tip": "The master mate: drive the king to a corner of your bishop’s colour."
       }
-    }
+    },
+    "course": "Endgame course",
+    "endless": "Endless practice",
+    "endlessHint": "A random position every time — play it to mate.",
+    "goal_mate": "Goal: checkmate",
+    "goal_promote": "Goal: promote the pawn",
+    "goal_draw": "Goal: hold the draw",
+    "start": "Start",
+    "idea": "Idea",
+    "tip": "Tip",
+    "lessonWon": "Lesson complete!",
+    "lessonDraw": "Draw held — lesson complete!",
+    "lessonFailWin": "The win slipped away. Take back and try another way.",
+    "lessonFailDraw": "The position is lost. Take back and find the defence.",
+    "lessonFailMated": "You were checkmated. Take back.",
+    "next": "Next lesson",
+    "retry": "Restart",
+    "lessonsDone": "{{done}} of {{total}} lessons",
+    "chapters": {
+      "mates": "Basic mates",
+      "pawns": "Pawn endings",
+      "heavy": "Rook and queen endings"
+    },
+    "lessons": {
+      "mate-two-rooks": {
+        "title": "Two-rook ladder mate",
+        "intro": "Two rooks mate without their king. One rook cuts off a rank, the other checks on the next one — a “ladder” down to the edge.",
+        "tip1": "The rooks take turns: one holds the line, the other checks.",
+        "tip2": "If the king attacks a rook, move it to the far side of the board."
+      },
+      "mate-queen": {
+        "title": "Mate with the queen",
+        "intro": "Keep the queen a knight’s jump from the enemy king — its “box” shrinks every move. Once the king is on the edge, bring your own king and mate.",
+        "tip1": "Don’t check aimlessly — shrink the box.",
+        "tip2": "When the king has one or two squares left, make sure it still has a move: otherwise it’s stalemate!"
+      },
+      "mate-stalemate-trap": {
+        "title": "Stalemate or mate?",
+        "intro": "The king is already in the corner. The danger is stalemate: no moves and no check is a draw. Find the move that mates.",
+        "tip1": "Before moving ask: is it check? If not — does the king have a move?"
+      },
+      "mate-rook": {
+        "title": "Mate with the rook",
+        "intro": "The rook cuts the king off along a line and your king stands opposite (opposition). When the kings face each other, a rook check pushes the enemy back one line.",
+        "tip1": "First cut the king off with the rook, then bring your king.",
+        "tip2": "No useful move? Make a quiet rook move along the line."
+      },
+      "mate-two-bishops": {
+        "title": "Mate with two bishops",
+        "intro": "Bishops side by side form a diagonal “wall”. With the king’s help they drive the enemy into any corner.",
+        "tip1": "Keep the bishops together — the wall then has no holes.",
+        "tip2": "The mate happens in a corner: the enemy king must reach the edge."
+      },
+      "mate-bishop-knight": {
+        "title": "Bishop and knight mate",
+        "intro": "The hardest basic mate. It only works in a corner of your bishop’s colour. Push the king to the edge, then drive it along the edge to the “right” corner, with knight and bishop taking squares in turn.",
+        "tip1": "The right corner is the colour of your bishop’s squares.",
+        "tip2": "The knight follows a “W” route so the king cannot escape."
+      },
+      "pawn-square": {
+        "title": "The rule of the square",
+        "intro": "Picture a square from the pawn to its promotion square. If the enemy king cannot step into it, the pawn queens without help from its own king.",
+        "tip1": "Black’s king is outside the square — just push the pawn."
+      },
+      "pawn-square-defend": {
+        "title": "Catch the pawn",
+        "intro": "Now you play Black. Your king is inside the pawn’s square, so it can catch it. Head for the pawn and capture it: king against king is a draw.",
+        "tip1": "Move diagonally towards the square in front of the pawn — the shortest way."
+      },
+      "pawn-opposition": {
+        "title": "Opposition",
+        "intro": "Kings on one line with one square between them are in opposition. Whoever does NOT have to move wins it. Take the opposition, push the enemy king back and queen the pawn.",
+        "tip1": "The king walks in front of the pawn, not behind it.",
+        "tip2": "Push the pawn only when it doesn’t block your king."
+      },
+      "pawn-key-squares": {
+        "title": "Key squares",
+        "intro": "Every pawn has key squares two ranks ahead of it. Once your king stands on a key square, the pawn queens against any defence.",
+        "tip1": "For a pawn on d2 the key squares are c4, d4 and e4."
+      },
+      "pawn-sixth-rank": {
+        "title": "King on the sixth",
+        "intro": "A king on the sixth rank in front of its pawn always wins, whoever is to move. Use the opposition and queen the pawn.",
+        "tip1": "Don’t rush the pawn: king first, pawn second."
+      },
+      "pawn-opposition-defend": {
+        "title": "Defending with opposition",
+        "intro": "You play Black. Keep your king in front of the pawn and hold the opposition: when White’s king approaches, stand opposite it. Retreat straight back, never to the side.",
+        "tip1": "Retreat only along the pawn’s file.",
+        "tip2": "Pawn reached the 7th with check? Step right in front of it — it’s stalemate or a draw."
+      },
+      "pawn-rook-pawn": {
+        "title": "The rook pawn draws",
+        "intro": "You play Black. With an a- or h-pawn White cannot win once your king reaches the corner: shuffle back and forth and White only has stalemate.",
+        "tip1": "Stay in the corner or next to it — don’t leave the pawn."
+      },
+      "rook-lucena": {
+        "title": "Lucena position: the bridge",
+        "intro": "The key winning rook ending. Drive the enemy king away with a check, put the rook on the 4th rank, walk your king out from in front of the pawn — and when the checks start, block with the rook (“build the bridge”).",
+        "tip1": "First move: cut Black’s king off with a check along the file.",
+        "tip2": "A rook on the 4th rank will shield your king from checks."
+      },
+      "rook-philidor": {
+        "title": "Philidor position",
+        "intro": "You play Black. The key drawing defence: the rook on the 6th rank keeps White’s king out. As soon as the pawn steps to the 6th, drop the rook down and check from behind — the king has nowhere to hide.",
+        "tip1": "While the pawn is on the 5th, the rook holds the 6th rank.",
+        "tip2": "Pawn to the 6th — rook to the 1st and check from behind."
+      },
+      "queen-vs-pawn": {
+        "title": "Queen against pawn",
+        "intro": "The pawn is about to queen. With checks and pins force the king in front of its pawn — each time this gains a tempo to bring your king closer. Then take the pawn and mate.",
+        "tip1": "The checks aim to drive the king in front of the pawn.",
+        "tip2": "While the enemy king blocks the pawn, make a king move."
+      }
+    },
+    "holdLeft_one": "Hold for {{count}} more move.",
+    "holdLeft_other": "Hold for {{count}} more moves.",
+    "lessonFailStalemate": "Stalemate is a draw: the king has no moves but is not in check. Take back."
   }
 }

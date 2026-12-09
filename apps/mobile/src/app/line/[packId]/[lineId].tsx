@@ -48,7 +48,13 @@ import { useHotkeys } from '@/hooks/useHotkeys';
 import { usePack } from '@/hooks/usePack';
 import { useScreenSize } from '@/hooks/useScreenWidth';
 import { PACK_IDS, getPack } from '@/packs/registry';
-import { moveFeedback, playSound, successFeedback, wrongFeedback } from '@/services/feedback';
+import {
+  moveFeedback,
+  playSound,
+  successFeedback,
+  wrongFeedback,
+  correctFeedback,
+} from '@/services/feedback';
 import { lineKey, lineStars, useProgress } from '@/store/progress';
 import { useSettings } from '@/store/settings';
 
@@ -219,6 +225,7 @@ export default function LineScreen() {
       gradeCard(index.pack.meta.id, current.keyBefore, rating);
     }
     moveFeedback(exp);
+    correctFeedback();
     setNote(null);
     advance(ply + 1);
     return true;

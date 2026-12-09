@@ -86,6 +86,9 @@ SETS = {
         'correct': seq(tone(660, 0.09, decay=18), tone(990, 0.22, decay=10)),
         'wrong': buzz(),
         'complete': seq(tone(523, 0.1, decay=14), tone(659, 0.1, decay=14), tone(784, 0.1, decay=14), tone(1047, 0.35, decay=6)),
+        'promote': mix(wood_knock(230, seed=7), silence(0.05) + seq(tone(784, 0.08, decay=16), tone(1175, 0.3, decay=8))),
+        'lose': seq(tone(392, 0.16, decay=9), tone(330, 0.16, decay=9), tone(262, 0.4, decay=5)),
+        'notify': tone(988, 0.25, decay=11, harmonics=(0.7, 0.15)),
     },
     'soft': {
         'move': tone(420, 0.12, decay=28, harmonics=(1.0, 0.15)),
@@ -95,6 +98,9 @@ SETS = {
         'correct': seq(tone(587, 0.09, decay=16, harmonics=(1.0,)), tone(880, 0.2, decay=10, harmonics=(1.0,))),
         'wrong': tone(196, 0.22, decay=10, harmonics=(1.0, 0.4, 0.2)),
         'complete': seq(tone(587, 0.1, decay=12, harmonics=(1.0,)), tone(740, 0.1, decay=12, harmonics=(1.0,)), tone(880, 0.35, decay=5, harmonics=(1.0,))),
+        'promote': seq(tone(660, 0.08, decay=18, harmonics=(1.0,)), tone(990, 0.28, decay=9, harmonics=(1.0,))),
+        'lose': seq(tone(440, 0.16, decay=10, harmonics=(1.0,)), tone(370, 0.16, decay=10, harmonics=(1.0,)), tone(294, 0.4, decay=5, harmonics=(1.0,))),
+        'notify': tone(880, 0.22, decay=12, harmonics=(1.0,)),
     },
 }
 

@@ -21,7 +21,7 @@ import { equivalentAlternative, type AltMove } from '@/services/alternative';
 import { usePosition } from '@/hooks/usePosition';
 import { usePack } from '@/hooks/usePack';
 import { PACK_IDS, getPack } from '@/packs/registry';
-import { moveFeedback, successFeedback, wrongFeedback } from '@/services/feedback';
+import { moveFeedback, successFeedback, wrongFeedback, correctFeedback } from '@/services/feedback';
 import { useProgress } from '@/store/progress';
 
 export function generateStaticParams(): { packId: string; chapterId: string }[] {
@@ -130,6 +130,7 @@ export default function ExamScreen() {
     if (exact) {
       gradeCard(index.pack.meta.id, current.keyBefore, showMove ? 1 : 3);
       moveFeedback(exp);
+      correctFeedback();
       advance(ply + 1);
       return true;
     }

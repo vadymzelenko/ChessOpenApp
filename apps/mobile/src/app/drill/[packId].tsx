@@ -46,7 +46,7 @@ import { equivalentAlternative, type AltMove } from '@/services/alternative';
 import { usePack } from '@/hooks/usePack';
 import { useScreenSize } from '@/hooks/useScreenWidth';
 import { PACK_IDS } from '@/packs/registry';
-import { moveFeedback, successFeedback, wrongFeedback } from '@/services/feedback';
+import { moveFeedback, successFeedback, wrongFeedback, correctFeedback } from '@/services/feedback';
 import { useProgress } from '@/store/progress';
 import { useSettings } from '@/store/settings';
 
@@ -212,6 +212,7 @@ export default function DrillScreen() {
       }),
     );
     moveFeedback(exp);
+    correctFeedback();
     setStepMistakes(0);
     setWrong(null);
     setPly(ply + 1);
