@@ -1,4 +1,12 @@
-import { BookOpen, Crown, type AppIcon, Microscope, Settings, useTheme } from '@chess-open/ui';
+import {
+  BookOpen,
+  Crown,
+  type AppIcon,
+  Microscope,
+  Settings,
+  Target,
+  useTheme,
+} from '@chess-open/ui';
 import { Tabs } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Animated, Dimensions, Easing, type ColorValue } from 'react-native';
@@ -60,6 +68,10 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="index"
         options={{ title: tr('tabs.course'), tabBarIcon: tabIcon(BookOpen) }}
+      />
+      <Tabs.Screen
+        name="tactics"
+        options={{ title: tr('tabs.tactics'), tabBarIcon: tabIcon(Target) }}
       />
       <Tabs.Screen
         name="endgame"

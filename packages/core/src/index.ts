@@ -22,3 +22,4 @@ export * from './analysis';
 export * from './imports';
 export * from './levels';
 export * from './endgame';
+export * from './tactics';

@@ -6,6 +6,8 @@ import {
   starsForRun,
   type Rating,
   type SrsCard,
+  START_TACTIC_RATING,
+  tacticRatingAfter,
   type Stars,
 } from '@chess-open/core';
 import { useSyncExternalStore } from 'react';
@@ -44,6 +46,26 @@ export interface CustomLine {
   createdAt: number;
 }
 
+export interface TacticsStats {
+  rating: number;
+  /** Rated tasks played (drives the rating's K factor). */
+  games: number;
+  solved: number;
+  streak: number;
+  bestStreak: number;
+  /** Ids of tasks already shown (not offered again). */
+  seen: string[];
+}
+
+export const emptyTactics = (): TacticsStats => ({
+  rating: START_TACTIC_RATING,
+  games: 0,
+  solved: 0,
+  streak: 0,
+  bestStreak: 0,
+  seen: [],
+});
+
 export interface EndgameStats {
   played: number;
   wins: number;
@@ -64,6 +86,7 @@ interface ProgressState {
   endgames: Record<string, EndgameStats>;
   /** Best stars per endgame lesson id. */
   lessons: Record<string, Stars>;
+  tactics: TacticsStats;
   xp: number;
   activeDays: string[];
   gradeCard: (packId: string, positionKey: string, rating: Rating, now?: number) => void;
@@ -91,6 +114,14 @@ interface ProgressState {
   recordEndgame: (kind: string, won: boolean, moves: number, now?: number) => void;
   /** Records a passed endgame lesson (keeps the best stars). */
   finishLesson: (id: string, stars: Stars, now?: number) => void;
+  /** Records a finished task; returns the rating change (0 when not rated). */
+  recordTactic: (
+    id: string,
+    solved: boolean,
+    puzzleRating: number,
+    rated: boolean,
+    now?: number,
+  ) => number;
   reset: () => void;
 }
 
@@ -109,6 +140,7 @@ export const useProgress = create<ProgressState>()(
       lines: {},
       endgames: {},
       lessons: {},
+      tactics: emptyTactics(),
       xp: 0,
       activeDays: [],
       gradeCard: (packId, key, rating, now = Date.now()) =>
@@ -202,6 +234,29 @@ export const useProgress = create<ProgressState>()(
           lessons: { ...s.lessons, [id]: bestStars(s.lessons[id], stars) },
           activeDays: touchDay(s.activeDays, now),
         })),
+      recordTactic: (id, solved, puzzleRating, rated, now = Date.now()) => {
+        let delta = 0;
+        set((s) => {
+          const t = s.tactics;
+          const rating = rated
+            ? tacticRatingAfter(t.rating, t.games, puzzleRating, solved)
+            : t.rating;
+          delta = rating - t.rating;
+          const streak = solved ? t.streak + 1 : 0;
+          return {
+            tactics: {
+              rating,
+              games: t.games + (rated ? 1 : 0),
+              solved: t.solved + (solved ? 1 : 0),
+              streak,
+              bestStreak: Math.max(t.bestStreak, streak),
+              seen: t.seen.includes(id) ? t.seen : [...t.seen.slice(-6000), id],
+            },
+            activeDays: touchDay(s.activeDays, now),
+          };
+        });
+        return delta;
+      },
       reset: () =>
         set({
           cards: {},
@@ -211,6 +266,7 @@ export const useProgress = create<ProgressState>()(
           lines: {},
           endgames: {},
           lessons: {},
+          tactics: emptyTactics(),
           xp: 0,
           activeDays: [],
         }),
@@ -250,6 +306,7 @@ export const useProgress = create<ProgressState>()(
           puzzles: p.puzzles ?? {},
           endgames: p.endgames ?? {},
           lessons: p.lessons ?? {},
+          tactics: { ...emptyTactics(), ...p.tactics },
         };
       },
       skipHydration: Platform.OS === 'web',

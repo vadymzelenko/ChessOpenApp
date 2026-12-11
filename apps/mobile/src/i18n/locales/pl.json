@@ -3,7 +3,8 @@
     "settings": "Ustawienia",
     "course": "Kurs",
     "analysis": "Analiza",
-    "endgame": "Końcówki"
+    "endgame": "Końcówki",
+    "tactics": "Zadania"
   },
   "home": {
     "heroBadge": "Białe · D02"
@@ -452,5 +453,156 @@
     "holdLeft_many": "Wytrzymaj jeszcze {{count}} ruchów.",
     "holdLeft_other": "Wytrzymaj jeszcze {{count}} ruchy.",
     "lessonFailStalemate": "Pat to remis: król nie ma ruchów, ale nie jest szachowany. Cofnij ruch."
+  },
+  "tactics": {
+    "title": "Zadania",
+    "subtitle": "Znajdź najlepszy ruch w pozycjach z prawdziwych partii — debiut, gra środkowa i końcówka.",
+    "rating": "Twój ranking zadań",
+    "played": "rozegrane",
+    "accuracy": "skuteczność",
+    "bestStreak": "najlepsza seria",
+    "chooseTheme": "Temat",
+    "start": "Rozwiązuj",
+    "source": "Pozycje z prawdziwych partii: baza zadań Lichess (domena publiczna, CC0).",
+    "solved": "Dobrze! Zadanie rozwiązane",
+    "failed": "To nie ten ruch",
+    "watch": "Zobacz ruch przeciwnika…",
+    "findWhite": "Ruch białych — znajdź najlepszy",
+    "findBlack": "Ruch czarnych — znajdź najlepszy",
+    "taskRating": "zadanie {{rating}}",
+    "yourRating": "Ranking {{rating}}",
+    "streak_one": "seria {{count}}",
+    "streak_few": "seria {{count}}",
+    "streak_many": "seria {{count}}",
+    "streak_other": "seria {{count}}",
+    "allDone": "Rozwiązałeś wszystkie zadania z tego tematu. Wybierz inny!",
+    "moveOf": "Ruch {{n}} z {{total}} — kontynuuj kombinację",
+    "oneMove": "Wystarczy jeden ruch",
+    "failedHint": "Zobacz rozwiązanie albo przeanalizuj pozycję z silnikiem.",
+    "solution": "Pokaż rozwiązanie",
+    "next": "Następne zadanie",
+    "hintPiece": "Którą figurą?",
+    "hintMove": "Pokaż ruch",
+    "filters": {
+      "all": "Wszystkie",
+      "middlegame": "Gra środkowa",
+      "opening": "Debiut",
+      "endgame": "Końcówka",
+      "mate": "Mat",
+      "fork": "Widełki",
+      "pin": "Związanie",
+      "discovered": "Odsłonięcie",
+      "sacrifice": "Poświęcenie",
+      "attack": "Atak na króla",
+      "defence": "Obrona",
+      "quiet": "Cichy ruch"
+    },
+    "filterHint": {
+      "middlegame": "Najciekawsze: taktyka w złożonych pozycjach z wieloma figurami.",
+      "defence": "Czasem najlepszy ruch ratuje pozycję zamiast atakować.",
+      "quiet": "Bez szachów i bić: ruch, po którym przeciwnik nie ma dobrej odpowiedzi."
+    },
+    "themes": {
+      "mateIn1": {
+        "title": "Mat w 1 ruchu",
+        "text": "Sprawdź szachy: jeden z nich nie zostawia królowi ucieczki."
+      },
+      "mateIn2": {
+        "title": "Mat w 2 ruchach",
+        "text": "Pierwszy ruch wymusza (szach lub groźba), drugi matuje."
+      },
+      "mateIn3": {
+        "title": "Mat w 3 ruchach",
+        "text": "Długi forsowny atak: każdy ruch to szach lub nieodparta groźba."
+      },
+      "backRankMate": {
+        "title": "Mat na ostatniej linii",
+        "text": "Król zamknięty własnymi pionkami — wieża lub hetman na ostatniej linii matuje."
+      },
+      "fork": {
+        "title": "Widełki",
+        "text": "Jedna figura atakuje dwa cele naraz — uratować można tylko jeden."
+      },
+      "pin": {
+        "title": "Związanie",
+        "text": "Figura nie może odejść, bo za nią stoi cenniejsza figura lub król."
+      },
+      "skewer": {
+        "title": "Rentgen",
+        "text": "Atakujemy cenną figurę; gdy odejdzie, bierzemy to, co stało za nią."
+      },
+      "discoveredAttack": {
+        "title": "Atak z odsłonięcia",
+        "text": "Jedna figura odchodzi i otwiera linię innej — dwie groźby naraz."
+      },
+      "discoveredCheck": {
+        "title": "Szach z odsłonięcia",
+        "text": "Odchodząca figura odsłania szacha i jednocześnie bije lub atakuje."
+      },
+      "doubleCheck": {
+        "title": "Podwójny szach",
+        "text": "Szach dwiema figurami: jedyna obrona to ruch królem."
+      },
+      "sacrifice": {
+        "title": "Poświęcenie",
+        "text": "Oddajemy materiał, by zyskać więcej: mata, hetmana lub decydujący atak."
+      },
+      "deflection": {
+        "title": "Odciągnięcie",
+        "text": "Zmuszamy obrońcę do opuszczenia ważnego pola lub linii."
+      },
+      "attraction": {
+        "title": "Przyciągnięcie",
+        "text": "Poświęceniem ściągamy króla lub figurę na złe pole."
+      },
+      "hangingPiece": {
+        "title": "Niebroniona figura",
+        "text": "Figura przeciwnika nie ma obrony — po prostu ją zbij."
+      },
+      "trappedPiece": {
+        "title": "Złapana figura",
+        "text": "Figura przeciwnika nie ma bezpiecznych pól — zaatakuj ją."
+      },
+      "capturingDefender": {
+        "title": "Usunięcie obrońcy",
+        "text": "Bijemy figurę, która broni czegoś ważnego."
+      },
+      "intermezzo": {
+        "title": "Ruch pośredni",
+        "text": "Przed oczekiwanym ruchem wstawiamy silniejszy — szach lub groźbę."
+      },
+      "clearance": {
+        "title": "Oczyszczenie linii",
+        "text": "Usuwamy własną figurę z drogi, by zwolnić pole lub linię."
+      },
+      "quietMove": {
+        "title": "Cichy ruch",
+        "text": "Bez szacha i bicia — a jednak przeciwnik nie ma obrony."
+      },
+      "defensiveMove": {
+        "title": "Obrona",
+        "text": "Znajdź ruch, który odpiera groźbę i utrzymuje pozycję."
+      },
+      "zugzwang": {
+        "title": "Zugzwang",
+        "text": "Każdy ruch pogarsza pozycję przeciwnika — oddaj mu ruch."
+      },
+      "promotion": {
+        "title": "Promocja",
+        "text": "Przeprowadź pionka na hetmana — czasem przez poświęcenie."
+      },
+      "advancedPawn": {
+        "title": "Daleko wysunięty pionek",
+        "text": "Pionek blisko promocji to główny atut pozycji."
+      },
+      "kingsideAttack": {
+        "title": "Atak na króla",
+        "text": "Figury zebrane przeciw roszadzie rywala — szukaj przełamania."
+      },
+      "exposedKing": {
+        "title": "Odsłonięty król",
+        "text": "Król bez osłony pionków — szachy i ataki rozstrzygają."
+      }
+    }
   }
 }
