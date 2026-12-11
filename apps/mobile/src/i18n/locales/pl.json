@@ -604,5 +604,27 @@
         "text": "Król bez osłony pionków — szachy i ataki rozstrzygają."
       }
     }
+  },
+  "account": {
+    "title": "Konto",
+    "subtitle": "Postępy na telefonie i laptopie",
+    "notConfigured": "Logowanie i synchronizacja nie są jeszcze skonfigurowane w tej wersji (potrzebny serwer Supabase).",
+    "signedInAs": "Zalogowano jako {{email}}",
+    "syncing": "Synchronizacja…",
+    "syncError": "Synchronizacja nie powiodła się: {{error}}",
+    "syncedAt": "Zsynchronizowano o {{time}}",
+    "syncSoon": "Synchronizacja zaraz się zacznie",
+    "syncNow": "Synchronizuj",
+    "signOut": "Wyloguj",
+    "emailPlaceholder": "you@example.com",
+    "email": "Email",
+    "sending": "Wysyłamy…",
+    "getCode": "Wyślij kod na e-mail",
+    "codeSent": "Wysłaliśmy wiadomość na {{email}}. Wpisz kod z wiadomości — albo otwórz link z niej na tym urządzeniu.",
+    "code": "Kod z wiadomości",
+    "otherEmail": "Inny e-mail",
+    "checking": "Sprawdzamy…",
+    "signIn": "Zaloguj",
+    "failed": "Błąd: {{error}}"
   }
 }

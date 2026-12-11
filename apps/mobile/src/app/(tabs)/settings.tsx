@@ -29,6 +29,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, View } from 'react-native';
 
+import { AccountCard } from '@/components/AccountCard';
 import { playSound } from '@/services/feedback';
 import { useSettings, type LanguageSetting, type SoundSet } from '@/store/settings';
 
@@ -73,6 +74,9 @@ export default function SettingsScreen() {
 
   return (
     <Screen title={t('tabs.settings')}>
+      <Appear index={0}>
+        <AccountCard />
+      </Appear>
       <Group index={1} icon={Palette} color={theme.colors.accent} title={t('settings.appearance')}>
         {label(t('settings.theme'))}
         <SegmentedControl

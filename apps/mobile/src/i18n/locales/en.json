@@ -582,5 +582,27 @@
         "text": "The king has no pawn cover — checks and attacks decide."
       }
     }
+  },
+  "account": {
+    "title": "Account",
+    "subtitle": "Progress on your phone and laptop",
+    "notConfigured": "Sign-in and sync are not set up in this build yet (a Supabase server is needed).",
+    "signedInAs": "Signed in as {{email}}",
+    "syncing": "Syncing…",
+    "syncError": "Sync failed: {{error}}",
+    "syncedAt": "Synced at {{time}}",
+    "syncSoon": "Sync will start shortly",
+    "syncNow": "Sync now",
+    "signOut": "Sign out",
+    "emailPlaceholder": "you@example.com",
+    "email": "Email",
+    "sending": "Sending…",
+    "getCode": "Email me a code",
+    "codeSent": "We sent an email to {{email}}. Enter the code from it — or open its link on this device.",
+    "code": "Code from the email",
+    "otherEmail": "Other email",
+    "checking": "Checking…",
+    "signIn": "Sign in",
+    "failed": "Error: {{error}}"
   }
 }

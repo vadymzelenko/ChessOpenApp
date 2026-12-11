@@ -19,6 +19,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { EngineHost } from '@/components/EngineHost';
 import { applyLanguage } from '@/i18n';
 import { preloadSounds } from '@/services/feedback';
+import { startSync } from '@/services/sync';
 import { useProgress } from '@/store/progress';
 import { useSettings } from '@/store/settings';
 
@@ -46,8 +47,11 @@ export default function RootLayout() {
   useEffect(() => {
     // Web: settings are read after hydration so pre-rendered HTML matches.
     if (Platform.OS === 'web') {
-      void useSettings.persist.rehydrate();
-      void useProgress.persist.rehydrate();
+      void Promise.all([useSettings.persist.rehydrate(), useProgress.persist.rehydrate()]).then(
+        startSync,
+      );
+    } else {
+      startSync();
     }
   }, []);
   useEffect(() => {

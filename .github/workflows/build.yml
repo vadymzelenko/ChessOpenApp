@@ -54,6 +54,9 @@ jobs:
         env:
           EXPO_BASE_URL: /${{ github.event.repository.name }}
           CI: '1'
+          # Accounts + sync (optional; repository variables, see docs/SYNC.md).
+          EXPO_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
         run: npx expo export --platform web --output-dir dist
       - name: PWA (manifest, offline service worker)
         run: npx tsx tools/web/pwa.ts apps/mobile/dist "/${{ github.event.repository.name }}"
@@ -122,6 +125,9 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          # The JS bundle is built here; accounts + sync are optional (docs/SYNC.md).
+          EXPO_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
         run: >
           ./gradlew assembleRelease bundleRelease
           -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
