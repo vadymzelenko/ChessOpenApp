@@ -42,42 +42,43 @@ export interface ColorTokens {
 }
 
 export const palettes: Record<ThemeName, ColorTokens> = {
-  // «Полночь»: ink-navy surfaces, warm gold accent.
+  // Minimal monochrome (v0-like): black canvas, hairline borders, white primary.
+  // Colour is kept for meaning only: green/red feedback, amber stars.
   dark: {
-    background: '#0E1220',
-    surface: '#161B2C',
-    surfaceRaised: '#1F2539',
-    border: '#2A3149',
-    text: '#EEF1F8',
-    textMuted: '#9AA3BC',
-    accent: '#F5B83D',
-    onAccent: '#241703',
-    success: '#3DD68C',
-    warning: '#FF9F43',
-    danger: '#FF6B6B',
-    verified: '#FFC94D',
-    generated: '#8E97B0',
-    boss: '#A78BFA',
-    bonus: '#FF8A5B',
-    overlay: 'rgba(4, 6, 14, 0.72)',
+    background: '#000000',
+    surface: '#0A0A0A',
+    surfaceRaised: '#171717',
+    border: '#262626',
+    text: '#EDEDED',
+    textMuted: '#A1A1A1',
+    accent: '#EDEDED',
+    onAccent: '#0A0A0A',
+    success: '#4CC38A',
+    warning: '#F5A524',
+    danger: '#FF6166',
+    verified: '#F5B83D',
+    generated: '#8F8F8F',
+    boss: '#A594F9',
+    bonus: '#FF8A4C',
+    overlay: 'rgba(0, 0, 0, 0.72)',
   },
   light: {
-    background: '#F3F4F9',
+    background: '#FFFFFF',
     surface: '#FFFFFF',
-    surfaceRaised: '#FFFFFF',
-    border: '#DFE3ED',
-    text: '#121626',
-    textMuted: '#545E78',
-    accent: '#9A6400',
+    surfaceRaised: '#F5F5F5',
+    border: '#E5E5E5',
+    text: '#171717',
+    textMuted: '#666666',
+    accent: '#171717',
     onAccent: '#FFFFFF',
-    success: '#13804F',
-    warning: '#A85500',
-    danger: '#C7352D',
-    verified: '#A06B00',
-    generated: '#5A6480',
-    boss: '#6D4BD8',
-    bonus: '#C2471B',
-    overlay: 'rgba(14, 18, 32, 0.45)',
+    success: '#17804C',
+    warning: '#A35200',
+    danger: '#D12B31',
+    verified: '#A35F00',
+    generated: '#707070',
+    boss: '#6E56CF',
+    bonus: '#C2410C',
+    overlay: 'rgba(0, 0, 0, 0.4)',
   },
 };
 
@@ -96,22 +97,23 @@ export const spacing = {
 
 export const radii = {
   sm: 6,
-  md: 10,
-  lg: 16,
-  xl: 24,
+  md: 8,
+  lg: 12,
+  xl: 16,
   pill: 999,
 } as const;
 
 /**
- * Font: Manrope (SIL OFL 1.1, ТЗ §12), loaded by the app from @expo-google-fonts/manrope.
- * Android ignores fontWeight for custom fonts, so every weight is its own family.
+ * Font: Geist (SIL OFL 1.1, ТЗ §12; Latin + Cyrillic), loaded by the app from
+ * @expo-google-fonts/geist. Android ignores fontWeight for custom fonts, so every
+ * weight is its own family.
  */
 export const fontFamilies = {
-  regular: 'Manrope_400Regular',
-  medium: 'Manrope_500Medium',
-  semibold: 'Manrope_600SemiBold',
-  bold: 'Manrope_700Bold',
-  extrabold: 'Manrope_800ExtraBold',
+  regular: 'Geist_400Regular',
+  medium: 'Geist_500Medium',
+  semibold: 'Geist_600SemiBold',
+  bold: 'Geist_700Bold',
+  extrabold: 'Geist_700Bold',
 } as const;
 export type FontWeightName = keyof typeof fontFamilies;
 

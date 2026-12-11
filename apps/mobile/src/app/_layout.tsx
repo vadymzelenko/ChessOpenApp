@@ -1,11 +1,8 @@
-import {
-  Manrope_400Regular,
-  Manrope_500Medium,
-  Manrope_600SemiBold,
-  Manrope_700Bold,
-  Manrope_800ExtraBold,
-  useFonts,
-} from '@expo-google-fonts/manrope';
+import { Geist_400Regular } from '@expo-google-fonts/geist/400Regular';
+import { Geist_500Medium } from '@expo-google-fonts/geist/500Medium';
+import { Geist_600SemiBold } from '@expo-google-fonts/geist/600SemiBold';
+import { Geist_700Bold } from '@expo-google-fonts/geist/700Bold';
+import { useFonts } from 'expo-font';
 import { ThemeProvider, enableEntranceAnimations, palettes, useTheme } from '@chess-open/ui';
 import {
   DarkTheme,
@@ -33,11 +30,10 @@ export default function RootLayout() {
   const language = useSettings((s) => s.language);
   const soundSet = useSettings((s) => s.soundSet);
   const [fontsLoaded, fontError] = useFonts({
-    Manrope_400Regular,
-    Manrope_500Medium,
-    Manrope_600SemiBold,
-    Manrope_700Bold,
-    Manrope_800ExtraBold,
+    Geist_400Regular,
+    Geist_500Medium,
+    Geist_600SemiBold,
+    Geist_700Bold,
   });
   // Web renders immediately (static HTML) and is revealed once fonts are in.
   const ready = fontsLoaded || !!fontError || Platform.OS === 'web';

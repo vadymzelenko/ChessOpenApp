@@ -27,22 +27,27 @@ function variantStyle(t: Theme, variant: Variant): TextStyle {
   switch (variant) {
     case 'title':
       return {
-        fontFamily: family.extrabold,
-        fontSize: size.xxl,
-        lineHeight: lineHeight.xxl,
-        letterSpacing: -0.5,
+        fontFamily: family.semibold,
+        fontSize: 28,
+        lineHeight: 34,
+        letterSpacing: -0.8,
       };
     case 'heading':
       return {
-        fontFamily: family.bold,
+        fontFamily: family.semibold,
         fontSize: size.lg,
         lineHeight: lineHeight.lg,
-        letterSpacing: -0.2,
+        letterSpacing: -0.4,
       };
     case 'label':
-      return { fontFamily: family.semibold, fontSize: size.sm, lineHeight: lineHeight.sm };
+      return {
+        fontFamily: family.medium,
+        fontSize: size.sm,
+        lineHeight: lineHeight.sm,
+        letterSpacing: -0.1,
+      };
     case 'caption':
-      return { fontFamily: family.medium, fontSize: size.xs, lineHeight: lineHeight.xs };
+      return { fontFamily: family.regular, fontSize: size.xs, lineHeight: lineHeight.xs };
     case 'body':
     default:
       return { fontFamily: family.regular, fontSize: size.md, lineHeight: lineHeight.md };

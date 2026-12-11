@@ -27,8 +27,8 @@ const manifest = {
   start_url: `${base}/`,
   scope: `${base}/`,
   display: 'standalone',
-  background_color: '#0E1220',
-  theme_color: '#0E1220',
+  background_color: '#000000',
+  theme_color: '#000000',
   icons: [
     { src: `${base}/icons/icon-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' },
     { src: `${base}/icons/icon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -72,12 +72,12 @@ writeFileSync(join(dist, 'sw.js'), sw);
 const VIEWPORT =
   '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>';
 const SHELL_CSS =
-  '<style id="pwa-shell">html,body{overscroll-behavior:none;background:#0E1220}' +
+  '<style id="pwa-shell">html,body{overscroll-behavior:none;background:#000000}' +
   'body{position:fixed;inset:0;width:100%;touch-action:manipulation;' +
   '-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}</style>';
 const head =
   `<link rel="manifest" href="${base}/manifest.webmanifest">` +
-  `<meta name="theme-color" content="#0E1220">` +
+  `<meta name="theme-color" content="#000000">` +
   `<meta name="apple-mobile-web-app-capable" content="yes">` +
   `<meta name="mobile-web-app-capable" content="yes">` +
   `<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">` +

@@ -24,7 +24,6 @@ import {
   type PieceColor,
   type PieceKind,
 } from '@chess-open/ui';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -33,7 +32,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 
 import { usePack } from '@/hooks/usePack';
-import { getPack } from '@/packs/registry';
+import { getPack, packMeta } from '@/packs/registry';
 import { lineKey, lineStars, packCards, useProgress, type LineProgress } from '@/store/progress';
 import { useSettings } from '@/store/settings';
 
@@ -81,6 +80,11 @@ export function LevelMap({ packId }: { packId: string }) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const index = usePack(packId);
+  const [otherReady, setOtherReady] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setOtherReady(true), 600);
+    return () => clearTimeout(id);
+  }, []);
   const lines = useProgress((s) => s.lines);
   const medals = useProgress((s) => s.medals);
   const cards = useProgress((s) => s.cards);
@@ -175,8 +179,9 @@ export function LevelMap({ packId }: { packId: string }) {
 
   if (!index) return null;
   const meta = index.pack.meta;
-  const accent = meta.accentColor;
   const c = theme.colors;
+  // Minimal monochrome style: the pack colour is no longer used for chrome.
+  const accent = c.text;
   const piece = BLOCKS.find((b) => b.id === packId)?.piece ?? BLOCKS[0]!.piece;
 
   const onCard = (card: Card) => {
@@ -327,17 +332,18 @@ export function LevelMap({ packId }: { packId: string }) {
     <ScrollView horizontal showsHorizontalScrollIndicator={false}>
       <View style={{ flexDirection: 'row', gap: GAP }}>
         {BLOCKS.map((b) => {
-          const p = getPack(b.id);
-          if (!p) return null;
+          const meta = packMeta(b.id);
+          if (!meta) return null;
           const active = b.id === packId;
-          const color = p.pack.meta.accentColor;
-          const bt = active ? totals : blockTotals(b.id, lines);
+          const color = c.text;
+          // Other blocks are indexed a moment after the first paint (it is slow on phones).
+          const bt = active ? totals : otherReady ? blockTotals(b.id, lines) : { stars: 0, max: 0 };
           return (
             <PressableScale
               key={b.id}
               accessibilityRole="button"
               accessibilityState={{ selected: active }}
-              accessibilityLabel={p.pack.meta.title.ru}
+              accessibilityLabel={meta.title.ru}
               onPress={() => {
                 if (!active) setSetting('activePack', b.id);
               }}
@@ -346,8 +352,8 @@ export function LevelMap({ packId }: { packId: string }) {
                 padding: theme.spacing.md,
                 gap: theme.spacing.sm,
                 borderRadius: theme.radii.lg,
-                backgroundColor: active ? `${color}1F` : c.surface,
-                borderWidth: active ? 2 : 1,
+                backgroundColor: active ? c.surfaceRaised : c.surface,
+                borderWidth: 1,
                 borderColor: active ? color : c.border,
               }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
@@ -359,17 +365,15 @@ export function LevelMap({ packId }: { packId: string }) {
                     alignItems: 'center',
                     justifyContent: 'center',
                     backgroundColor: board.light,
-                    borderBottomWidth: 3,
-                    borderBottomColor: color,
                   }}>
                   <PieceIcon color={b.piece.color} kind={b.piece.kind} size={30} set={pieceSet} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <ThemedText variant="caption" tone="textMuted">
-                    {t(p.side === 'w' ? 'levels.forWhite' : 'levels.forBlack')}
+                    {t(meta.side === 'w' ? 'levels.forWhite' : 'levels.forBlack')}
                   </ThemedText>
                   <ThemedText variant="label" numberOfLines={1} style={{ fontSize: 14 }}>
-                    {p.pack.meta.title.ru}
+                    {meta.title.ru}
                   </ThemedText>
                 </View>
               </View>
@@ -377,7 +381,7 @@ export function LevelMap({ packId }: { packId: string }) {
                 <View style={{ flex: 1 }}>{bar(bt.max ? bt.stars / bt.max : 0, color, 5)}</View>
                 <Star size={12} color={c.verified} />
                 <ThemedText variant="caption" tone="textMuted">
-                  {bt.stars}/{bt.max}
+                  {bt.max ? `${bt.stars}/${bt.max}` : '…'}
                 </ThemedText>
               </View>
             </PressableScale>
@@ -399,13 +403,6 @@ export function LevelMap({ packId }: { packId: string }) {
         gap: theme.spacing.lg,
         overflow: 'hidden',
       }}>
-      <LinearGradient
-        pointerEvents="none"
-        colors={[`${accent}40`, `${accent}00`]}
-        start={{ x: 1, y: 0 }}
-        end={{ x: 0.1, y: 1 }}
-        style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }}
-      />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.spacing.lg }}>
         <View style={{ flex: 1, gap: theme.spacing.xs }}>
           <ThemedText variant="caption" style={{ color: accent, letterSpacing: 0.6 }}>

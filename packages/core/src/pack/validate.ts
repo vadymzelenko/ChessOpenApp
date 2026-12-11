@@ -3,7 +3,7 @@ import type { z } from 'zod';
 
 import { ChessGame } from '../chess/game';
 import { START_FEN, isValidFen, positionKey } from '../chess/position';
-import { OpeningPackSchema, type MoveAnnotation, type OpeningPack } from './schema';
+import { OpeningPackSchema, PACK_FORMAT, type MoveAnnotation, type OpeningPack } from './schema';
 
 export type PackValidation =
   | { ok: true; pack: OpeningPack; warnings: string[] }
@@ -243,4 +243,16 @@ export function validatePack(input: unknown): PackValidation {
   });
 
   return errors.length ? { ok: false, errors, warnings } : { ok: true, pack, warnings };
+}
+
+/**
+ * Packs that ship inside the app are checked by the build pipeline
+ * (`npm run pack:build` runs validatePack), so at runtime only the shape is
+ * trusted: full validation replays every move and costs seconds on a phone.
+ */
+export function trustPack(input: unknown): OpeningPack | null {
+  if (typeof input !== 'object' || input === null) return null;
+  const p = input as Partial<OpeningPack>;
+  if (p.meta?.format !== PACK_FORMAT || !p.course || !Array.isArray(p.course.chapters)) return null;
+  return input as OpeningPack;
 }

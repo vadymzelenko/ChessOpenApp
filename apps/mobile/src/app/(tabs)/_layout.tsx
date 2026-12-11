@@ -9,33 +9,13 @@ import {
 } from '@chess-open/ui';
 import { Tabs } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Animated, Dimensions, Easing, type ColorValue } from 'react-native';
+import type { ColorValue } from 'react-native';
 
 import { TabBar } from '@/components/TabBar';
 
-/**
- * Tab transition: a full-width slider. Neighbouring tabs slide in from the side
- * they are on; nothing fades to transparent, so there is no flash between screens.
- */
-function slideInterpolator({ current }: { current: { progress: Animated.Value } }) {
-  const width = Dimensions.get('window').width;
-  return {
-    sceneStyle: {
-      transform: [
-        {
-          translateX: current.progress.interpolate({
-            inputRange: [-1, 0, 1],
-            outputRange: [-width, 0, width],
-          }),
-        },
-      ],
-    },
-  };
-}
-
 const tabIcon = (Icon: AppIcon) => {
   function TabIcon({ color, focused }: { color: ColorValue; focused: boolean }) {
-    return <Icon color={String(color)} size={24} weight={focused ? 'fill' : 'regular'} />;
+    return <Icon color={String(color)} size={22} weight={focused ? 'fill' : 'regular'} />;
   }
   return TabIcon;
 };
@@ -49,21 +29,11 @@ export default function TabsLayout() {
       screenOptions={{
         // Screens draw their own large titles (see <Screen title>).
         headerShown: false,
-        // Mount all tabs up front so the slider never reveals an empty screen.
-        lazy: false,
+        // Tabs mount on first visit and switch instantly: mounting every tab
+        // (boards included) up front made phones stutter on start.
+        lazy: true,
+        animation: 'none',
         sceneStyle: { backgroundColor: t.colors.background },
-        ...(t.animationsDisabled
-          ? { animation: 'none' as const }
-          : {
-              sceneStyleInterpolator: slideInterpolator,
-              transitionSpec: {
-                animation: 'timing' as const,
-                config: {
-                  duration: t.durations.screenTransition,
-                  easing: Easing.out(Easing.cubic),
-                },
-              },
-            }),
       }}>
       <Tabs.Screen
         name="index"

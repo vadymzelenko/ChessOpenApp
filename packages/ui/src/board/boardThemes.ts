@@ -18,6 +18,17 @@ export interface BoardTheme {
 }
 
 export const boardThemes = {
+  graphite: {
+    id: 'graphite',
+    light: '#E8E8E8',
+    dark: '#9A9A9A',
+    lastMove: 'rgba(245, 184, 61, 0.5)',
+    selected: 'rgba(245, 184, 61, 0.65)',
+    hint: 'rgba(0, 0, 0, 0.28)',
+    hover: 'rgba(255, 255, 255, 0.4)',
+    check: '#FF453A',
+    wrong: 'rgba(255, 69, 58, 0.6)',
+  },
   night: {
     id: 'night',
     light: '#DDE3EE',

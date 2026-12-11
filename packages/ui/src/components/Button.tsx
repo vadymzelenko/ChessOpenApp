@@ -39,7 +39,7 @@ export function Button({
       : variant === 'inverse'
         ? '#FFFFFF'
         : variant === 'secondary'
-          ? t.colors.surfaceRaised
+          ? t.colors.surface
           : 'transparent';
   const fg =
     variant === 'primary'
@@ -64,7 +64,7 @@ export function Button({
           alignItems: 'center',
           justifyContent: 'center',
           gap: t.spacing.sm,
-          minHeight: compact ? 40 : 46,
+          minHeight: compact ? 38 : 44,
           minWidth: iconOnly ? (compact ? 44 : 48) : undefined,
           paddingHorizontal: iconOnly ? t.spacing.sm : compact ? t.spacing.md : t.spacing.lg,
           borderRadius: t.radii.md,

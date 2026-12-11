@@ -21,7 +21,7 @@ const REPO = 'https://github.com/vadymzelenko/ChessOpenApp';
 const SOFTWARE: { name: string; license: string; url: string }[] = [
   { name: 'React Native / Expo', license: 'MIT', url: 'https://expo.dev' },
   { name: 'chess.js', license: 'BSD-2-Clause', url: 'https://github.com/jhlywa/chess.js' },
-  { name: 'Manrope (font)', license: 'SIL OFL 1.1', url: 'https://github.com/sharanda/manrope' },
+  { name: 'Geist (font)', license: 'SIL OFL 1.1', url: 'https://github.com/vercel/geist-font' },
   { name: 'Phosphor Icons', license: 'MIT', url: 'https://phosphoricons.com' },
   { name: 'Zustand', license: 'MIT', url: 'https://github.com/pmndrs/zustand' },
   { name: 'i18next', license: 'MIT', url: 'https://www.i18next.com' },

@@ -100,7 +100,7 @@ export default function SettingsScreen() {
         />
       </Group>
 
-      <Group index={2} icon={LayoutGrid} color={theme.colors.success} title={t('settings.board')}>
+      <Group index={2} icon={LayoutGrid} color={theme.colors.accent} title={t('settings.board')}>
         {label(t('settings.boardTheme'))}
         <View style={{ flexDirection: 'row', gap: theme.spacing.sm, flexWrap: 'wrap' }}>
           {BOARD_THEME_IDS.map((id) => (
@@ -152,7 +152,7 @@ export default function SettingsScreen() {
       <Group
         index={3}
         icon={Volume2}
-        color={theme.colors.bonus}
+        color={theme.colors.accent}
         title={t('settings.soundAndHaptics')}>
         {label(t('settings.sound'))}
         <SegmentedControl

@@ -1,7 +1,7 @@
 import { positionKey, START_FEN } from '../chess/position';
 import { samplePack } from './fixtures';
 import { packJsonSchema } from './schema';
-import { validatePack } from './validate';
+import { trustPack, validatePack } from './validate';
 
 function expectError(input: unknown, fragment: string | RegExp) {
   const r = validatePack(input);
@@ -139,5 +139,17 @@ describe('packJsonSchema', () => {
     );
     expect(schema.required).toEqual(expect.arrayContaining(['meta', 'ideas', 'course']));
     expect(schema.required).not.toContain('explorer');
+  });
+});
+
+describe('trustPack', () => {
+  it('accepts a pack-shaped object without replaying it', () => {
+    const p = samplePack();
+    expect(trustPack(p)).toBe(p);
+  });
+  it('rejects anything else', () => {
+    expect(trustPack(null)).toBeNull();
+    expect(trustPack({ meta: { format: 99 }, course: { chapters: [] } })).toBeNull();
+    expect(trustPack({ meta: { format: 1 } })).toBeNull();
   });
 });
