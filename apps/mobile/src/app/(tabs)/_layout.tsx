@@ -1,6 +1,7 @@
 import {
   BookOpen,
   Crown,
+  House,
   type AppIcon,
   Microscope,
   Settings,
@@ -35,9 +36,10 @@ export default function TabsLayout() {
         animation: 'none',
         sceneStyle: { backgroundColor: t.colors.background },
       }}>
+      <Tabs.Screen name="index" options={{ title: tr('tabs.home'), tabBarIcon: tabIcon(House) }} />
       <Tabs.Screen
-        name="index"
-        options={{ title: tr('tabs.course'), tabBarIcon: tabIcon(BookOpen) }}
+        name="openings"
+        options={{ title: tr('tabs.openings'), tabBarIcon: tabIcon(BookOpen) }}
       />
       <Tabs.Screen
         name="tactics"

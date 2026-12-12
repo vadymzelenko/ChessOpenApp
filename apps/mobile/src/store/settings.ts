@@ -1,6 +1,7 @@
 import {
   DEFAULT_PIECE_SET,
   boardThemes,
+  palettes,
   pieceSets,
   type AnimationSpeed,
   type BoardThemeId,
@@ -14,7 +15,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { kvStorage } from '@/services/kvStorage';
 
-export type SoundSet = 'wood' | 'soft' | 'off';
+export type SoundSet = 'wood' | 'soft' | 'marimba' | 'off';
 export type LanguageSetting = 'auto' | 'ru' | 'uk' | 'pl' | 'en';
 
 export interface Settings {
@@ -83,6 +84,9 @@ export const useSettings = create<SettingsState>()(
         const p = { ...(persisted as Partial<Settings>) };
         if (p.pieceSet && !(p.pieceSet in pieceSets)) delete p.pieceSet;
         if (p.boardTheme && !(p.boardTheme in boardThemes)) delete p.boardTheme;
+        if (p.theme && p.theme !== 'system' && !(p.theme in palettes)) delete p.theme;
+        if (p.soundSet && !['wood', 'soft', 'marimba', 'off'].includes(p.soundSet))
+          delete p.soundSet;
         return { ...current, ...p };
       },
       skipHydration: Platform.OS === 'web',

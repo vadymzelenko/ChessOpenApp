@@ -25,12 +25,12 @@ export function TabBar({ state, descriptors, emitter, navigateToTab, insets }: T
         paddingHorizontal: 4,
       }}>
       <View
-        style={{ flexDirection: 'row', width: '100%', maxWidth: 560, alignSelf: 'center' }}
+        style={{ flexDirection: 'row', width: '100%', maxWidth: 640, alignSelf: 'center' }}
         accessibilityRole="tablist">
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key]!;
           const focused = index === state.index;
-          const color = focused ? t.colors.text : t.colors.textMuted;
+          const color = focused ? t.colors.accent : t.colors.textMuted;
           const label = typeof options.title === 'string' ? options.title : route.name;
           return (
             <PressableScale

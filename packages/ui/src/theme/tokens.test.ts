@@ -7,17 +7,22 @@ import {
   resolveThemeName,
   scaleDurations,
   type ColorTokens,
+  isDarkTheme,
+  THEME_NAMES,
+  TINT_NAMES,
+  tintsFor,
+  withAlpha,
 } from './tokens';
 
 const AA_TEXT = 4.5;
 const AA_UI = 3;
 
 describe('palettes', () => {
-  it('dark and light define exactly the same tokens', () => {
-    expect(Object.keys(palettes.dark).sort()).toEqual(Object.keys(palettes.light).sort());
+  it.each(THEME_NAMES)('%s defines exactly the same tokens as dark', (name) => {
+    expect(Object.keys(palettes[name]).sort()).toEqual(Object.keys(palettes.dark).sort());
   });
 
-  describe.each(['dark', 'light'] as const)('%s theme contrast (WCAG AA)', (name) => {
+  describe.each(THEME_NAMES)('%s theme contrast (WCAG AA)', (name) => {
     const c: ColorTokens = palettes[name];
 
     it.each(['background', 'surface', 'surfaceRaised'] as const)(
@@ -45,6 +50,26 @@ describe('palettes', () => {
       expect(contrastRatio(c[key], c.background)).toBeGreaterThanOrEqual(AA_UI);
       expect(contrastRatio(c[key], c.surface)).toBeGreaterThanOrEqual(AA_UI);
     });
+
+    it.each(TINT_NAMES)('tint %s is readable on background and surface', (tint) => {
+      const fg = tintsFor(name)[tint];
+      expect(contrastRatio(fg, c.background)).toBeGreaterThanOrEqual(AA_TEXT);
+      expect(contrastRatio(fg, c.surface)).toBeGreaterThanOrEqual(AA_TEXT);
+    });
+  });
+});
+
+describe('theme helpers', () => {
+  it('marks dark and light themes', () => {
+    expect(isDarkTheme('dark')).toBe(true);
+    expect(isDarkTheme('midnight')).toBe(true);
+    expect(isDarkTheme('light')).toBe(false);
+    expect(isDarkTheme('sepia')).toBe(false);
+    expect(createTheme('sepia').dark).toBe(false);
+  });
+
+  it('withAlpha builds rgba', () => {
+    expect(withAlpha('#FF8000', 0.5)).toBe('rgba(255, 128, 0, 0.5)');
   });
 });
 

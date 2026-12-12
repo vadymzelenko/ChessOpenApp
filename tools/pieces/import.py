@@ -18,6 +18,10 @@ SETS = {
     'celtic': ('Celtic', 'Maurizio Monge', 'MIT', 'https://github.com/maurimo/chess-art'),
     'spatial': ('Spatial', 'Maurizio Monge', 'MIT', 'https://github.com/maurimo/chess-art'),
     'papercut': ('Papercut', 'Nikolay Anzarov', 'CC-BY-4.0', 'https://nikoichu.itch.io/'),
+    'fantasy': ('Fantasy', 'Maurizio Monge', 'MIT', 'https://github.com/maurimo/chess-art'),
+    'shapes': ('Shapes', 'flugsio', 'CC-BY-SA-4.0', 'https://github.com/flugsio/chess_shapes'),
+    'totoy': ('Totoy', 'Kosal Sen', 'CC-BY-4.0', 'https://github.com/lichess-org/lila'),
+    'rhosgfx': ('Pixel', 'RhosGFX', 'CC0-1.0', 'https://rhosgfx.itch.io/'),
 }
 PIECES = ['wK', 'wQ', 'wR', 'wB', 'wN', 'wP', 'bK', 'bQ', 'bR', 'bB', 'bN', 'bP']
 BASE = 'https://raw.githubusercontent.com/lichess-org/lila/master/public/piece'

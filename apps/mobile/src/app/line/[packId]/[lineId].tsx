@@ -391,7 +391,7 @@ export default function LineScreen() {
             ? () => router.replace(`/line/${index.pack.meta.id}/${nextLevel.lineId}`)
             : undefined
         }
-        onMap={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+        onMap={() => (router.canGoBack() ? router.back() : router.replace('/openings'))}
       />
     );
   } else if (mode === 'study') {
@@ -542,7 +542,7 @@ export default function LineScreen() {
         <PressableScale
           accessibilityRole="button"
           accessibilityLabel={t('course.back')}
-          onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/openings'))}
           style={{
             width: 40,
             height: 40,

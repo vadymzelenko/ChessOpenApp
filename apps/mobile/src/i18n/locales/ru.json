@@ -4,7 +4,9 @@
     "course": "Курс",
     "analysis": "Анализ",
     "endgame": "Эндшпиль",
-    "tactics": "Задачи"
+    "tactics": "Задачи",
+    "home": "Главная",
+    "openings": "Дебюты"
   },
   "home": {
     "heroBadge": "Белые · D02"
@@ -39,7 +41,48 @@
     "language": "Язык",
     "languageAuto": "Авто",
     "reset": "Сбросить настройки",
-    "pieceSet": "Фигуры"
+    "pieceSet": "Фигуры",
+    "sectionAccount": "Аккаунт",
+    "sectionAppearance": "Тема и вид",
+    "sectionBoard": "Доска и фигуры",
+    "sectionPlay": "Ходы на доске",
+    "sectionSound": "Звук и вибрация",
+    "sectionLanguage": "Язык",
+    "sectionAbout": "О приложении и лицензии",
+    "signedOut": "Вход не выполнен",
+    "syncOff": "Синхронизация не подключена",
+    "appTheme": "Тема приложения",
+    "themeAuto": "Как в системе",
+    "themeAutoHint": "Графит или светлая — по настройке устройства",
+    "soundMarimba": "Маримба",
+    "hapticsWebNote": "В браузере вибрация работает на Android; iPhone и компьютеры её не поддерживают.",
+    "vibrationUnsupported": "Это устройство не поддерживает вибрацию.",
+    "test": "Проверить",
+    "on": "Вкл",
+    "off": "Выкл",
+    "preview": "Пример",
+    "themes": {
+      "dark": "Графит",
+      "oled": "Чёрная",
+      "midnight": "Полночь",
+      "forest": "Лес",
+      "light": "Светлая",
+      "sepia": "Сепия"
+    },
+    "boards": {
+      "graphite": "Графит",
+      "night": "Ночь",
+      "green": "Зелёная",
+      "wood": "Дерево",
+      "blue": "Голубая",
+      "slate": "Сланец",
+      "sand": "Песок",
+      "walnut": "Орех",
+      "ocean": "Океан",
+      "lavender": "Лаванда",
+      "coral": "Коралл",
+      "ice": "Лёд"
+    }
   },
   "course": {
     "lines": "Линии",
@@ -626,5 +669,36 @@
     "checking": "Проверяем…",
     "signIn": "Войти",
     "failed": "Ошибка: {{error}}"
+  },
+  "dash": {
+    "hiMorning": "Доброе утро",
+    "hiDay": "Добрый день",
+    "hiEvening": "Добрый вечер",
+    "hiNight": "Доброй ночи",
+    "subtitle": "Что потренируем сегодня?",
+    "today": "Предложения на сегодня",
+    "continue": "Продолжить",
+    "continueText": "{{pack}} · уровень {{n}}",
+    "openings": "Дебюты",
+    "blockDone": "Все уровни открыты — улучшайте звёзды или выберите другой дебют",
+    "review": "Повторение",
+    "reviewTitle": "К повторению: {{n}}",
+    "reviewText": "Интервальное повторение закрепит ходы в памяти",
+    "drill": "Разминка",
+    "drillTitle": "Тренировка ходов",
+    "drillText": "Быстрые позиции из пройденных линий",
+    "puzzle": "Задачи",
+    "puzzleTitle": "Найдите лучший ход",
+    "puzzleText": "Позиции из реальных партий · рейтинг {{rating}}",
+    "endgame": "Эндшпиль",
+    "endgameText": "Урок курса · пройдено {{done}} из {{total}}",
+    "endgameDoneTitle": "Курс эндшпиля пройден",
+    "endgameDoneText": "Играйте эндшпили против движка без ограничений",
+    "openingsText": "Звёзды блока: {{stars}} из {{max}} — выбрать уровень или другой дебют",
+    "analysis": "Анализ",
+    "analysisTitle": "Разбор позиции",
+    "analysisText": "Расставьте позицию или вставьте PGN и смотрите оценку движка",
+    "streak": "{{n}} дн.",
+    "xp": "{{xp}} XP"
   }
 }

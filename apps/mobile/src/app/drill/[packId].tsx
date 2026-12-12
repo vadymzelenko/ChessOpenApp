@@ -356,7 +356,7 @@ export default function DrillScreen() {
 
   const header = (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm }}>
-      <BackButton href="/" />
+      <BackButton href="/openings" />
       <View style={{ flex: 1 }}>
         <ThemedText variant="caption" tone="textMuted">
           {meta.title.ru}

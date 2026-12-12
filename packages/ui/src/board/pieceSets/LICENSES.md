@@ -12,8 +12,12 @@ The app itself is GPL-3.0-or-later (see /LICENSE), which permits the GPL sets.
 | Celtic   | Maurizio Monge              | MIT              | https://github.com/maurimo/chess-art          |
 | Spatial  | Maurizio Monge              | MIT              | https://github.com/maurimo/chess-art          |
 | Papercut | Nikolay Anzarov             | CC-BY-4.0        | https://nikoichu.itch.io/                     |
+| Fantasy  | Maurizio Monge              | MIT              | https://github.com/maurimo/chess-art          |
+| Shapes   | flugsio                     | CC-BY-SA-4.0     | https://github.com/flugsio/chess_shapes       |
+| Totoy    | Kosal Sen                   | CC-BY-4.0        | https://github.com/lichess-org/lila           |
+| Pixel    | RhosGFX                     | CC0-1.0          | https://rhosgfx.itch.io/                      |
 
-CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ — GPL: see /LICENSE and https://www.gnu.org/licenses/
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ — CC BY-SA 4.0 (one-way compatible with GPLv3): https://creativecommons.org/licenses/by-sa/4.0/ — CC0: https://creativecommons.org/publicdomain/zero/1.0/ — GPL: see /LICENSE and https://www.gnu.org/licenses/
 
 ## MIT (Maurizio Monge, chess-art)
 

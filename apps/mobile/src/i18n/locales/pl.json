@@ -4,7 +4,9 @@
     "course": "Kurs",
     "analysis": "Analiza",
     "endgame": "Końcówki",
-    "tactics": "Zadania"
+    "tactics": "Zadania",
+    "home": "Start",
+    "openings": "Debiuty"
   },
   "home": {
     "heroBadge": "Białe · D02"
@@ -39,7 +41,48 @@
     "language": "Język",
     "languageAuto": "Auto",
     "reset": "Przywróć ustawienia",
-    "pieceSet": "Bierki"
+    "pieceSet": "Bierki",
+    "sectionAccount": "Konto",
+    "sectionAppearance": "Motyw i wygląd",
+    "sectionBoard": "Szachownica i bierki",
+    "sectionPlay": "Ruchy na szachownicy",
+    "sectionSound": "Dźwięk i wibracje",
+    "sectionLanguage": "Język",
+    "sectionAbout": "O aplikacji i licencje",
+    "signedOut": "Nie zalogowano",
+    "syncOff": "Synchronizacja niepodłączona",
+    "appTheme": "Motyw aplikacji",
+    "themeAuto": "Jak w systemie",
+    "themeAutoHint": "Grafit lub jasny — według ustawień urządzenia",
+    "soundMarimba": "Marimba",
+    "hapticsWebNote": "W przeglądarce wibracje działają na Androidzie; iPhone i komputery ich nie obsługują.",
+    "vibrationUnsupported": "To urządzenie nie obsługuje wibracji.",
+    "test": "Sprawdź",
+    "on": "Wł",
+    "off": "Wył",
+    "preview": "Podgląd",
+    "themes": {
+      "dark": "Grafit",
+      "oled": "Czarny",
+      "midnight": "Północ",
+      "forest": "Las",
+      "light": "Jasny",
+      "sepia": "Sepia"
+    },
+    "boards": {
+      "graphite": "Grafit",
+      "night": "Noc",
+      "green": "Zielona",
+      "wood": "Drewno",
+      "blue": "Niebieska",
+      "slate": "Łupek",
+      "sand": "Piasek",
+      "walnut": "Orzech",
+      "ocean": "Ocean",
+      "lavender": "Lawenda",
+      "coral": "Koral",
+      "ice": "Lód"
+    }
   },
   "course": {
     "lines": "Linie",
@@ -626,5 +669,36 @@
     "checking": "Sprawdzamy…",
     "signIn": "Zaloguj",
     "failed": "Błąd: {{error}}"
+  },
+  "dash": {
+    "hiMorning": "Dzień dobry",
+    "hiDay": "Dzień dobry",
+    "hiEvening": "Dobry wieczór",
+    "hiNight": "Dobranoc",
+    "subtitle": "Co dziś trenujemy?",
+    "today": "Propozycje na dziś",
+    "continue": "Kontynuuj",
+    "continueText": "{{pack}} · poziom {{n}}",
+    "openings": "Debiuty",
+    "blockDone": "Wszystkie poziomy otwarte — zdobywaj gwiazdki albo wybierz inny debiut",
+    "review": "Powtórka",
+    "reviewTitle": "Do powtórki: {{n}}",
+    "reviewText": "Powtórki w odstępach utrwalą ruchy w pamięci",
+    "drill": "Rozgrzewka",
+    "drillTitle": "Trening ruchów",
+    "drillText": "Szybkie pozycje z przerobionych linii",
+    "puzzle": "Zadania",
+    "puzzleTitle": "Znajdź najlepszy ruch",
+    "puzzleText": "Pozycje z prawdziwych partii · ranking {{rating}}",
+    "endgame": "Końcówki",
+    "endgameText": "Lekcja kursu · ukończono {{done}} z {{total}}",
+    "endgameDoneTitle": "Kurs końcówek ukończony",
+    "endgameDoneText": "Graj końcówki z silnikiem bez ograniczeń",
+    "openingsText": "Gwiazdki bloku: {{stars}} z {{max}} — wybierz poziom lub inny debiut",
+    "analysis": "Analiza",
+    "analysisTitle": "Analiza pozycji",
+    "analysisText": "Ustaw pozycję lub wklej PGN i patrz na ocenę silnika",
+    "streak": "{{n}} dni",
+    "xp": "{{xp}} XP"
   }
 }

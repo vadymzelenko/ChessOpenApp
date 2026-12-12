@@ -6,7 +6,9 @@
  * so it is unit-testable and usable from anywhere.
  */
 
-export type ThemeName = 'dark' | 'light';
+/** App colour themes. `dark` (soft graphite) is the default. */
+export const THEME_NAMES = ['dark', 'oled', 'midnight', 'forest', 'light', 'sepia'] as const;
+export type ThemeName = (typeof THEME_NAMES)[number];
 /** User preference. `system` follows the OS setting. */
 export type ThemePreference = ThemeName | 'system';
 /** «Скорость анимаций: быстро / норма / выкл» (ТЗ §10). */
@@ -41,10 +43,43 @@ export interface ColorTokens {
   overlay: string;
 }
 
+// Colour is kept for meaning: green/red feedback, amber stars, tinted cards.
+const darkSemantic = {
+  success: '#4CC38A',
+  warning: '#F5A524',
+  danger: '#FF6166',
+  verified: '#F5B83D',
+  generated: '#8F8F8F',
+  boss: '#A594F9',
+  bonus: '#FF8A4C',
+  overlay: 'rgba(0, 0, 0, 0.6)',
+} as const;
+const lightSemantic = {
+  success: '#17804C',
+  warning: '#A35200',
+  danger: '#D12B31',
+  verified: '#A35F00',
+  generated: '#6E6E6E',
+  boss: '#6E56CF',
+  bonus: '#C2410C',
+  overlay: 'rgba(0, 0, 0, 0.4)',
+} as const;
+
 export const palettes: Record<ThemeName, ColorTokens> = {
-  // Minimal monochrome (v0-like): black canvas, hairline borders, white primary.
-  // Colour is kept for meaning only: green/red feedback, amber stars.
+  // Soft graphite (zinc): calmer than pure black, still minimal.
   dark: {
+    background: '#131316',
+    surface: '#1A1A1E',
+    surfaceRaised: '#242429',
+    border: '#2E2E34',
+    text: '#E6E6E9',
+    textMuted: '#A1A1AA',
+    accent: '#E6E6E9',
+    onAccent: '#18181B',
+    ...darkSemantic,
+  },
+  // Pure black for OLED screens (the previous default).
+  oled: {
     background: '#000000',
     surface: '#0A0A0A',
     surfaceRaised: '#171717',
@@ -53,34 +88,96 @@ export const palettes: Record<ThemeName, ColorTokens> = {
     textMuted: '#A1A1A1',
     accent: '#EDEDED',
     onAccent: '#0A0A0A',
-    success: '#4CC38A',
-    warning: '#F5A524',
-    danger: '#FF6166',
-    verified: '#F5B83D',
-    generated: '#8F8F8F',
-    boss: '#A594F9',
-    bonus: '#FF8A4C',
+    ...darkSemantic,
     overlay: 'rgba(0, 0, 0, 0.72)',
   },
+  midnight: {
+    background: '#0F1524',
+    surface: '#161E31',
+    surfaceRaised: '#1F2940',
+    border: '#2B3650',
+    text: '#E6EAF2',
+    textMuted: '#9DA9C2',
+    accent: '#8AB4FF',
+    onAccent: '#0F1524',
+    ...darkSemantic,
+  },
+  forest: {
+    background: '#101613',
+    surface: '#16201B',
+    surfaceRaised: '#1F2C25',
+    border: '#2B3B32',
+    text: '#E3EDE6',
+    textMuted: '#9EB3A6',
+    accent: '#7FD6A4',
+    onAccent: '#101613',
+    ...darkSemantic,
+  },
   light: {
-    background: '#FFFFFF',
+    background: '#FAFAFA',
     surface: '#FFFFFF',
-    surfaceRaised: '#F5F5F5',
-    border: '#E5E5E5',
-    text: '#171717',
-    textMuted: '#666666',
-    accent: '#171717',
+    surfaceRaised: '#F2F2F3',
+    border: '#E4E4E7',
+    text: '#18181B',
+    textMuted: '#62626B',
+    accent: '#18181B',
     onAccent: '#FFFFFF',
-    success: '#17804C',
-    warning: '#A35200',
-    danger: '#D12B31',
-    verified: '#A35F00',
-    generated: '#707070',
-    boss: '#6E56CF',
-    bonus: '#C2410C',
-    overlay: 'rgba(0, 0, 0, 0.4)',
+    ...lightSemantic,
+  },
+  // Warm paper.
+  sepia: {
+    background: '#F5EEDF',
+    surface: '#FBF7EE',
+    surfaceRaised: '#EDE3CF',
+    border: '#DDD0B6',
+    text: '#2B2418',
+    textMuted: '#655842',
+    accent: '#7A4E24',
+    onAccent: '#FFFFFF',
+    ...lightSemantic,
+    success: '#15703F',
+    verified: '#8F5200',
+    warning: '#8F4700',
+    bonus: '#B03A08',
+    generated: '#655F55',
   },
 };
+
+/** Dark themes get light status-bar icons and the dark navigation theme. */
+export function isDarkTheme(name: ThemeName): boolean {
+  return name !== 'light' && name !== 'sepia';
+}
+
+/** Colourful accents for suggestion cards on the home screen. */
+export const TINT_NAMES = ['blue', 'green', 'amber', 'purple', 'rose', 'teal'] as const;
+export type TintName = (typeof TINT_NAMES)[number];
+
+const darkTints: Record<TintName, string> = {
+  blue: '#6EA8FE',
+  green: '#4ADE80',
+  amber: '#FBBF24',
+  purple: '#B197FC',
+  rose: '#FB7185',
+  teal: '#2DD4BF',
+};
+const lightTints: Record<TintName, string> = {
+  blue: '#1D5FD1',
+  green: '#167A3E',
+  amber: '#9A5B00',
+  purple: '#6D3FD6',
+  rose: '#C8193C',
+  teal: '#0E7268',
+};
+
+export function tintsFor(name: ThemeName): Record<TintName, string> {
+  return isDarkTheme(name) ? darkTints : lightTints;
+}
+
+/** `#RRGGBB` + alpha (0..1) → `rgba(...)`. */
+export function withAlpha(hex: string, alpha: number): string {
+  const [r, g, b] = hexToRgb(hex);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
 
 /** 4-pt spacing scale. */
 export const spacing = {
@@ -200,7 +297,11 @@ export function resolveThemeName(
 
 export interface Theme {
   name: ThemeName;
+  /** Dark background (light status bar icons). */
+  dark: boolean;
   colors: ColorTokens;
+  /** Colourful accents for suggestion cards. */
+  tints: Record<TintName, string>;
   spacing: typeof spacing;
   radii: typeof radii;
   typography: typeof typography;
@@ -218,7 +319,9 @@ export function createTheme(
   const durations = scaleDurations(speed, reduceMotion);
   return {
     name,
+    dark: isDarkTheme(name),
     colors: palettes[name],
+    tints: tintsFor(name),
     spacing,
     radii,
     typography,

@@ -130,7 +130,7 @@ function ThemedNavigation() {
   const t = useTheme();
 
   const navTheme = useMemo(() => {
-    const base = t.name === 'dark' ? DarkTheme : DefaultTheme;
+    const base = t.dark ? DarkTheme : DefaultTheme;
     return {
       ...base,
       colors: {
@@ -145,9 +145,19 @@ function ThemedNavigation() {
     };
   }, [t]);
 
+  // Web: page background (overscroll, PWA chrome) follows the app theme.
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    document.documentElement.style.background = t.colors.background;
+    document.body.style.background = t.colors.background;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', t.colors.background);
+  }, [t.colors.background]);
+
   return (
     <NavigationThemeProvider value={navTheme}>
-      <StatusBar style={t.name === 'dark' ? 'light' : 'dark'} />
+      <StatusBar style={t.dark ? 'light' : 'dark'} />
       <Stack
         screenOptions={{
           headerShown: false,

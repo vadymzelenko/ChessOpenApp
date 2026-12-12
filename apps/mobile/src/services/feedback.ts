@@ -43,6 +43,18 @@ const SOURCES: Record<Exclude<SoundSet, 'off'>, Record<SoundName, number>> = {
     lose: require('@/assets/sounds/soft/lose.wav'),
     notify: require('@/assets/sounds/soft/notify.wav'),
   },
+  marimba: {
+    move: require('@/assets/sounds/marimba/move.wav'),
+    capture: require('@/assets/sounds/marimba/capture.wav'),
+    castle: require('@/assets/sounds/marimba/castle.wav'),
+    check: require('@/assets/sounds/marimba/check.wav'),
+    correct: require('@/assets/sounds/marimba/correct.wav'),
+    wrong: require('@/assets/sounds/marimba/wrong.wav'),
+    complete: require('@/assets/sounds/marimba/complete.wav'),
+    promote: require('@/assets/sounds/marimba/promote.wav'),
+    lose: require('@/assets/sounds/marimba/lose.wav'),
+    notify: require('@/assets/sounds/marimba/notify.wav'),
+  },
 };
 
 const players = new Map<string, AudioPlayer>();
@@ -117,9 +129,32 @@ export function playSound(name: SoundName): void {
 
 export type HapticKind = 'move' | 'capture' | 'error' | 'success';
 
-/** Vibration — phones only; silently disabled on web (ТЗ module 7). */
+/** Vibration patterns (ms) for the web Vibration API (Android browsers; iOS ignores it). */
+const WEB_VIBRATION: Record<HapticKind, number | number[]> = {
+  move: 8,
+  capture: 14,
+  error: [30, 40, 30],
+  success: [12, 50, 18],
+};
+
+/** Whether this device can vibrate (native phones, Android browsers). */
+export function canVibrate(): boolean {
+  if (Platform.OS !== 'web') return true;
+  return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+}
+
+/** Vibration (ТЗ module 7): native haptics on phones, navigator.vibrate in browsers. */
 export function haptic(kind: HapticKind): void {
-  if (Platform.OS === 'web' || !useSettings.getState().haptics) return;
+  if (!useSettings.getState().haptics) return;
+  if (Platform.OS === 'web') {
+    if (!canVibrate()) return;
+    try {
+      navigator.vibrate(WEB_VIBRATION[kind]);
+    } catch {
+      // best-effort
+    }
+    return;
+  }
   const run = (): Promise<void> => {
     switch (kind) {
       case 'move':

@@ -7,6 +7,10 @@ import { chessnut } from './chessnut';
 import { celtic } from './celtic';
 import { spatial } from './spatial';
 import { papercut } from './papercut';
+import { fantasy } from './fantasy';
+import { shapes } from './shapes';
+import { totoy } from './totoy';
+import { rhosgfx } from './rhosgfx';
 
 export const pieceSets = {
   cburnett: {
@@ -64,6 +68,38 @@ export const pieceSets = {
     license: 'CC-BY-4.0',
     url: 'https://nikoichu.itch.io/',
     svgs: papercut,
+  },
+  fantasy: {
+    id: 'fantasy',
+    name: 'Fantasy',
+    author: 'Maurizio Monge',
+    license: 'MIT',
+    url: 'https://github.com/maurimo/chess-art',
+    svgs: fantasy,
+  },
+  shapes: {
+    id: 'shapes',
+    name: 'Shapes',
+    author: 'flugsio',
+    license: 'CC-BY-SA-4.0',
+    url: 'https://github.com/flugsio/chess_shapes',
+    svgs: shapes,
+  },
+  totoy: {
+    id: 'totoy',
+    name: 'Totoy',
+    author: 'Kosal Sen',
+    license: 'CC-BY-4.0',
+    url: 'https://github.com/lichess-org/lila',
+    svgs: totoy,
+  },
+  rhosgfx: {
+    id: 'rhosgfx',
+    name: 'Pixel',
+    author: 'RhosGFX',
+    license: 'CC0-1.0',
+    url: 'https://rhosgfx.itch.io/',
+    svgs: rhosgfx,
   },
 } as const satisfies Record<string, PieceSet>;
 

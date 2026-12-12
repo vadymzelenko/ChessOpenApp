@@ -4,7 +4,9 @@
     "course": "Course",
     "analysis": "Analysis",
     "endgame": "Endgames",
-    "tactics": "Puzzles"
+    "tactics": "Puzzles",
+    "home": "Home",
+    "openings": "Openings"
   },
   "home": {
     "heroBadge": "White · D02"
@@ -39,7 +41,48 @@
     "language": "Language",
     "languageAuto": "Auto",
     "reset": "Reset settings",
-    "pieceSet": "Pieces"
+    "pieceSet": "Pieces",
+    "sectionAccount": "Account",
+    "sectionAppearance": "Theme & look",
+    "sectionBoard": "Board & pieces",
+    "sectionPlay": "Moving pieces",
+    "sectionSound": "Sound & vibration",
+    "sectionLanguage": "Language",
+    "sectionAbout": "About & licences",
+    "signedOut": "Not signed in",
+    "syncOff": "Sync is not connected",
+    "appTheme": "App theme",
+    "themeAuto": "Match system",
+    "themeAutoHint": "Graphite or light, following the device setting",
+    "soundMarimba": "Marimba",
+    "hapticsWebNote": "In the browser, vibration works on Android; iPhone and computers do not support it.",
+    "vibrationUnsupported": "This device cannot vibrate.",
+    "test": "Test",
+    "on": "On",
+    "off": "Off",
+    "preview": "Preview",
+    "themes": {
+      "dark": "Graphite",
+      "oled": "Black",
+      "midnight": "Midnight",
+      "forest": "Forest",
+      "light": "Light",
+      "sepia": "Sepia"
+    },
+    "boards": {
+      "graphite": "Graphite",
+      "night": "Night",
+      "green": "Green",
+      "wood": "Wood",
+      "blue": "Blue",
+      "slate": "Slate",
+      "sand": "Sand",
+      "walnut": "Walnut",
+      "ocean": "Ocean",
+      "lavender": "Lavender",
+      "coral": "Coral",
+      "ice": "Ice"
+    }
   },
   "course": {
     "lines": "Lines",
@@ -604,5 +647,36 @@
     "checking": "Checking…",
     "signIn": "Sign in",
     "failed": "Error: {{error}}"
+  },
+  "dash": {
+    "hiMorning": "Good morning",
+    "hiDay": "Good afternoon",
+    "hiEvening": "Good evening",
+    "hiNight": "Good night",
+    "subtitle": "What shall we train today?",
+    "today": "Suggestions for today",
+    "continue": "Continue",
+    "continueText": "{{pack}} · level {{n}}",
+    "openings": "Openings",
+    "blockDone": "All levels are open — improve your stars or pick another opening",
+    "review": "Review",
+    "reviewTitle": "To review: {{n}}",
+    "reviewText": "Spaced repetition locks the moves into memory",
+    "drill": "Warm-up",
+    "drillTitle": "Move drill",
+    "drillText": "Quick positions from the lines you have learned",
+    "puzzle": "Puzzles",
+    "puzzleTitle": "Find the best move",
+    "puzzleText": "Positions from real games · rating {{rating}}",
+    "endgame": "Endgame",
+    "endgameText": "Course lesson · {{done}} of {{total}} done",
+    "endgameDoneTitle": "Endgame course complete",
+    "endgameDoneText": "Play endgames against the engine, no limits",
+    "openingsText": "Block stars: {{stars}} of {{max}} — pick a level or another opening",
+    "analysis": "Analysis",
+    "analysisTitle": "Analyse a position",
+    "analysisText": "Set up a position or paste a PGN and see the engine evaluation",
+    "streak": "{{n}} d",
+    "xp": "{{xp}} XP"
   }
 }

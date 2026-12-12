@@ -4,7 +4,9 @@
     "course": "Курс",
     "analysis": "Аналіз",
     "endgame": "Ендшпіль",
-    "tactics": "Задачі"
+    "tactics": "Задачі",
+    "home": "Головна",
+    "openings": "Дебюти"
   },
   "home": {
     "heroBadge": "Білі · D02"
@@ -39,7 +41,48 @@
     "language": "Мова",
     "languageAuto": "Авто",
     "reset": "Скинути налаштування",
-    "pieceSet": "Фігури"
+    "pieceSet": "Фігури",
+    "sectionAccount": "Акаунт",
+    "sectionAppearance": "Тема і вигляд",
+    "sectionBoard": "Дошка і фігури",
+    "sectionPlay": "Ходи на дошці",
+    "sectionSound": "Звук і вібрація",
+    "sectionLanguage": "Мова",
+    "sectionAbout": "Про застосунок і ліцензії",
+    "signedOut": "Вхід не виконано",
+    "syncOff": "Синхронізацію не підключено",
+    "appTheme": "Тема застосунку",
+    "themeAuto": "Як у системі",
+    "themeAutoHint": "Графіт або світла — за налаштуванням пристрою",
+    "soundMarimba": "Маримба",
+    "hapticsWebNote": "У браузері вібрація працює на Android; iPhone і комп’ютери її не підтримують.",
+    "vibrationUnsupported": "Цей пристрій не підтримує вібрацію.",
+    "test": "Перевірити",
+    "on": "Увімк",
+    "off": "Вимк",
+    "preview": "Приклад",
+    "themes": {
+      "dark": "Графіт",
+      "oled": "Чорна",
+      "midnight": "Північ",
+      "forest": "Ліс",
+      "light": "Світла",
+      "sepia": "Сепія"
+    },
+    "boards": {
+      "graphite": "Графіт",
+      "night": "Ніч",
+      "green": "Зелена",
+      "wood": "Дерево",
+      "blue": "Блакитна",
+      "slate": "Сланець",
+      "sand": "Пісок",
+      "walnut": "Горіх",
+      "ocean": "Океан",
+      "lavender": "Лаванда",
+      "coral": "Корал",
+      "ice": "Лід"
+    }
   },
   "course": {
     "lines": "Лінії",
@@ -626,5 +669,36 @@
     "checking": "Перевіряємо…",
     "signIn": "Увійти",
     "failed": "Помилка: {{error}}"
+  },
+  "dash": {
+    "hiMorning": "Доброго ранку",
+    "hiDay": "Добрий день",
+    "hiEvening": "Добрий вечір",
+    "hiNight": "Доброї ночі",
+    "subtitle": "Що потренуємо сьогодні?",
+    "today": "Пропозиції на сьогодні",
+    "continue": "Продовжити",
+    "continueText": "{{pack}} · рівень {{n}}",
+    "openings": "Дебюти",
+    "blockDone": "Усі рівні відкрито — покращуйте зірки або оберіть інший дебют",
+    "review": "Повторення",
+    "reviewTitle": "До повторення: {{n}}",
+    "reviewText": "Інтервальне повторення закріпить ходи в пам’яті",
+    "drill": "Розминка",
+    "drillTitle": "Тренування ходів",
+    "drillText": "Швидкі позиції з пройдених ліній",
+    "puzzle": "Задачі",
+    "puzzleTitle": "Знайдіть найкращий хід",
+    "puzzleText": "Позиції з реальних партій · рейтинг {{rating}}",
+    "endgame": "Ендшпіль",
+    "endgameText": "Урок курсу · пройдено {{done}} з {{total}}",
+    "endgameDoneTitle": "Курс ендшпілю пройдено",
+    "endgameDoneText": "Грайте ендшпілі проти рушія без обмежень",
+    "openingsText": "Зірки блоку: {{stars}} з {{max}} — обрати рівень або інший дебют",
+    "analysis": "Аналіз",
+    "analysisTitle": "Розбір позиції",
+    "analysisText": "Розставте позицію або вставте PGN і дивіться оцінку рушія",
+    "streak": "{{n}} дн.",
+    "xp": "{{xp}} XP"
   }
 }
