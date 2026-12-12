@@ -99,7 +99,8 @@ function Appearance({ width }: { width: number }) {
   const theme = useTheme();
   const s = useSettings();
   const gap = theme.spacing.sm;
-  const w = cells(width, 104, gap);
+  // Six themes: always two even rows of three.
+  const w = Math.floor((width - gap * 2) / 3);
   const speedOptions: { value: AnimationSpeed; label: string }[] = [
     { value: 'fast', label: t('settings.animationsFast') },
     { value: 'normal', label: t('settings.animationsNormal') },
