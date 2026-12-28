@@ -108,3 +108,25 @@ export function evaluate(engine: Engine, fen: string, depth: number): Promise<Uc
     });
   });
 }
+
+/** Promise helper: the top `multipv` lines at the final depth, best first. */
+export function evaluateLines(
+  engine: Engine,
+  fen: string,
+  depth: number,
+  multipv: number,
+): Promise<UciInfo[]> {
+  return new Promise((resolve) => {
+    const lines = new Map<number, UciInfo>();
+    engine.analyse(fen, {
+      depth,
+      multipv,
+      onInfo: (info) => {
+        // Keep the deepest result of every line.
+        const prev = lines.get(info.multipv);
+        if (!prev || info.depth >= prev.depth) lines.set(info.multipv, info);
+      },
+      onDone: () => resolve([...lines.entries()].sort((a, b) => a[0] - b[0]).map(([, i]) => i)),
+    });
+  });
+}

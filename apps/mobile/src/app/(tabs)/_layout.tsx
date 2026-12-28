@@ -5,7 +5,6 @@ import {
   type AppIcon,
   Microscope,
   Settings,
-  Target,
   useTheme,
 } from '@chess-open/ui';
 import { Tabs } from 'expo-router';
@@ -40,10 +39,6 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="openings"
         options={{ title: tr('tabs.openings'), tabBarIcon: tabIcon(BookOpen) }}
-      />
-      <Tabs.Screen
-        name="tactics"
-        options={{ title: tr('tabs.tactics'), tabBarIcon: tabIcon(Target) }}
       />
       <Tabs.Screen
         name="endgame"

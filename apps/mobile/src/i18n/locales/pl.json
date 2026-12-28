@@ -4,7 +4,6 @@
     "course": "Kurs",
     "analysis": "Analiza",
     "endgame": "Końcówki",
-    "tactics": "Zadania",
     "home": "Start",
     "openings": "Debiuty"
   },
@@ -82,7 +81,9 @@
       "lavender": "Lawenda",
       "coral": "Koral",
       "ice": "Lód"
-    }
+    },
+    "strictMoves": "Tylko ruch kursu",
+    "strictMovesHint": "W każdej pozycji uczysz się jednego dokładnego ruchu: inne ruchy liczą się jako błąd, bez komentarzy „też mocny ruch”"
   },
   "course": {
     "lines": "Linie",
@@ -285,7 +286,10 @@
     "eval": "Ocena pozycji",
     "alsoFineHidden": "Tak też można grać, ale w kursie jest inny ruch — spróbuj go znaleźć.",
     "depth": "głębokość {{depth}}",
-    "alt": "{{mine}} to też mocny ruch, ale tu uczymy innego. Znajdź go — bez kary."
+    "alt": "{{mine}} to też mocny ruch, ale tu uczymy innego. Znajdź go — bez kary.",
+    "strictWrong": "{{san}} — nie ten ruch",
+    "strictTry": "W tej pozycji uczymy jednego dokładnego ruchu. Spróbuj jeszcze raz.",
+    "strictAnswer": "Poprawny ruch: {{san}}"
   },
   "drill": {
     "title": "Pozycje",
@@ -497,157 +501,6 @@
     "holdLeft_other": "Wytrzymaj jeszcze {{count}} ruchy.",
     "lessonFailStalemate": "Pat to remis: król nie ma ruchów, ale nie jest szachowany. Cofnij ruch."
   },
-  "tactics": {
-    "title": "Zadania",
-    "subtitle": "Znajdź najlepszy ruch w pozycjach z prawdziwych partii — debiut, gra środkowa i końcówka.",
-    "rating": "Twój ranking zadań",
-    "played": "rozegrane",
-    "accuracy": "skuteczność",
-    "bestStreak": "najlepsza seria",
-    "chooseTheme": "Temat",
-    "start": "Rozwiązuj",
-    "source": "Pozycje z prawdziwych partii: baza zadań Lichess (domena publiczna, CC0).",
-    "solved": "Dobrze! Zadanie rozwiązane",
-    "failed": "To nie ten ruch",
-    "watch": "Zobacz ruch przeciwnika…",
-    "findWhite": "Ruch białych — znajdź najlepszy",
-    "findBlack": "Ruch czarnych — znajdź najlepszy",
-    "taskRating": "zadanie {{rating}}",
-    "yourRating": "Ranking {{rating}}",
-    "streak_one": "seria {{count}}",
-    "streak_few": "seria {{count}}",
-    "streak_many": "seria {{count}}",
-    "streak_other": "seria {{count}}",
-    "allDone": "Rozwiązałeś wszystkie zadania z tego tematu. Wybierz inny!",
-    "moveOf": "Ruch {{n}} z {{total}} — kontynuuj kombinację",
-    "oneMove": "Wystarczy jeden ruch",
-    "failedHint": "Zobacz rozwiązanie albo przeanalizuj pozycję z silnikiem.",
-    "solution": "Pokaż rozwiązanie",
-    "next": "Następne zadanie",
-    "hintPiece": "Którą figurą?",
-    "hintMove": "Pokaż ruch",
-    "filters": {
-      "all": "Wszystkie",
-      "middlegame": "Gra środkowa",
-      "opening": "Debiut",
-      "endgame": "Końcówka",
-      "mate": "Mat",
-      "fork": "Widełki",
-      "pin": "Związanie",
-      "discovered": "Odsłonięcie",
-      "sacrifice": "Poświęcenie",
-      "attack": "Atak na króla",
-      "defence": "Obrona",
-      "quiet": "Cichy ruch"
-    },
-    "filterHint": {
-      "middlegame": "Najciekawsze: taktyka w złożonych pozycjach z wieloma figurami.",
-      "defence": "Czasem najlepszy ruch ratuje pozycję zamiast atakować.",
-      "quiet": "Bez szachów i bić: ruch, po którym przeciwnik nie ma dobrej odpowiedzi."
-    },
-    "themes": {
-      "mateIn1": {
-        "title": "Mat w 1 ruchu",
-        "text": "Sprawdź szachy: jeden z nich nie zostawia królowi ucieczki."
-      },
-      "mateIn2": {
-        "title": "Mat w 2 ruchach",
-        "text": "Pierwszy ruch wymusza (szach lub groźba), drugi matuje."
-      },
-      "mateIn3": {
-        "title": "Mat w 3 ruchach",
-        "text": "Długi forsowny atak: każdy ruch to szach lub nieodparta groźba."
-      },
-      "backRankMate": {
-        "title": "Mat na ostatniej linii",
-        "text": "Król zamknięty własnymi pionkami — wieża lub hetman na ostatniej linii matuje."
-      },
-      "fork": {
-        "title": "Widełki",
-        "text": "Jedna figura atakuje dwa cele naraz — uratować można tylko jeden."
-      },
-      "pin": {
-        "title": "Związanie",
-        "text": "Figura nie może odejść, bo za nią stoi cenniejsza figura lub król."
-      },
-      "skewer": {
-        "title": "Rentgen",
-        "text": "Atakujemy cenną figurę; gdy odejdzie, bierzemy to, co stało za nią."
-      },
-      "discoveredAttack": {
-        "title": "Atak z odsłonięcia",
-        "text": "Jedna figura odchodzi i otwiera linię innej — dwie groźby naraz."
-      },
-      "discoveredCheck": {
-        "title": "Szach z odsłonięcia",
-        "text": "Odchodząca figura odsłania szacha i jednocześnie bije lub atakuje."
-      },
-      "doubleCheck": {
-        "title": "Podwójny szach",
-        "text": "Szach dwiema figurami: jedyna obrona to ruch królem."
-      },
-      "sacrifice": {
-        "title": "Poświęcenie",
-        "text": "Oddajemy materiał, by zyskać więcej: mata, hetmana lub decydujący atak."
-      },
-      "deflection": {
-        "title": "Odciągnięcie",
-        "text": "Zmuszamy obrońcę do opuszczenia ważnego pola lub linii."
-      },
-      "attraction": {
-        "title": "Przyciągnięcie",
-        "text": "Poświęceniem ściągamy króla lub figurę na złe pole."
-      },
-      "hangingPiece": {
-        "title": "Niebroniona figura",
-        "text": "Figura przeciwnika nie ma obrony — po prostu ją zbij."
-      },
-      "trappedPiece": {
-        "title": "Złapana figura",
-        "text": "Figura przeciwnika nie ma bezpiecznych pól — zaatakuj ją."
-      },
-      "capturingDefender": {
-        "title": "Usunięcie obrońcy",
-        "text": "Bijemy figurę, która broni czegoś ważnego."
-      },
-      "intermezzo": {
-        "title": "Ruch pośredni",
-        "text": "Przed oczekiwanym ruchem wstawiamy silniejszy — szach lub groźbę."
-      },
-      "clearance": {
-        "title": "Oczyszczenie linii",
-        "text": "Usuwamy własną figurę z drogi, by zwolnić pole lub linię."
-      },
-      "quietMove": {
-        "title": "Cichy ruch",
-        "text": "Bez szacha i bicia — a jednak przeciwnik nie ma obrony."
-      },
-      "defensiveMove": {
-        "title": "Obrona",
-        "text": "Znajdź ruch, który odpiera groźbę i utrzymuje pozycję."
-      },
-      "zugzwang": {
-        "title": "Zugzwang",
-        "text": "Każdy ruch pogarsza pozycję przeciwnika — oddaj mu ruch."
-      },
-      "promotion": {
-        "title": "Promocja",
-        "text": "Przeprowadź pionka na hetmana — czasem przez poświęcenie."
-      },
-      "advancedPawn": {
-        "title": "Daleko wysunięty pionek",
-        "text": "Pionek blisko promocji to główny atut pozycji."
-      },
-      "kingsideAttack": {
-        "title": "Atak na króla",
-        "text": "Figury zebrane przeciw roszadzie rywala — szukaj przełamania."
-      },
-      "exposedKing": {
-        "title": "Odsłonięty król",
-        "text": "Król bez osłony pionków — szachy i ataki rozstrzygają."
-      }
-    }
-  },
   "account": {
     "title": "Konto",
     "subtitle": "Postępy na telefonie i laptopie",
@@ -687,18 +540,57 @@
     "drill": "Rozgrzewka",
     "drillTitle": "Trening ruchów",
     "drillText": "Szybkie pozycje z przerobionych linii",
-    "puzzle": "Zadania",
-    "puzzleTitle": "Znajdź najlepszy ruch",
-    "puzzleText": "Pozycje z prawdziwych partii · ranking {{rating}}",
     "endgame": "Końcówki",
     "endgameText": "Lekcja kursu · ukończono {{done}} z {{total}}",
     "endgameDoneTitle": "Kurs końcówek ukończony",
     "endgameDoneText": "Graj końcówki z silnikiem bez ograniczeń",
     "openingsText": "Gwiazdki bloku: {{stars}} z {{max}} — wybierz poziom lub inny debiut",
-    "analysis": "Analiza",
-    "analysisTitle": "Analiza pozycji",
-    "analysisText": "Ustaw pozycję lub wklej PGN i patrz na ocenę silnika",
     "streak": "{{n}} dni",
-    "xp": "{{xp}} XP"
+    "xp": "{{xp}} XP",
+    "weak": "Słabe punkty",
+    "weakTitle": "Pozycje z błędami: {{n}}",
+    "weakText": "To, co wychodzi najgorzej — aż się nauczysz",
+    "weakNoneTitle": "Na razie bez błędów",
+    "weakNoneText": "Aplikacja zapamiętuje twoje błędy i wróci do nich tutaj",
+    "coach": "Gra z trenerem",
+    "coachTitle": "Dograj partię",
+    "coachText": "Gra środkowa i końcówka po wyuczonym debiucie — z oceną każdego ruchu",
+    "coachLast": "Ostatnia partia: dokładność {{acc}}% · najlepsza {{best}}%"
+  },
+  "weak": {
+    "title": "Słabe punkty",
+    "nothing": "Brak słabych punktów",
+    "nothingHint": "Tu pojawią się pozycje, w których mylisz się najczęściej. Trenuj linie — aplikacja zapamiętuje każdy błąd."
+  },
+  "coach": {
+    "title": "Gra z trenerem",
+    "preparing": "Przygotowujemy pozycję…",
+    "noEngine": "Do gry potrzebny jest silnik — ładuje się w przeglądarce lub w aplikacji.",
+    "yourMove": "Twój ruch",
+    "thinking": "Trener myśli…",
+    "intro": "Partia toczy się dalej z wyuczonego debiutu. Graj do końca — trener oceni każdy ruch i podpowie, co było lepsze.",
+    "moveWas": "{{san}} — {{grade}}",
+    "better": "Lepsze było {{san}} (strzałka na szachownicy).",
+    "retryHint": "Cofnij i znajdź mocniejszy ruch — albo graj dalej.",
+    "retry": "Cofnij ruch",
+    "continue": "Graj dalej",
+    "takeBack": "Ruch wstecz",
+    "hint": "Podpowiedź",
+    "stop": "Zakończ partię",
+    "again": "Nowa partia",
+    "analyse": "Przeanalizuj",
+    "accuracy": "Dokładność {{acc}}%",
+    "accuracyShort": "{{acc}}%",
+    "hintsUsed": "Podpowiedzi: {{n}}",
+    "result_win": "Wygrana!",
+    "result_loss": "Przegrana",
+    "result_draw": "Remis",
+    "result_stopped": "Partia zakończona",
+    "grade_best": "Najlepszy",
+    "grade_good": "Dobry",
+    "grade_inaccuracy": "Niedokładność",
+    "grade_mistake": "Błąd",
+    "grade_blunder": "Podstawka",
+    "feedbackTitle": "Można było mocniej"
   }
 }

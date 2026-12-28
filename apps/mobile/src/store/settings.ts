@@ -27,6 +27,8 @@ export interface Settings {
   showLegalMoves: boolean;
   moveInput: MoveInputMode;
   autoQueen: boolean;
+  /** Only the course move counts: no «also a strong move» notices. */
+  strictMoves: boolean;
   soundSet: SoundSet;
   haptics: boolean;
   language: LanguageSetting;
@@ -43,6 +45,7 @@ export const DEFAULT_SETTINGS: Settings = {
   showLegalMoves: true,
   moveInput: 'both',
   autoQueen: false,
+  strictMoves: true,
   soundSet: 'wood',
   haptics: true,
   language: 'auto',

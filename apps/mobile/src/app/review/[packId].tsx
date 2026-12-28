@@ -1,4 +1,4 @@
-import { ratingFromAttempt, reviewQueue, type ReviewItem } from '@chess-open/core';
+import { ratingFromAttempt, reviewQueue, weakQueue, type ReviewItem } from '@chess-open/core';
 import {
   type BoardArrow,
   type BoardHighlight,
@@ -12,7 +12,7 @@ import {
   useTheme,
 } from '@chess-open/ui';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -36,6 +36,8 @@ export function generateStaticParams(): { packId: string }[] {
   return PACK_IDS.map((packId) => ({ packId }));
 }
 
+const noopSubscribe = () => () => {};
+
 type Phase = 'replay' | 'answer' | 'reveal' | 'done';
 type HintLevel = 0 | 1 | 2 | 3;
 
@@ -45,7 +47,14 @@ type HintLevel = 0 | 1 | 2 | 3;
  * course move. No takebacks; hints lower the rating.
  */
 export default function ReviewScreen() {
-  const { packId } = useLocalSearchParams<{ packId: string }>();
+  const { packId, mode } = useLocalSearchParams<{ packId: string; mode?: string }>();
+  // ?mode=weak: «Слабые места» — the positions answered worst, due or not.
+  // Read after hydration: the static web page is pre-rendered without the query.
+  const weak = useSyncExternalStore(
+    noopSubscribe,
+    () => mode === 'weak',
+    () => false,
+  );
   const { t } = useTranslation();
   const theme = useTheme();
   const index = usePack(packId);
@@ -57,7 +66,8 @@ export default function ReviewScreen() {
   const [queue, setQueue] = useState<ReviewItem[] | null>(null);
   const [now] = useState(() => Date.now());
   if (queue === null && hydrated && index) {
-    setQueue(reviewQueue(index, packCards(useProgress.getState().cards, index.pack.meta.id), now));
+    const cards = packCards(useProgress.getState().cards, index.pack.meta.id);
+    setQueue(weak ? weakQueue(index, cards) : reviewQueue(index, cards, now));
   }
 
   const [idx, setIdx] = useState(0);
@@ -168,8 +178,10 @@ export default function ReviewScreen() {
   if (queue && total === 0) {
     panel = (
       <PanelCard>
-        <ThemedText variant="heading">{t('review.nothing')}</ThemedText>
-        <ThemedText tone="textMuted">{t('review.nothingHint')}</ThemedText>
+        <ThemedText variant="heading">{weak ? t('weak.nothing') : t('review.nothing')}</ThemedText>
+        <ThemedText tone="textMuted">
+          {weak ? t('weak.nothingHint') : t('review.nothingHint')}
+        </ThemedText>
         <Button
           variant="primary"
           label={t('line.toCourse')}
@@ -258,7 +270,7 @@ export default function ReviewScreen() {
 
   return (
     <SessionLayout
-      title={t('review.title')}
+      title={weak ? t('weak.title') : t('review.title')}
       subtitle={index.pack.meta.title.ru}
       progress={total ? (phase === 'done' ? 1 : idx / total) : undefined}
       accent={accent}

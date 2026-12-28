@@ -4,7 +4,6 @@
     "course": "Course",
     "analysis": "Analysis",
     "endgame": "Endgames",
-    "tactics": "Puzzles",
     "home": "Home",
     "openings": "Openings"
   },
@@ -82,7 +81,9 @@
       "lavender": "Lavender",
       "coral": "Coral",
       "ice": "Ice"
-    }
+    },
+    "strictMoves": "Course move only",
+    "strictMovesHint": "Each position teaches one exact move: other moves count as mistakes, no “also a strong move” notes"
   },
   "course": {
     "lines": "Lines",
@@ -271,7 +272,10 @@
     "eval": "Evaluation",
     "alsoFineHidden": "That is playable, but the course has another move — try to find it.",
     "depth": "depth {{depth}}",
-    "alt": "{{mine}} is also strong, but a different move is taught here. Find it — no penalty."
+    "alt": "{{mine}} is also strong, but a different move is taught here. Find it — no penalty.",
+    "strictWrong": "{{san}} is not the move",
+    "strictTry": "This position teaches one exact move. Try again.",
+    "strictAnswer": "The move: {{san}}"
   },
   "drill": {
     "title": "Positions",
@@ -477,155 +481,6 @@
     "holdLeft_other": "Hold for {{count}} more moves.",
     "lessonFailStalemate": "Stalemate is a draw: the king has no moves but is not in check. Take back."
   },
-  "tactics": {
-    "title": "Puzzles",
-    "subtitle": "Find the best move in positions from real games — opening, middlegame and endgame.",
-    "rating": "Your puzzle rating",
-    "played": "played",
-    "accuracy": "accuracy",
-    "bestStreak": "best streak",
-    "chooseTheme": "Theme",
-    "start": "Solve",
-    "source": "Positions from real games: the Lichess puzzle database (public domain, CC0).",
-    "solved": "Correct! Puzzle solved",
-    "failed": "Not the move",
-    "watch": "Watch the opponent’s move…",
-    "findWhite": "White to move — find the best move",
-    "findBlack": "Black to move — find the best move",
-    "taskRating": "puzzle {{rating}}",
-    "yourRating": "Rating {{rating}}",
-    "streak_one": "streak {{count}}",
-    "streak_other": "streak {{count}}",
-    "allDone": "You have solved every puzzle in this theme. Pick another one!",
-    "moveOf": "Move {{n}} of {{total}} — keep the combination going",
-    "oneMove": "One move is enough",
-    "failedHint": "Look at the solution or analyse the position with the engine.",
-    "solution": "Show solution",
-    "next": "Next puzzle",
-    "hintPiece": "Which piece?",
-    "hintMove": "Show the move",
-    "filters": {
-      "all": "All",
-      "middlegame": "Middlegame",
-      "opening": "Opening",
-      "endgame": "Endgame",
-      "mate": "Mate",
-      "fork": "Fork",
-      "pin": "Pin",
-      "discovered": "Discovered attack",
-      "sacrifice": "Sacrifice",
-      "attack": "King attack",
-      "defence": "Defence",
-      "quiet": "Quiet move"
-    },
-    "filterHint": {
-      "middlegame": "The richest part: tactics in complex positions with many pieces.",
-      "defence": "Sometimes the best move saves your position instead of attacking.",
-      "quiet": "No checks or captures: a move that leaves the opponent without a good answer."
-    },
-    "themes": {
-      "mateIn1": {
-        "title": "Mate in 1",
-        "text": "Look at the checks: one of them leaves the king no escape."
-      },
-      "mateIn2": {
-        "title": "Mate in 2",
-        "text": "The first move forces (a check or a threat), the second mates."
-      },
-      "mateIn3": {
-        "title": "Mate in 3",
-        "text": "A long forcing attack: every move is a check or an unstoppable threat."
-      },
-      "backRankMate": {
-        "title": "Back-rank mate",
-        "text": "The king is shut in by its own pawns — a rook or queen on the last rank mates."
-      },
-      "fork": {
-        "title": "Fork",
-        "text": "One piece attacks two targets at once — only one can be saved."
-      },
-      "pin": {
-        "title": "Pin",
-        "text": "The piece cannot move because a more valuable piece or the king stands behind it."
-      },
-      "skewer": {
-        "title": "Skewer",
-        "text": "Attack a valuable piece; when it moves, take what stood behind it."
-      },
-      "discoveredAttack": {
-        "title": "Discovered attack",
-        "text": "One piece moves away and opens a line for another — two threats at once."
-      },
-      "discoveredCheck": {
-        "title": "Discovered check",
-        "text": "The moving piece uncovers a check and captures or attacks at the same time."
-      },
-      "doubleCheck": {
-        "title": "Double check",
-        "text": "Check from two pieces: the only answer is a king move."
-      },
-      "sacrifice": {
-        "title": "Sacrifice",
-        "text": "Give material to get more: mate, the queen or a decisive attack."
-      },
-      "deflection": {
-        "title": "Deflection",
-        "text": "Force a defender away from an important square or line."
-      },
-      "attraction": {
-        "title": "Attraction",
-        "text": "A sacrifice lures the king or a piece onto a bad square."
-      },
-      "hangingPiece": {
-        "title": "Hanging piece",
-        "text": "An enemy piece is undefended — just take it."
-      },
-      "trappedPiece": {
-        "title": "Trapped piece",
-        "text": "The enemy piece has no safe squares — attack it."
-      },
-      "capturingDefender": {
-        "title": "Removing the defender",
-        "text": "Take the piece that guards something important."
-      },
-      "intermezzo": {
-        "title": "In-between move",
-        "text": "Before the expected move, insert a stronger one — a check or a threat."
-      },
-      "clearance": {
-        "title": "Clearance",
-        "text": "Move your own piece out of the way to free a square or a line."
-      },
-      "quietMove": {
-        "title": "Quiet move",
-        "text": "No check, no capture — yet the opponent has no defence."
-      },
-      "defensiveMove": {
-        "title": "Defence",
-        "text": "Find the move that meets the threat and keeps the position."
-      },
-      "zugzwang": {
-        "title": "Zugzwang",
-        "text": "Every move makes the opponent’s position worse — hand them the move."
-      },
-      "promotion": {
-        "title": "Promotion",
-        "text": "Queen the pawn — sometimes through a sacrifice."
-      },
-      "advancedPawn": {
-        "title": "Advanced pawn",
-        "text": "A pawn close to promotion is the key asset in the position."
-      },
-      "kingsideAttack": {
-        "title": "King attack",
-        "text": "Pieces are massed against the castled king — look for the breakthrough."
-      },
-      "exposedKing": {
-        "title": "Exposed king",
-        "text": "The king has no pawn cover — checks and attacks decide."
-      }
-    }
-  },
   "account": {
     "title": "Account",
     "subtitle": "Progress on your phone and laptop",
@@ -665,18 +520,57 @@
     "drill": "Warm-up",
     "drillTitle": "Move drill",
     "drillText": "Quick positions from the lines you have learned",
-    "puzzle": "Puzzles",
-    "puzzleTitle": "Find the best move",
-    "puzzleText": "Positions from real games · rating {{rating}}",
     "endgame": "Endgame",
     "endgameText": "Course lesson · {{done}} of {{total}} done",
     "endgameDoneTitle": "Endgame course complete",
     "endgameDoneText": "Play endgames against the engine, no limits",
     "openingsText": "Block stars: {{stars}} of {{max}} — pick a level or another opening",
-    "analysis": "Analysis",
-    "analysisTitle": "Analyse a position",
-    "analysisText": "Set up a position or paste a PGN and see the engine evaluation",
     "streak": "{{n}} d",
-    "xp": "{{xp}} XP"
+    "xp": "{{xp}} XP",
+    "weak": "Weak spots",
+    "weakTitle": "Positions with mistakes: {{n}}",
+    "weakText": "What goes worst, until you know it",
+    "weakNoneTitle": "No mistakes yet",
+    "weakNoneText": "The app remembers your mistakes and brings them back here",
+    "coach": "Play with the coach",
+    "coachTitle": "Play the game out",
+    "coachText": "Middlegame and endgame after a learned opening — every move graded",
+    "coachLast": "Last game: {{acc}}% accuracy · best {{best}}%"
+  },
+  "weak": {
+    "title": "Weak spots",
+    "nothing": "No weak spots",
+    "nothingHint": "Positions you get wrong most often will show up here. Train your lines — the app remembers every mistake."
+  },
+  "coach": {
+    "title": "Play with the coach",
+    "preparing": "Preparing the position…",
+    "noEngine": "The game needs the engine — it loads in the browser or the app.",
+    "yourMove": "Your move",
+    "thinking": "The coach is thinking…",
+    "intro": "The game continues from a learned opening. Play to the end — the coach grades every move and shows what was better.",
+    "moveWas": "{{san}} — {{grade}}",
+    "better": "{{san}} was better (arrow on the board).",
+    "retryHint": "Take it back and find a stronger move — or play on.",
+    "retry": "Take back",
+    "continue": "Play on",
+    "takeBack": "Move back",
+    "hint": "Hint",
+    "stop": "End the game",
+    "again": "New game",
+    "analyse": "Open in analysis",
+    "accuracy": "Accuracy {{acc}}%",
+    "accuracyShort": "{{acc}}%",
+    "hintsUsed": "Hints: {{n}}",
+    "result_win": "You won!",
+    "result_loss": "You lost",
+    "result_draw": "Draw",
+    "result_stopped": "Game ended",
+    "grade_best": "Best",
+    "grade_good": "Good",
+    "grade_inaccuracy": "Inaccuracy",
+    "grade_mistake": "Mistake",
+    "grade_blunder": "Blunder",
+    "feedbackTitle": "There was a stronger move"
   }
 }

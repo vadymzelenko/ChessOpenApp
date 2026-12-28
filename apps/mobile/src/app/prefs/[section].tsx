@@ -204,6 +204,12 @@ function PlaySection() {
       />
       <Card>
         <ToggleRow
+          label={t('settings.strictMoves')}
+          hint={t('settings.strictMovesHint')}
+          value={s.strictMoves}
+          onChange={(v) => s.set('strictMoves', v)}
+        />
+        <ToggleRow
           label={t('settings.legalMoves')}
           value={s.showLegalMoves}
           onChange={(v) => s.set('showLegalMoves', v)}

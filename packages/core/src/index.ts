@@ -24,3 +24,4 @@ export * from './levels';
 export * from './endgame';
 export * from './tactics';
 export * from './sync';
+export * from './coach';

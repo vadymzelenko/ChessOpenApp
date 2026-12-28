@@ -317,6 +317,21 @@ export default function DrillScreen() {
           </>,
           theme.colors.success,
         )
+      ) : wrong && settings.strictMoves ? (
+        // Strict mode: no grading essay — just «not this move», then the answer.
+        card(
+          <>
+            <ThemedText variant="heading" style={{ color: theme.colors.danger }}>
+              {t('judge.strictWrong', { san: wrong.san })}
+            </ThemedText>
+            <ThemedText tone="textMuted">
+              {hint >= 3 && current
+                ? t('judge.strictAnswer', { san: current.move.san })
+                : t('judge.strictTry')}
+            </ThemedText>
+          </>,
+          theme.colors.danger,
+        )
       ) : wrong ? (
         <VerdictCard
           verdict={wrong.verdict}

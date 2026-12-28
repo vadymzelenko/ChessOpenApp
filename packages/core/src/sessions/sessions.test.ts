@@ -4,7 +4,7 @@ import { indexPack } from '../pack/indexer';
 import { validatePack } from '../pack/validate';
 import { newCard, type SrsCard } from '../srs/fsrs';
 import { examResult, pickExamLines, seededRandom } from './exam';
-import { dueCount, reviewQueue } from './review';
+import { dueCount, reviewQueue, weakCount, weakness, weakQueue } from './review';
 
 const DAY = 86_400_000;
 const NOW = Date.UTC(2026, 5, 1);
@@ -41,6 +41,33 @@ describe('reviewQueue', () => {
   it('skips cards whose position is no longer in the pack and respects the limit', () => {
     const cards = { 'unknown position': due(5), [ChessGame.fromSan(['d4', 'd5']).key]: due(1) };
     expect(reviewQueue(index(), cards, NOW, 1).map((i) => i.lineId)).toEqual(['main']);
+  });
+});
+
+describe('weakQueue', () => {
+  const k = (...m: string[]) => ChessGame.fromSan(m).key;
+  const card = (difficulty: number, extra: Partial<SrsCard> = {}): SrsCard => ({
+    ...due(-5),
+    reps: 3,
+    stability: 20,
+    difficulty,
+    ...extra,
+  });
+
+  it('lists the weakest positions first, due or not', () => {
+    const cards: Record<string, SrsCard> = {
+      [k('d4', 'd5')]: card(7),
+      [k('d4', 'd5', 'Bf4', 'c5')]: card(6, { state: 'relearning', lapses: 2, stability: 1 }),
+      [k('d4', 'd5', 'Bf4', 'Nf6')]: card(4), // known well
+      [k()]: newCard(NOW),
+    };
+    const q = weakQueue(index(), cards);
+    expect(q.map((i) => i.key)).toEqual([k('d4', 'd5', 'Bf4', 'c5'), k('d4', 'd5')]);
+    expect(weakCount(cards)).toBe(2);
+  });
+
+  it('ignores unseen cards', () => {
+    expect(weakness(newCard(NOW))).toBe(0);
   });
 });
 

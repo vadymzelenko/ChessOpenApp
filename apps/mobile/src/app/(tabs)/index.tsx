@@ -5,6 +5,7 @@ import {
   starTotals,
   streak,
   unlockedCount,
+  weakCount,
 } from '@chess-open/core';
 import {
   ArrowRight,
@@ -13,11 +14,11 @@ import {
   Crown,
   Flame,
   Lightning,
-  Microscope,
   PressableScale,
   Repeat,
   Screen,
   Star,
+  Swords,
   Target,
   ThemedText,
   type TintName,
@@ -45,7 +46,7 @@ interface Suggestion {
 
 /**
  * Home: a dashboard with coloured suggestion cards — what to study next
- * (the current opening level, review, a puzzle, an endgame lesson…).
+ * (the current opening level, review, weak spots, a coach game, an endgame lesson…).
  */
 export default function HomeScreen() {
   const { t } = useTranslation();
@@ -56,7 +57,7 @@ export default function HomeScreen() {
   const lines = useProgress((s) => s.lines);
   const cards = useProgress((s) => s.cards);
   const lessons = useProgress((s) => s.lessons);
-  const tactics = useProgress((s) => s.tactics);
+  const coach = useProgress((s) => s.coach);
   const xp = useProgress((s) => s.xp);
   const activeDays = useProgress((s) => s.activeDays);
   const [now] = useState(() => Date.now());
@@ -68,7 +69,9 @@ export default function HomeScreen() {
   const open = unlockedCount(levels, starsOf);
   const totals = starTotals(levels, starsOf);
   const next = levels.find((l) => l.n <= open && starsOf(l.lineId) === 0);
-  const due = dueCount(packCards(cards, packId), now);
+  const own = packCards(cards, packId);
+  const due = dueCount(own, now);
+  const weak = weakCount(own);
   const nextLesson = ENDGAME_LESSONS.find((l) => !lessons[l.id]);
   const lessonsDone = ENDGAME_LESSONS.filter((l) => lessons[l.id]).length;
   const days = streak(activeDays, now);
@@ -100,7 +103,7 @@ export default function HomeScreen() {
           tint: 'amber',
           icon: Repeat,
           kicker: t('dash.review'),
-          title: t('dash.reviewTitle', { count: due }),
+          title: t('dash.reviewTitle', { n: due }),
           text: t('dash.reviewText'),
           href: `/review/${packId}`,
         }
@@ -113,14 +116,36 @@ export default function HomeScreen() {
           text: t('dash.drillText'),
           href: `/drill/${packId}`,
         },
+    weak > 0
+      ? {
+          key: 'weak',
+          tint: 'purple',
+          icon: Target,
+          kicker: t('dash.weak'),
+          title: t('dash.weakTitle', { n: weak }),
+          text: t('dash.weakText'),
+          href: `/review/${packId}?mode=weak`,
+        }
+      : {
+          key: 'weak',
+          tint: 'purple',
+          icon: Target,
+          kicker: t('dash.weak'),
+          title: t('dash.weakNoneTitle'),
+          text: t('dash.weakNoneText'),
+          href: `/drill/${packId}`,
+        },
     {
-      key: 'puzzle',
-      tint: 'purple',
-      icon: Target,
-      kicker: t('dash.puzzle'),
-      title: t('dash.puzzleTitle'),
-      text: t('dash.puzzleText', { rating: tactics.rating }),
-      href: '/puzzle?f=all',
+      key: 'coach',
+      tint: 'teal',
+      icon: Swords,
+      kicker: t('dash.coach'),
+      title: t('dash.coachTitle'),
+      text:
+        coach.last >= 0
+          ? t('dash.coachLast', { acc: coach.last, best: coach.best })
+          : t('dash.coachText'),
+      href: '/play',
     },
     nextLesson
       ? {
@@ -150,15 +175,6 @@ export default function HomeScreen() {
       text: t('dash.openingsText', { stars: totals.stars, max: totals.max }),
       href: '/openings',
     },
-    {
-      key: 'analysis',
-      tint: 'teal',
-      icon: Microscope,
-      kicker: t('dash.analysis'),
-      title: t('dash.analysisTitle'),
-      text: t('dash.analysisText'),
-      href: '/analysis',
-    },
   ];
 
   // Phones: a wide first card + pairs; tablets/desktop: three columns. Sizes are
@@ -187,7 +203,7 @@ export default function HomeScreen() {
           {t('dash.xp', { xp })}
         </Stat>
         <Stat icon={<Target color={theme.tints.purple} size={18} weight="fill" />}>
-          {String(tactics.rating)}
+          {coach.last >= 0 ? `${coach.last}%` : '—'}
         </Stat>
       </View>
 

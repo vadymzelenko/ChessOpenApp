@@ -7,6 +7,8 @@ import {
   type Square,
 } from '@chess-open/core';
 
+import { useSettings } from '@/store/settings';
+
 /** A strong move the user played instead of the course move. */
 export interface AltMove {
   mine: string;
@@ -16,13 +18,15 @@ export interface AltMove {
 /**
  * When the user's move is as strong as the course move (pre-computed engine
  * scores), it is not a mistake: the course move is shown instead. Returns
- * null for weaker moves or when the scores are unknown.
+ * null for weaker moves or when the scores are unknown, and always in the
+ * strict mode (the default): there only the course move is accepted.
  */
 export function equivalentAlternative(
   index: PackIndex,
   step: LineStep,
   m: { from: Square; to: Square; promotion?: 'q' | 'r' | 'b' | 'n' },
 ): AltMove | null {
+  if (useSettings.getState().strictMoves) return null;
   const rec = new ChessGame(step.fenBefore).play({
     from: m.from,
     to: m.to,

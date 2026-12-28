@@ -87,6 +87,8 @@ interface ProgressState {
   /** Best stars per endgame lesson id. */
   lessons: Record<string, Stars>;
   tactics: TacticsStats;
+  /** Games played with the coach (middlegame to the end). */
+  coach: CoachStats;
   xp: number;
   activeDays: string[];
   gradeCard: (packId: string, positionKey: string, rating: Rating, now?: number) => void;
@@ -122,8 +124,18 @@ interface ProgressState {
     rated: boolean,
     now?: number,
   ) => number;
+  /** Records a finished coach game (accuracy 0–100). */
+  recordCoachGame: (accuracy: number, now?: number) => void;
   reset: () => void;
 }
+
+export interface CoachStats {
+  games: number;
+  /** Accuracy of the last game, -1 before the first one. */
+  last: number;
+  best: number;
+}
+const emptyCoach = (): CoachStats => ({ games: 0, last: -1, best: 0 });
 
 const touchDay = (days: string[], now: number) => {
   const d = dayKey(now);
@@ -141,6 +153,7 @@ export const useProgress = create<ProgressState>()(
       endgames: {},
       lessons: {},
       tactics: emptyTactics(),
+      coach: emptyCoach(),
       xp: 0,
       activeDays: [],
       gradeCard: (packId, key, rating, now = Date.now()) =>
@@ -257,8 +270,19 @@ export const useProgress = create<ProgressState>()(
         });
         return delta;
       },
+      recordCoachGame: (accuracy, now = Date.now()) =>
+        set((s) => ({
+          coach: {
+            games: s.coach.games + 1,
+            last: accuracy,
+            best: Math.max(s.coach.best, accuracy),
+          },
+          xp: s.xp + 10,
+          activeDays: touchDay(s.activeDays, now),
+        })),
       reset: () =>
         set({
+          coach: emptyCoach(),
           cards: {},
           custom: {},
           puzzles: {},
@@ -283,9 +307,11 @@ export const useProgress = create<ProgressState>()(
         lines,
         endgames,
         lessons,
+        coach,
         xp,
         activeDays,
       }) => ({
+        coach,
         cards,
         endgames,
         lessons,
@@ -307,6 +333,7 @@ export const useProgress = create<ProgressState>()(
           endgames: p.endgames ?? {},
           lessons: p.lessons ?? {},
           tactics: { ...emptyTactics(), ...p.tactics },
+          coach: { ...emptyCoach(), ...p.coach },
         };
       },
       skipHydration: Platform.OS === 'web',

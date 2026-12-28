@@ -14,4 +14,3 @@ packs/*/puzzles.json
 apps/mobile/assets/packs/*.json
 apps/mobile/public/engine/
 apps/mobile/assets/engine/
-apps/mobile/assets/tactics.json
