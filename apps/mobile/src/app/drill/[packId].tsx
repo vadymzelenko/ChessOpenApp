@@ -44,7 +44,7 @@ import { AltNotice } from '@/components/AltNotice';
 import { VerdictCard } from '@/components/VerdictCard';
 import { equivalentAlternative, type AltMove } from '@/services/alternative';
 import { usePack } from '@/hooks/usePack';
-import { useScreenSize } from '@/hooks/useScreenWidth';
+import { useBoardLayout } from '@/hooks/useBoardLayout';
 import { PACK_IDS } from '@/packs/registry';
 import { moveFeedback, successFeedback, wrongFeedback, correctFeedback } from '@/services/feedback';
 import { useProgress } from '@/store/progress';
@@ -69,8 +69,7 @@ export default function DrillScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const { width, height } = useScreenSize();
-  const wide = width >= 860;
+  const { wide, size } = useBoardLayout();
   const settings = useSettings();
   const gradeCard = useProgress((s) => s.gradeCard);
   const addXp = useProgress((s) => s.addXp);
@@ -438,9 +437,7 @@ export default function DrillScreen() {
         }>
         {wide ? (
           <>
-            <View style={{ width: Math.max(320, Math.min(740, width * 0.55, height - 80)) }}>
-              {board}
-            </View>
+            <View style={{ width: size }}>{board}</View>
             <View style={{ flex: 1, gap: theme.spacing.lg }}>
               {header}
               {panel}
@@ -456,7 +453,7 @@ export default function DrillScreen() {
               }}>
               {header}
             </View>
-            <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center' }}>{board}</View>
+            <View style={{ width: size, alignSelf: 'center' }}>{board}</View>
             <View
               style={{
                 padding: theme.spacing.lg,

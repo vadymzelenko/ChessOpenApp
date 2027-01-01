@@ -148,6 +148,10 @@ export function haptic(kind: HapticKind): void {
   if (!useSettings.getState().haptics) return;
   if (Platform.OS === 'web') {
     if (!canVibrate()) return;
+    // Browsers block vibration before the first tap (e.g. the engine's opening move).
+    const activation = (navigator as { userActivation?: { hasBeenActive: boolean } })
+      .userActivation;
+    if (activation && !activation.hasBeenActive) return;
     try {
       navigator.vibrate(WEB_VIBRATION[kind]);
     } catch {

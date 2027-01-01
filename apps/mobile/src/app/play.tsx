@@ -20,11 +20,9 @@ import {
   type BoardMove,
   boardThemes,
   Button,
-  ChevronLeft,
   EvalBar,
   Lightbulb,
   Microscope,
-  PressableScale,
   RotateCcw,
   ThemedText,
   Undo2,
@@ -35,10 +33,9 @@ import {
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { View } from 'react-native';
 
-import { useScreenSize } from '@/hooks/useScreenWidth';
+import { GameLayout } from '@/components/GameLayout';
 import { getPack } from '@/packs/registry';
 import { analysisHref } from '@/services/analysisLink';
 import { engine, engineAvailable as engineSupported } from '@/services/engine';
@@ -57,8 +54,6 @@ import { useSettings } from '@/store/settings';
 /** Search depth of every analysis (fast enough on phones, ~1600+ strength replies). */
 const DEPTH = 12;
 const REPLY_LINES = 3;
-const PHONE_CHROME = 170;
-const MIN_PANEL = 150;
 const noopSubscribe = () => () => {};
 
 /** `judging`: the user's move is being graded before the engine replies. */
@@ -92,8 +87,6 @@ export default function PlayScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const c = theme.colors;
-  const insets = useSafeAreaInsets();
-  const { width, height } = useScreenSize();
   const settings = useSettings();
   const recordCoachGame = useProgress((s) => s.recordCoachGame);
   const hydrated = useProgressHydrated();
@@ -357,13 +350,6 @@ export default function PlayScreen() {
   const userToMove = phase === 'user';
   const thinking = phase === 'engine' || phase === 'judging';
 
-  const boardSize = Math.floor(
-    Math.max(
-      220,
-      Math.min(width - 8, 640, height - insets.top - insets.bottom - PHONE_CHROME - MIN_PANEL),
-    ),
-  );
-
   const gradeColor = (g: MoveGrade) =>
     g === 'best'
       ? theme.tints.green
@@ -388,255 +374,212 @@ export default function PlayScreen() {
             : t('coach.thinking');
 
   return (
-    <View style={{ flex: 1, backgroundColor: c.background }}>
-      <View
-        style={{
-          paddingTop: insets.top + theme.spacing.sm,
-          paddingHorizontal: theme.spacing.lg,
-          paddingBottom: theme.spacing.sm,
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: theme.spacing.sm,
-          width: '100%',
-          maxWidth: 720,
-          alignSelf: 'center',
-        }}>
-        <PressableScale
-          accessibilityRole="button"
-          accessibilityLabel={t('course.back')}
-          onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
-          style={{
-            width: 40,
-            height: 40,
-            borderRadius: 20,
-            alignItems: 'center',
-            justifyContent: 'center',
-            backgroundColor: c.surface,
-          }}>
-          <ChevronLeft color={c.text} size={22} />
-        </PressableScale>
-        <View style={{ flex: 1 }}>
-          <ThemedText variant="caption" tone="textMuted" numberOfLines={1}>
-            {lineTitle}
-          </ThemedText>
-          <ThemedText variant="heading" numberOfLines={1} style={{ fontSize: 17 }}>
-            {t('coach.title')}
-          </ThemedText>
-        </View>
-        {moveCount > 0 ? (
-          <ThemedText variant="label" tone="textMuted">
-            {t('coach.accuracyShort', { acc: summary.accuracy })}
-          </ThemedText>
-        ) : null}
-      </View>
-
-      <View style={{ width: boardSize, alignSelf: 'center', flexDirection: 'row', gap: 4 }}>
-        <EvalBar
-          chances={score ? winningChances(score) : null}
-          label={score ? formatScore(score) : undefined}
-          orientation={side}
-          width={22}
-        />
-        <View style={{ flex: 1 }}>
-          <Board
-            pieces={pieces}
+    <GameLayout
+      caption={lineTitle}
+      title={t('coach.title')}
+      headerRight={
+        <>
+          {moveCount > 0 ? (
+            <ThemedText variant="label" tone="textMuted">
+              {t('coach.accuracyShort', { acc: summary.accuracy })}
+            </ThemedText>
+          ) : null}
+        </>
+      }
+      onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+      board={
+        <>
+          <EvalBar
+            chances={score ? winningChances(score) : null}
+            label={score ? formatScore(score) : undefined}
             orientation={side}
-            lastMove={lastMove}
-            check={game?.checkedKingSquare ?? null}
-            legalMoves={userToMove && game ? (from) => game.destinations(from) : undefined}
-            isPromotion={(from, to) => game?.isPromotion(from, to) ?? false}
-            onMove={userToMove ? onMove : undefined}
-            arrows={arrow ? [arrow] : []}
-            showCoordinates={settings.showCoordinates}
-            showLegalMoves={settings.showLegalMoves}
-            moveInput={settings.moveInput}
-            autoQueen={settings.autoQueen}
-            boardTheme={boardThemes[settings.boardTheme]}
-            pieceSet={settings.pieceSet}
-            disabled={!userToMove}
+            width={22}
           />
-        </View>
-      </View>
-
-      <ScrollView
-        style={{ flex: 1 }}
-        contentContainerStyle={{
-          padding: theme.spacing.lg,
-          gap: theme.spacing.sm,
-          width: '100%',
-          maxWidth: 720,
-          alignSelf: 'center',
-        }}>
-        {phase === 'over' ? (
-          <View
-            style={{
-              padding: theme.spacing.lg,
-              gap: theme.spacing.sm,
-              borderRadius: theme.radii.xl,
-              borderWidth: 1,
-              borderColor: c.border,
-              backgroundColor: c.surface,
-            }}>
-            <ThemedText
-              variant="heading"
-              tone={result === 'win' ? 'success' : result === 'loss' ? 'danger' : undefined}>
-              {status}
-            </ThemedText>
-            <ThemedText variant="title">
-              {t('coach.accuracy', { acc: moveCount ? summary.accuracy : 0 })}
-            </ThemedText>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.sm }}>
-              {(['best', 'good', 'inaccuracy', 'mistake', 'blunder'] as const).map((g) => (
-                <View
-                  key={g}
-                  style={{
-                    paddingHorizontal: theme.spacing.sm,
-                    paddingVertical: 4,
-                    borderRadius: theme.radii.md,
-                    backgroundColor: withAlpha(gradeColor(g), 0.14),
-                  }}>
-                  <ThemedText variant="caption" style={{ color: gradeColor(g) }}>
-                    {t(`coach.grade_${g}`)}: {summary.counts[g]}
-                  </ThemedText>
-                </View>
-              ))}
-            </View>
-            {hints ? (
-              <ThemedText variant="caption" tone="textMuted">
-                {t('coach.hintsUsed', { n: hints })}
+          <View style={{ flex: 1 }}>
+            <Board
+              pieces={pieces}
+              orientation={side}
+              lastMove={lastMove}
+              check={game?.checkedKingSquare ?? null}
+              legalMoves={userToMove && game ? (from) => game.destinations(from) : undefined}
+              isPromotion={(from, to) => game?.isPromotion(from, to) ?? false}
+              onMove={userToMove ? onMove : undefined}
+              arrows={arrow ? [arrow] : []}
+              showCoordinates={settings.showCoordinates}
+              showLegalMoves={settings.showLegalMoves}
+              moveInput={settings.moveInput}
+              autoQueen={settings.autoQueen}
+              boardTheme={boardThemes[settings.boardTheme]}
+              pieceSet={settings.pieceSet}
+              disabled={!userToMove}
+            />
+          </View>
+        </>
+      }
+      panel={
+        <>
+          {phase === 'over' ? (
+            <View
+              style={{
+                padding: theme.spacing.lg,
+                gap: theme.spacing.sm,
+                borderRadius: theme.radii.xl,
+                borderWidth: 1,
+                borderColor: c.border,
+                backgroundColor: c.surface,
+              }}>
+              <ThemedText
+                variant="heading"
+                tone={result === 'win' ? 'success' : result === 'loss' ? 'danger' : undefined}>
+                {status}
               </ThemedText>
-            ) : null}
-          </View>
-        ) : (
-          <>
-            <ThemedText variant="heading">{status}</ThemedText>
-            {feedback ? (
-              <View
-                style={{
-                  padding: theme.spacing.md,
-                  gap: 4,
-                  borderRadius: theme.radii.lg,
-                  borderWidth: 1,
-                  borderColor: withAlpha(gradeColor(feedback.grade), 0.5),
-                  backgroundColor: withAlpha(gradeColor(feedback.grade), 0.1),
-                }}>
-                <ThemedText variant="label" style={{ color: gradeColor(feedback.grade) }}>
-                  {t('coach.moveWas', {
-                    san: feedback.san,
-                    grade: t(`coach.grade_${feedback.grade}`).toLowerCase(),
-                  })}
-                </ThemedText>
-                {feedback.bestSan && BAD.includes(feedback.grade) ? (
-                  <ThemedText>{t('coach.better', { san: feedback.bestSan })}</ThemedText>
-                ) : null}
-                {phase === 'feedback' ? (
-                  <ThemedText variant="caption" tone="textMuted">
-                    {t('coach.retryHint')}
-                  </ThemedText>
-                ) : null}
-              </View>
-            ) : (
-              <ThemedText tone="textMuted">{t('coach.intro')}</ThemedText>
-            )}
-          </>
-        )}
-        {moveCount > 0 ? (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-            {Object.entries(graded)
-              .sort((a, b) => Number(a[0]) - Number(b[0]))
-              .map(([ply, m]) => (
-                <View
-                  key={ply}
-                  style={{
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    gap: 4,
-                    paddingHorizontal: 8,
-                    paddingVertical: 3,
-                    borderRadius: theme.radii.sm,
-                    backgroundColor: c.surface,
-                    borderWidth: 1,
-                    borderColor: c.border,
-                  }}>
+              <ThemedText variant="title">
+                {t('coach.accuracy', { acc: moveCount ? summary.accuracy : 0 })}
+              </ThemedText>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.sm }}>
+                {(['best', 'good', 'inaccuracy', 'mistake', 'blunder'] as const).map((g) => (
                   <View
+                    key={g}
                     style={{
-                      width: 8,
-                      height: 8,
-                      borderRadius: 4,
-                      backgroundColor: gradeColor(m.grade),
-                    }}
-                  />
-                  <ThemedText variant="caption">{m.san}</ThemedText>
+                      paddingHorizontal: theme.spacing.sm,
+                      paddingVertical: 4,
+                      borderRadius: theme.radii.md,
+                      backgroundColor: withAlpha(gradeColor(g), 0.14),
+                    }}>
+                    <ThemedText variant="caption" style={{ color: gradeColor(g) }}>
+                      {t(`coach.grade_${g}`)}: {summary.counts[g]}
+                    </ThemedText>
+                  </View>
+                ))}
+              </View>
+              {hints ? (
+                <ThemedText variant="caption" tone="textMuted">
+                  {t('coach.hintsUsed', { n: hints })}
+                </ThemedText>
+              ) : null}
+            </View>
+          ) : (
+            <>
+              <ThemedText variant="heading">{status}</ThemedText>
+              {feedback ? (
+                <View
+                  style={{
+                    padding: theme.spacing.md,
+                    gap: 4,
+                    borderRadius: theme.radii.lg,
+                    borderWidth: 1,
+                    borderColor: withAlpha(gradeColor(feedback.grade), 0.5),
+                    backgroundColor: withAlpha(gradeColor(feedback.grade), 0.1),
+                  }}>
+                  <ThemedText variant="label" style={{ color: gradeColor(feedback.grade) }}>
+                    {t('coach.moveWas', {
+                      san: feedback.san,
+                      grade: t(`coach.grade_${feedback.grade}`).toLowerCase(),
+                    })}
+                  </ThemedText>
+                  {feedback.bestSan && BAD.includes(feedback.grade) ? (
+                    <ThemedText>{t('coach.better', { san: feedback.bestSan })}</ThemedText>
+                  ) : null}
+                  {phase === 'feedback' ? (
+                    <ThemedText variant="caption" tone="textMuted">
+                      {t('coach.retryHint')}
+                    </ThemedText>
+                  ) : null}
                 </View>
-              ))}
-          </View>
-        ) : null}
-      </ScrollView>
-
-      <View
-        style={{
-          flexDirection: 'row',
-          gap: theme.spacing.sm,
-          paddingHorizontal: theme.spacing.lg,
-          paddingTop: theme.spacing.sm,
-          paddingBottom: Math.max(insets.bottom, theme.spacing.md),
-          borderTopWidth: 1,
-          borderTopColor: c.border,
-          backgroundColor: c.surface,
-        }}>
-        {phase === 'over' ? (
-          <>
-            <Button
-              icon={Microscope}
-              accessibilityLabel={t('coach.analyse')}
-              onPress={() =>
-                router.push(analysisHref({ startFen, moves: ucis, orientation: side }))
-              }
-              disabled={!startFen}
-            />
-            <Button
-              grow
-              variant="primary"
-              icon={RotateCcw}
-              label={t('coach.again')}
-              onPress={newGame}
-            />
-          </>
-        ) : phase === 'feedback' ? (
-          <>
-            <Button
-              grow
-              variant="primary"
-              icon={Undo2}
-              label={t('coach.retry')}
-              onPress={takeBack}
-            />
-            <Button grow label={t('coach.continue')} onPress={continueGame} />
-          </>
-        ) : (
-          <>
-            <Button
-              icon={Undo2}
-              accessibilityLabel={t('coach.takeBack')}
-              onPress={takeBack}
-              disabled={!userToMove || fens.length < 3}
-            />
-            <Button
-              grow
-              icon={Lightbulb}
-              label={t('coach.hint')}
-              onPress={() => void hint()}
-              disabled={!userToMove || !engineAvailable}
-            />
-            <Button
-              icon={XCircle}
-              accessibilityLabel={t('coach.stop')}
-              onPress={stop}
-              disabled={phase === 'setup' || thinking}
-            />
-          </>
-        )}
-      </View>
-    </View>
+              ) : (
+                <ThemedText tone="textMuted">{t('coach.intro')}</ThemedText>
+              )}
+            </>
+          )}
+          {moveCount > 0 ? (
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+              {Object.entries(graded)
+                .sort((a, b) => Number(a[0]) - Number(b[0]))
+                .map(([ply, m]) => (
+                  <View
+                    key={ply}
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: 4,
+                      paddingHorizontal: 8,
+                      paddingVertical: 3,
+                      borderRadius: theme.radii.sm,
+                      backgroundColor: c.surface,
+                      borderWidth: 1,
+                      borderColor: c.border,
+                    }}>
+                    <View
+                      style={{
+                        width: 8,
+                        height: 8,
+                        borderRadius: 4,
+                        backgroundColor: gradeColor(m.grade),
+                      }}
+                    />
+                    <ThemedText variant="caption">{m.san}</ThemedText>
+                  </View>
+                ))}
+            </View>
+          ) : null}
+        </>
+      }
+      footer={
+        <>
+          {phase === 'over' ? (
+            <>
+              <Button
+                icon={Microscope}
+                accessibilityLabel={t('coach.analyse')}
+                onPress={() =>
+                  router.push(analysisHref({ startFen, moves: ucis, orientation: side }))
+                }
+                disabled={!startFen}
+              />
+              <Button
+                grow
+                variant="primary"
+                icon={RotateCcw}
+                label={t('coach.again')}
+                onPress={newGame}
+              />
+            </>
+          ) : phase === 'feedback' ? (
+            <>
+              <Button
+                grow
+                variant="primary"
+                icon={Undo2}
+                label={t('coach.retry')}
+                onPress={takeBack}
+              />
+              <Button grow label={t('coach.continue')} onPress={continueGame} />
+            </>
+          ) : (
+            <>
+              <Button
+                icon={Undo2}
+                accessibilityLabel={t('coach.takeBack')}
+                onPress={takeBack}
+                disabled={!userToMove || fens.length < 3}
+              />
+              <Button
+                grow
+                icon={Lightbulb}
+                label={t('coach.hint')}
+                onPress={() => void hint()}
+                disabled={!userToMove || !engineAvailable}
+              />
+              <Button
+                icon={XCircle}
+                accessibilityLabel={t('coach.stop')}
+                onPress={stop}
+                disabled={phase === 'setup' || thinking}
+              />
+            </>
+          )}
+        </>
+      }
+    />
   );
 }

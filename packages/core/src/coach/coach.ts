@@ -1,5 +1,11 @@
 import type { Color } from '../chess';
-import { classifyMove, moveAccuracy, type MoveGrade, type Score } from '../engine/score';
+import {
+  classifyMove,
+  combineAccuracies,
+  moveAccuracy,
+  type MoveGrade,
+  type Score,
+} from '../engine/score';
 import type { UciInfo } from '../engine/uci';
 
 /** Score of an engine line (side to move's view) turned to White's view. */
@@ -52,12 +58,10 @@ export function summarizeGame(
     mistake: 0,
     blunder: 0,
   };
-  let sum = 0;
-  for (const m of moves) {
-    counts[m.grade]++;
-    sum += m.accuracy;
-  }
-  return { accuracy: moves.length ? Math.round(sum / moves.length) : 0, counts };
+  for (const m of moves) counts[m.grade]++;
+  // Lichess-style mean: one blunder weighs more than in a plain average.
+  const accuracy = Math.round(combineAccuracies(moves.map((m) => m.accuracy)));
+  return { accuracy, counts };
 }
 
 /** Engine lines for the opponent's reply: move + score for the side to move (cp). */

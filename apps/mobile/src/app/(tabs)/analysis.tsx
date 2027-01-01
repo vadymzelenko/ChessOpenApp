@@ -4,7 +4,7 @@ import {
   classifyMove,
   formatScore,
   importGameText,
-  moveAccuracy,
+  gameAccuracy,
   positionKey,
   pvToSan,
   toWhitePov,
@@ -47,7 +47,7 @@ import { ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useHotkeys } from '@/hooks/useHotkeys';
-import { useScreenSize } from '@/hooks/useScreenWidth';
+import { useBoardLayout } from '@/hooks/useBoardLayout';
 import { PACK_IDS, getPack } from '@/packs/registry';
 import { engine, engineAvailable as engineSupported } from '@/services/engine';
 import { evaluate } from '@/services/engineCore';
@@ -56,7 +56,7 @@ import { useSettings } from '@/store/settings';
 
 const LIVE_DEPTH = 18;
 const noopSubscribe = () => () => {};
-const GAME_DEPTH = 12;
+const GAME_DEPTH = 14;
 
 interface Live {
   fen: string;
@@ -93,8 +93,7 @@ export default function AnalysisScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const { width, height } = useScreenSize();
-  const wide = width >= 860;
+  const { wide, size } = useBoardLayout({ wideReserve: 150 });
   const settings = useSettings();
   // Hydration-safe: «no engine» in the pre-rendered page, the real answer after.
   const engineAvailable = useSyncExternalStore(
@@ -117,7 +116,12 @@ export default function AnalysisScreen() {
   const runId = useRef(0);
   // Opened from a level («Анализ»): /analyze?fen=…&moves=e2e4 e7e5&side=b
   const params = useLocalSearchParams<{ fen?: string; moves?: string; side?: string }>();
-  const standalone = !!params.side;
+  // Read after hydration: the static page is pre-rendered without the query.
+  const standalone = useSyncExternalStore(
+    noopSubscribe,
+    () => !!params.side,
+    () => false,
+  );
 
   const fen = cursor === 0 ? startFen : moves[cursor - 1]!.fenAfter;
   const game = useMemo(() => new ChessGame(fen), [fen]);
@@ -167,19 +171,12 @@ export default function AnalysisScreen() {
     }
     return out;
   }, [evals, moves]);
+  // Lichess game accuracy over the analysed prefix (every position evaluated).
   const accuracy = useMemo(() => {
-    const acc = { w: [] as number[], b: [] as number[] };
-    for (let i = 1; i <= moves.length; i++) {
-      const before = evals[i - 1];
-      const after = evals[i];
-      if (!before || !after) continue;
-      const mover = moves[i - 1]!.color;
-      acc[mover].push(moveAccuracy(before.score, after.score, mover));
-    }
-    const avg = (a: number[]) =>
-      a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null;
-    return { w: avg(acc.w), b: avg(acc.b) };
-  }, [evals, moves]);
+    const scores: Score[] = [];
+    for (let i = 0; i <= moves.length && evals[i]; i++) scores.push(evals[i]!.score);
+    return gameAccuracy(scores, new ChessGame(startFen).turn);
+  }, [evals, moves, startFen]);
 
   const analyseGame = async () => {
     if (!engineAvailable || !moves.length) return;
@@ -697,9 +694,7 @@ export default function AnalysisScreen() {
         }>
         {wide ? (
           <>
-            <View style={{ width: Math.max(320, Math.min(720, width * 0.52, height - 150)) }}>
-              {board}
-            </View>
+            <View style={{ width: size }}>{board}</View>
             <View style={{ flex: 1, gap: theme.spacing.lg }}>
               {header}
               {panel}
@@ -715,7 +710,7 @@ export default function AnalysisScreen() {
               }}>
               {header}
             </View>
-            <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center' }}>{board}</View>
+            <View style={{ width: size, alignSelf: 'center' }}>{board}</View>
             <View
               style={{
                 padding: theme.spacing.lg,

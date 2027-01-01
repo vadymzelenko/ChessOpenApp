@@ -46,7 +46,7 @@ import { equivalentAlternative } from '@/services/alternative';
 import { analysisHref } from '@/services/analysisLink';
 import { useHotkeys } from '@/hooks/useHotkeys';
 import { usePack } from '@/hooks/usePack';
-import { useScreenSize } from '@/hooks/useScreenWidth';
+import { useBoardLayout } from '@/hooks/useBoardLayout';
 import { PACK_IDS, getPack } from '@/packs/registry';
 import {
   moveFeedback,
@@ -66,8 +66,6 @@ type Note = { kind: 'wrong' } | { kind: 'alt'; san: string } | { kind: 'notThis'
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 /** Header + mode switch + action bar on phones (px, without safe-area insets). */
 const PHONE_CHROME = 196;
-/** The explanation panel never gets smaller than this on phones. */
-const MIN_PANEL = 150;
 
 const moveLabel = (s: LineStep) => {
   const n = Math.ceil(s.ply / 2);
@@ -95,8 +93,7 @@ export default function LineScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const { width, height } = useScreenSize();
-  const wide = width >= 860;
+  const { wide, size, width } = useBoardLayout({ phoneChrome: PHONE_CHROME });
   const settings = useSettings();
   // Select actions only: they are stable, so effects depending on them do not loop.
   const gradeCard = useProgress((s) => s.gradeCard);
@@ -661,7 +658,7 @@ export default function LineScreen() {
   ) : null;
 
   if (wide) {
-    const boardSize = Math.max(320, Math.min(760, width * 0.55, height - 48));
+    const boardSize = size - barW - 4;
     return (
       <View
         style={{
@@ -708,12 +705,7 @@ export default function LineScreen() {
   }
 
   // Phone: everything fits one screen — no page scrolling; only long text scrolls.
-  const boardSize = Math.floor(
-    Math.max(
-      220,
-      Math.min(width - 8, 640, height - insets.top - insets.bottom - PHONE_CHROME - MIN_PANEL),
-    ),
-  );
+  const boardSize = size;
   return (
     <View style={{ flex: 1, backgroundColor: c.background }}>
       <View

@@ -72,6 +72,57 @@ export function moveAccuracy(before: Score, after: Score, mover: 'w' | 'b'): num
   const wb = mover === 'w' ? winPercent(before) : 100 - winPercent(before);
   const wa = mover === 'w' ? winPercent(after) : 100 - winPercent(after);
   const drop = Math.max(0, wb - wa);
-  const acc = 103.1668 * Math.exp(-0.04354 * drop) - 3.1669;
+  // +1: Lichess' bonus for the engine's own uncertainty.
+  const acc = 103.1668 * Math.exp(-0.04354 * drop) - 3.1669 + 1;
   return Math.max(0, Math.min(100, acc));
+}
+
+/**
+ * Mean of per-move accuracies the way Lichess combines them: the average of a
+ * (volatility-)weighted mean and the harmonic mean, so a single blunder costs
+ * much more than a plain average would show. Values are clamped to [1, 100].
+ */
+export function combineAccuracies(values: readonly number[], weights?: readonly number[]): number {
+  if (!values.length) return 0;
+  const v = values.map((x) => Math.max(1, Math.min(100, x)));
+  const w = weights ?? v.map(() => 1);
+  const wSum = w.reduce((a, b) => a + b, 0);
+  const weighted = v.reduce((a, x, i) => a + x * (w[i] ?? 1), 0) / (wSum || 1);
+  const harmonic = v.length / v.reduce((a, x) => a + 1 / x, 0);
+  return (weighted + harmonic) / 2;
+}
+
+const stdDev = (xs: readonly number[]) => {
+  const m = xs.reduce((a, b) => a + b, 0) / xs.length;
+  return Math.sqrt(xs.reduce((a, x) => a + (x - m) ** 2, 0) / xs.length);
+};
+
+/**
+ * Game accuracy per side (Lichess algorithm). `scores`: evaluations of every
+ * position of the game from White's view, the start position first;
+ * `firstMover`: who made the first move. Sharp phases (the win percentage swinging)
+ * weigh more, calm ones less. A side without moves gets null.
+ */
+export function gameAccuracy(
+  scores: readonly Score[],
+  firstMover: 'w' | 'b' = 'w',
+): { w: number | null; b: number | null } {
+  const wins = scores.map(winPercent);
+  if (wins.length < 2) return { w: null, b: null };
+  const size = Math.max(2, Math.min(8, Math.floor((wins.length - 1) / 10)));
+  const win = Math.min(size, wins.length);
+  const windows: number[][] = [];
+  for (let i = 0; i < win - 2; i++) windows.push(wins.slice(0, win));
+  for (let i = 0; i + win <= wins.length; i++) windows.push(wins.slice(i, i + win));
+  const weights = windows.map((xs) => Math.max(0.5, Math.min(12, stdDev(xs))));
+  const acc = { w: [] as number[], b: [] as number[] };
+  const wts = { w: [] as number[], b: [] as number[] };
+  for (let i = 0; i + 1 < wins.length; i++) {
+    const mover = (i % 2 === 0) === (firstMover === 'w') ? 'w' : 'b';
+    acc[mover].push(moveAccuracy(scores[i]!, scores[i + 1]!, mover));
+    wts[mover].push(weights[i] ?? 1);
+  }
+  const side = (c: 'w' | 'b') =>
+    acc[c].length ? Math.round(combineAccuracies(acc[c], wts[c])) : null;
+  return { w: side('w'), b: side('b') };
 }

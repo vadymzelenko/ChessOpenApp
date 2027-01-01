@@ -24,12 +24,13 @@ describe('coachMove', () => {
 });
 
 describe('summarizeGame', () => {
-  it('averages accuracy and counts grades', () => {
+  it('combines accuracy (Lichess-style) and counts grades', () => {
     const s = summarizeGame([
       { grade: 'best', accuracy: 100 },
       { grade: 'mistake', accuracy: 50 },
     ]);
-    expect(s.accuracy).toBe(75);
+    // Lichess-style: (mean 75 + harmonic 66.7) / 2 — below the plain average.
+    expect(s.accuracy).toBe(71);
     expect(s.counts.best).toBe(1);
     expect(s.counts.mistake).toBe(1);
     expect(summarizeGame([]).accuracy).toBe(0);

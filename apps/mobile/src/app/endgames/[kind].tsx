@@ -17,10 +17,8 @@ import {
   type BoardMove,
   boardThemes,
   Button,
-  ChevronLeft,
   EvalBar,
   Lightbulb,
-  PressableScale,
   RotateCcw,
   ThemedText,
   Undo2,
@@ -29,10 +27,9 @@ import {
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { View } from 'react-native';
 
-import { useScreenSize } from '@/hooks/useScreenWidth';
+import { GameLayout } from '@/components/GameLayout';
 import { engine, engineAvailable as engineSupported } from '@/services/engine';
 import { evaluate } from '@/services/engineCore';
 import { loseFeedback, moveFeedback, playSound, successFeedback } from '@/services/feedback';
@@ -43,8 +40,6 @@ const REPLY_DEPTH = 14;
 const CHECK_DEPTH = 12;
 /** A generated position counts as won when the engine sees at least this (centipawns). */
 const WIN_CP = 300;
-const PHONE_CHROME = 170;
-const MIN_PANEL = 130;
 const noopSubscribe = () => () => {};
 
 export function generateStaticParams(): { kind: string }[] {
@@ -71,8 +66,6 @@ export default function EndgameScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const c = theme.colors;
-  const insets = useSafeAreaInsets();
-  const { width, height } = useScreenSize();
   const settings = useSettings();
   const recordEndgame = useProgress((s) => s.recordEndgame);
   const stats = useProgress((s) => (spec ? s.endgames[spec.kind] : undefined));
@@ -256,143 +249,97 @@ export default function EndgameScreen() {
               ? t('endgame.thinking')
               : t('endgame.yourMove');
 
-  const boardSize = Math.floor(
-    Math.max(
-      220,
-      Math.min(width - 8, 640, height - insets.top - insets.bottom - PHONE_CHROME - MIN_PANEL),
-    ),
-  );
   const barW = 22;
 
   return (
-    <View style={{ flex: 1, backgroundColor: c.background }}>
-      <View
-        style={{
-          paddingTop: insets.top + theme.spacing.sm,
-          paddingHorizontal: theme.spacing.lg,
-          paddingBottom: theme.spacing.sm,
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: theme.spacing.sm,
-          width: '100%',
-          maxWidth: 720,
-          alignSelf: 'center',
-        }}>
-        <PressableScale
-          accessibilityRole="button"
-          accessibilityLabel={t('course.back')}
-          onPress={() => (router.canGoBack() ? router.back() : router.replace('/endgame'))}
-          style={{
-            width: 40,
-            height: 40,
-            borderRadius: 20,
-            alignItems: 'center',
-            justifyContent: 'center',
-            backgroundColor: c.surface,
-          }}>
-          <ChevronLeft color={c.text} size={22} />
-        </PressableScale>
-        <View style={{ flex: 1 }}>
-          <ThemedText variant="caption" tone="textMuted" numberOfLines={1}>
-            {t(strong === 'w' ? 'endgame.youWhite' : 'endgame.youBlack')}
-            {stats?.wins ? ` · ${t('endgame.wins', { count: stats.wins })}` : ''}
-          </ThemedText>
-          <ThemedText variant="heading" numberOfLines={1} style={{ fontSize: 17 }}>
-            {t(`endgame.kinds.${spec.kind}.title`)}
-          </ThemedText>
-        </View>
-      </View>
-      <View style={{ width: boardSize, alignSelf: 'center', flexDirection: 'row', gap: 4 }}>
-        <EvalBar
-          chances={score ? winningChances(score) : null}
-          label={score ? formatScore(score) : undefined}
-          orientation={strong}
-          width={barW}
-        />
-        <View style={{ flex: 1 }}>
-          <Board
-            pieces={pieces}
+    <GameLayout
+      caption={`${t(strong === 'w' ? 'endgame.youWhite' : 'endgame.youBlack')}${stats?.wins ? ` · ${t('endgame.wins', { count: stats.wins })}` : ''}`}
+      title={t(`endgame.kinds.${spec.kind}.title`)}
+
+      onBack={() => (router.canGoBack() ? router.back() : router.replace('/endgame'))}
+      board={
+        <>
+          <EvalBar
+            chances={score ? winningChances(score) : null}
+            label={score ? formatScore(score) : undefined}
             orientation={strong}
-            lastMove={lastMove}
-            check={game?.checkedKingSquare ?? null}
-            legalMoves={phase === 'user' && game ? (from) => game.destinations(from) : undefined}
-            isPromotion={(from, to) => game?.isPromotion(from, to) ?? false}
-            onMove={phase === 'user' ? onMove : undefined}
-            arrows={hintArrow ? [hintArrow] : []}
-            showCoordinates={settings.showCoordinates}
-            showLegalMoves={settings.showLegalMoves}
-            moveInput={settings.moveInput}
-            autoQueen={settings.autoQueen}
-            boardTheme={boardThemes[settings.boardTheme]}
-            pieceSet={settings.pieceSet}
-            disabled={phase !== 'user'}
+            width={barW}
           />
-        </View>
-      </View>
-      <ScrollView
-        style={{ flex: 1 }}
-        contentContainerStyle={{
-          padding: theme.spacing.lg,
-          gap: theme.spacing.sm,
-          width: '100%',
-          maxWidth: 720,
-          alignSelf: 'center',
-        }}>
-        <ThemedText
-          variant="heading"
-          tone={outcome === 'win' ? 'success' : outcome ? 'danger' : undefined}>
-          {status}
-        </ThemedText>
-        <ThemedText tone="textMuted">
-          {outcome ? t('endgame.again') : t(`endgame.kinds.${spec.kind}.tip`)}
-        </ThemedText>
-      </ScrollView>
-      <View
-        style={{
-          flexDirection: 'row',
-          gap: theme.spacing.sm,
-          paddingHorizontal: theme.spacing.lg,
-          paddingTop: theme.spacing.sm,
-          paddingBottom: Math.max(insets.bottom, theme.spacing.md),
-          borderTopWidth: 1,
-          borderTopColor: c.border,
-          backgroundColor: c.surface,
-        }}>
-        {phase === 'over' ? (
-          <>
-            <Button
-              icon={Undo2}
-              accessibilityLabel={t('endgame.undo')}
-              onPress={undo}
-              disabled={fens.length < 2}
+          <View style={{ flex: 1 }}>
+            <Board
+              pieces={pieces}
+              orientation={strong}
+              lastMove={lastMove}
+              check={game?.checkedKingSquare ?? null}
+              legalMoves={phase === 'user' && game ? (from) => game.destinations(from) : undefined}
+              isPromotion={(from, to) => game?.isPromotion(from, to) ?? false}
+              onMove={phase === 'user' ? onMove : undefined}
+              arrows={hintArrow ? [hintArrow] : []}
+              showCoordinates={settings.showCoordinates}
+              showLegalMoves={settings.showLegalMoves}
+              moveInput={settings.moveInput}
+              autoQueen={settings.autoQueen}
+              boardTheme={boardThemes[settings.boardTheme]}
+              pieceSet={settings.pieceSet}
+              disabled={phase !== 'user'}
             />
-            <Button
-              grow
-              variant="primary"
-              icon={RotateCcw}
-              label={t('endgame.newPosition')}
-              onPress={next}
-            />
-          </>
-        ) : (
-          <>
-            <Button
-              icon={Undo2}
-              accessibilityLabel={t('endgame.undo')}
-              onPress={undo}
-              disabled={phase !== 'user' || fens.length < 3}
-            />
-            <Button
-              grow
-              icon={Lightbulb}
-              label={t('endgame.hint')}
-              onPress={() => void hint()}
-              disabled={phase !== 'user' || !engineAvailable}
-            />
-            <Button icon={RotateCcw} accessibilityLabel={t('endgame.newPosition')} onPress={next} />
-          </>
-        )}
-      </View>
-    </View>
+          </View>
+        </>
+      }
+      panel={
+        <>
+          <ThemedText
+            variant="heading"
+            tone={outcome === 'win' ? 'success' : outcome ? 'danger' : undefined}>
+            {status}
+          </ThemedText>
+          <ThemedText tone="textMuted">
+            {outcome ? t('endgame.again') : t(`endgame.kinds.${spec.kind}.tip`)}
+          </ThemedText>
+        </>
+      }
+      footer={
+        <>
+          {phase === 'over' ? (
+            <>
+              <Button
+                icon={Undo2}
+                accessibilityLabel={t('endgame.undo')}
+                onPress={undo}
+                disabled={fens.length < 2}
+              />
+              <Button
+                grow
+                variant="primary"
+                icon={RotateCcw}
+                label={t('endgame.newPosition')}
+                onPress={next}
+              />
+            </>
+          ) : (
+            <>
+              <Button
+                icon={Undo2}
+                accessibilityLabel={t('endgame.undo')}
+                onPress={undo}
+                disabled={phase !== 'user' || fens.length < 3}
+              />
+              <Button
+                grow
+                icon={Lightbulb}
+                label={t('endgame.hint')}
+                onPress={() => void hint()}
+                disabled={phase !== 'user' || !engineAvailable}
+              />
+              <Button
+                icon={RotateCcw}
+                accessibilityLabel={t('endgame.newPosition')}
+                onPress={next}
+              />
+            </>
+          )}
+        </>
+      }
+    />
   );
 }

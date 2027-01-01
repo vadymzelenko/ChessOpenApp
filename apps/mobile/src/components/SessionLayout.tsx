@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useScreenSize } from '@/hooks/useScreenWidth';
+import { useBoardLayout } from '@/hooks/useBoardLayout';
 
 interface SessionLayoutProps {
   title: string;
@@ -32,8 +32,7 @@ export function SessionLayout({
 }: SessionLayoutProps) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const { width, height } = useScreenSize();
-  const wide = width >= 860;
+  const { wide, size } = useBoardLayout();
 
   const header = (
     <View style={{ gap: theme.spacing.sm }}>
@@ -104,9 +103,7 @@ export function SessionLayout({
         }>
         {wide ? (
           <>
-            <View style={{ width: Math.max(320, Math.min(720, width * 0.55, height - 80)) }}>
-              {board}
-            </View>
+            <View style={{ width: size }}>{board}</View>
             <View style={{ flex: 1, gap: theme.spacing.lg }}>
               {header}
               {panel}
@@ -122,7 +119,7 @@ export function SessionLayout({
               }}>
               {header}
             </View>
-            <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center' }}>{board}</View>
+            <View style={{ width: size, alignSelf: 'center' }}>{board}</View>
             <View
               style={{
                 padding: theme.spacing.lg,

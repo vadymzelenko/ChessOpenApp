@@ -1,6 +1,8 @@
 import {
   classifyMove,
   formatScore,
+  combineAccuracies,
+  gameAccuracy,
   moveAccuracy,
   winPercent,
   winProbability,
@@ -93,5 +95,30 @@ describe('moveAccuracy', () => {
     // Black's view: the score going up is bad for Black.
     expect(moveAccuracy({ cp: 0 }, { cp: 300 }, 'b')).toBeLessThan(60);
     expect(winPercent({ cp: 0 })).toBeCloseTo(50);
+  });
+});
+
+describe('game accuracy (Lichess)', () => {
+  it('punishes a single blunder more than a plain average', () => {
+    const vals = [100, 100, 100, 100, 100, 100, 100, 100, 100, 20];
+    const plain = vals.reduce((a, b) => a + b, 0) / vals.length;
+    expect(combineAccuracies(vals)).toBeLessThan(plain);
+    expect(combineAccuracies([100, 100])).toBeCloseTo(100);
+    expect(combineAccuracies([])).toBe(0);
+  });
+
+  it('computes per-side accuracy from position scores', () => {
+    const clean = gameAccuracy([{ cp: 20 }, { cp: 25 }, { cp: 20 }, { cp: 30 }, { cp: 25 }]);
+    expect(clean.w).toBeGreaterThan(95);
+    expect(clean.b).toBeGreaterThan(95);
+    // Black blunders on the 2nd move: White stays accurate, Black drops.
+    const blunder = gameAccuracy([{ cp: 20 }, { cp: 25 }, { cp: 20 }, { cp: 30 }, { cp: 600 }]);
+    expect(blunder.w).toBeGreaterThan(95);
+    expect(blunder.b!).toBeLessThan(80);
+    expect(gameAccuracy([{ cp: 0 }])).toEqual({ w: null, b: null });
+    // Black to move first: the first move is Black's.
+    const fromBlack = gameAccuracy([{ cp: 0 }, { cp: 500 }], 'b');
+    expect(fromBlack.w).toBeNull();
+    expect(fromBlack.b!).toBeLessThan(50);
   });
 });
